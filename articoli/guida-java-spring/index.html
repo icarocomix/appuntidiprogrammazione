@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spring Framework: IoC Container e Configurazione dei Beans — DevLog</title>
+    <meta name="description" content="L'articolo introduce il concetto di inversione della dipendenza (IoC) in Spring Framework e descrive come l'IoC Container gestisca la creazione e la configurazione degli oggetti, chiamati Beans.
+">
+    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
+
+    <script>
+        /*
+         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
+         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
+         * prima che il browser disegni qualsiasi elemento.
+         */
+        (function() {
+            var saved = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
+            APPUNTI DI <span>PROGRAMMAZIONE</span>
+        </div>
+
+        <!-- 
+            Il pulsante aggiorna l'attributo data-theme sull'<html> e
+            persiste la scelta nel localStorage per le sessioni future.
+        -->
+        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
+    </header>
+
+    <!--
+    Layout post: struttura a due colonne.
+    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
+    - Destra (post-sidebar): tags argomento + libro consigliato
+    
+    Ordine DOM: post-content prima, post-sidebar dopo.
+    Grid-template-areas in CSS li posiziona visivamente:
+    "content sidebar" su desktop, stacked su mobile.
+-->
+<div class="post-container">
+    <!-- COLONNA SINISTRA: contenuto principale -->
+    <main class="post-content">
+        <!-- Breadcrumb: navigazione verso la home -->
+        <nav class="post-breadcrumb" aria-label="Breadcrumb">
+            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
+            <span class="separator" aria-hidden="true">/</span>
+            <span>Spring Framework: IoC Container e Configurazione dei Beans</span>
+        </nav>
+        <!-- Tags legati all'articolo -->
+        
+        <div class="post-tags-header" aria-label="Argomenti">
+            
+                <span class="post-tag-chip">spring</span>
+            
+                <span class="post-tag-chip">ioc</span>
+            
+                <span class="post-tag-chip">dependency injection</span>
+            
+                <span class="post-tag-chip">beans</span>
+            
+        </div>
+        
+        <!-- Link al/ai PDF allegati all'articolo -->
+        
+        <!-- Corpo dell'articolo renderizzato da Kramdown -->
+        <article class="post-article-body">
+            <p>Nella parte iniziale del mio post, parlo del potere di Spring Framework, che è uno strumento essenziale per la creazione di applicazioni web e desktop efficienti e scalabili. Oggi, ci concentrerò sulle funzioni chiave di Spring: IoC Container e la configurazione dei Beans.</p>
+
+<p>Il principio base di Spring Framework è l’inversione della dipendenza (Inversion of Control - IoC). Questo significa che anziché creare oggetti e fornire loro riferimenti alle altre classi, il runtime gestisce la creazione degli oggetti e le loro relazioni. Il componente chiave di questo sistema è l’IoC Container, un ambiente in cui Spring crea e configura gli oggetti per noi.</p>
+
+<p>Per impostare IoC Container, dobbiamo definire i nostri Beans. I Beans sono classi che vengono create e gestite dall’IoC Container. Per creare i nostri Beans, ci occorre fare uso dell’annotazione <code class="language-plaintext highlighter-rouge">@Component</code> o del file di configurazione XML denominato <code class="language-plaintext highlighter-rouge">applicationContext.xml</code>.</p>
+
+<p>Nel caso in cui utilizzi l’annotazione <code class="language-plaintext highlighter-rouge">@Component</code>, dobbiamo aggiungere questa annotazione a tutte le classi che desideriamo utilizzare come Beans, ad esempio:</p>
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+</pre></td><td class="rouge-code"><pre><span class="nd">@Component</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">MyBean</span> <span class="o">{</span>
+<span class="c1">// codice della classe</span>
+<span class="o">}</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+<p>Alternativamente, se utilizzi il file di configurazione XML <code class="language-plaintext highlighter-rouge">applicationContext.xml</code>, dobbiamo definire i nostri Beans come seguono:</p>
+<div class="language-xml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+</pre></td><td class="rouge-code"><pre><span class="nt">&lt;bean</span> <span class="na">id=</span><span class="s">"myBean"</span> <span class="na">class=</span><span class="s">"it.miaapplicazione.MyBean"</span><span class="nt">/&gt;</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+<p>È importante specificare un <code class="language-plaintext highlighter-rouge">id</code> univoco per ogni Bean, in modo che possiamo referenziarlo facilmente nel codice. Quando l’IoC Container crea gli oggetti dei nostri Beans, si riferisce a questo id come chiave.</p>
+
+<p>Una volta che abbiamo definito i nostri Beans, possiamo utilizzarli nei nostri servizi e controller. Ad esempio:</p>
+<div class="language-java highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+4
+5
+6
+7
+8
+9
+</pre></td><td class="rouge-code"><pre><span class="nd">@Service</span>
+<span class="kd">public</span> <span class="kd">class</span> <span class="nc">MyService</span> <span class="o">{</span>
+<span class="kd">private</span> <span class="kd">final</span> <span class="nc">MyBean</span> <span class="n">myBean</span><span class="o">;</span>
+
+<span class="kd">public</span> <span class="nf">MyService</span><span class="o">(</span><span class="nc">MyBean</span> <span class="n">myBean</span><span class="o">)</span> <span class="o">{</span>
+<span class="k">this</span><span class="o">.</span><span class="na">myBean</span> <span class="o">=</span> <span class="n">myBean</span><span class="o">;</span>
+<span class="o">}</span>
+<span class="c1">// codice della classe</span>
+<span class="o">}</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+<p>Quando creiamo una nuova istanza del nostro servizio, Spring utilizza l’IoC Container per creare una nuova istanza di <code class="language-plaintext highlighter-rouge">MyBean</code>, iniettandola nella classe del nostro servizio.</p>
+
+<p>L’utilizzo di IoC Container e Beans offre molte vantaggi, tra cui:</p>
+<ul>
+  <li>Reduce la quantità di codice che dobbiamo scrivere</li>
+  <li>Facilita la gestione delle dipendenze tra le classi</li>
+  <li>Riduce l’impatto di cambiamenti nelle classi dipendenti</li>
+</ul>
+
+<p>In conclusione, Spring Framework offre molte funzionalità potenti per il creare applicazioni web e desktop efficienti e scalabili. Grazie all’IoC Container e alla configurazione dei Beans, possiamo gestire le nostre dipendenze in modo semplice e efficiente.</p>
+
+<hr />
+<p>Fonte originale: https://www.mrw.it/guide/guida-spring/</p>
+
+        </article>
+        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
+             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
+             evita dipendenze da font icon esterni. -->
+        
+        <div class="post-source-link">
+            <span class="source-link-label">Fonte originale</span>
+            <a class="source-link-anchor"
+               href="https://www.mrw.it/guide/guida-spring/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Leggi la fonte originale di: Spring Framework: IoC Container e Configurazione dei Beans">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="14" height="14"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                https://www.mrw.it/guide/guida-spring/
+            </a>
+        </div>
+        
+    </main>
+    <!-- COLONNA DESTRA: sidebar post -->
+    <aside class="post-sidebar">
+        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
+        
+        <div class="sidebar-box tags-box">
+            <span class="box-label">Argomenti</span>
+            <div class="tag-cloud-sidebar">
+                
+                    <span class="sidebar-tag">spring</span>
+                
+                    <span class="sidebar-tag">ioc</span>
+                
+                    <span class="sidebar-tag">dependency injection</span>
+                
+                    <span class="sidebar-tag">beans</span>
+                
+            </div>
+        </div>
+        
+        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
+             senza dover scorrere fino in fondo all'articolo. -->
+        
+        <div class="sidebar-box source-box">
+            <span class="box-label">Fonte Originale</span>
+            <a class="sidebar-source-anchor"
+               href="https://www.mrw.it/guide/guida-spring/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Leggi la fonte originale di: Spring Framework: IoC Container e Configurazione dei Beans">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="14" height="14"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Leggi l'articolo originale
+            </a>
+        </div>
+        
+        <!-- Box 3: libro consigliato -->
+        <div class="sidebar-box books-box">
+            <span class="box-label">Letture Consigliate</span>
+            <div class="book-card">
+                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Acquista Appunti di Programmazione su Amazon">
+                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
+                         alt="Copertina: Appunti di Programmazione"
+                         width="80">
+                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
+                </a>
+            </div>
+        </div>
+    </aside>
+</div>
+
+    <footer class="main-footer">
+        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
+    </footer>
+
+    <script>
+        /*
+         * toggleTheme: legge il tema corrente dall'attributo HTML,
+         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
+         * Non uso classi sul body per mantenere tutto centralizzato
+         * sull'elemento radice.
+         */
+        function toggleTheme() {
+            var html = document.documentElement;
+            var current = html.getAttribute('data-theme');
+            var next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        }
+    </script>
+
+</body>
+</html>

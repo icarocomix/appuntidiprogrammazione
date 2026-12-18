@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript — DevLog</title>
+    <meta name="description" content="Il post introduce la libreria JavaScript Intl.Segmenter per la segmentazione di testi a livello di parole, caratteri o frasi basata sulla lingua locale. Esegue l'elaborazione di testi internazionalizzati complessi e semplifica le comparazioni tra testi in lingue diverse.
+">
+    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
+
+    <script>
+        /*
+         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
+         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
+         * prima che il browser disegni qualsiasi elemento.
+         */
+        (function() {
+            var saved = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
+            APPUNTI DI <span>PROGRAMMAZIONE</span>
+        </div>
+
+        <!-- 
+            Il pulsante aggiorna l'attributo data-theme sull'<html> e
+            persiste la scelta nel localStorage per le sessioni future.
+        -->
+        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
+    </header>
+
+    <!--
+    Layout post: struttura a due colonne.
+    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
+    - Destra (post-sidebar): tags argomento + libro consigliato
+    
+    Ordine DOM: post-content prima, post-sidebar dopo.
+    Grid-template-areas in CSS li posiziona visivamente:
+    "content sidebar" su desktop, stacked su mobile.
+-->
+<div class="post-container">
+    <!-- COLONNA SINISTRA: contenuto principale -->
+    <main class="post-content">
+        <!-- Breadcrumb: navigazione verso la home -->
+        <nav class="post-breadcrumb" aria-label="Breadcrumb">
+            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
+            <span class="separator" aria-hidden="true">/</span>
+            <span>Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript</span>
+        </nav>
+        <!-- Tags legati all'articolo -->
+        
+        <div class="post-tags-header" aria-label="Argomenti">
+            
+                <span class="post-tag-chip">javascript</span>
+            
+                <span class="post-tag-chip">segmentazione</span>
+            
+                <span class="post-tag-chip">lingue non-latin</span>
+            
+                <span class="post-tag-chip">intelligenza artificiale</span>
+            
+        </div>
+        
+        <!-- Link al/ai PDF allegati all'articolo -->
+        
+        <!-- Corpo dell'articolo renderizzato da Kramdown -->
+        <article class="post-article-body">
+            <h2 id="introduzione-alla-segmentazione-del-testo-internazionale-con-intlsegmenter-in-javascript">Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript</h2>
+
+<p>L’ultima generazione di browser ha introdotto un’ottimale ergonomia per la segmentazione del testo locale sensibile grazie al supporto della libreria JavaScript <code class="language-plaintext highlighter-rouge">Intl.Segmenter</code>. Questa funzionalità è particolarmente utile per gestire le lingue non-Latin, dove i metodi di manipolazione standard dei stringhe saranno inaffidabili.</p>
+
+<h2 id="funzionamento">Funzionamento</h2>
+
+<p><code class="language-plaintext highlighter-rouge">Intl.Segmenter</code> consente di segmentare un testo a livello di singole parole, caratteri o frasi basandosi sulla lingua locale del testo. Questo riduce enormemente le complessità delle attività come il conteggio di parole, spaziatura e confronto di stringhe, oltre a rendere più facile l’elaborazione di testi internazionalizzati complessi.</p>
+
+<h2 id="utilizzo">Utilizzo</h2>
+
+<p>Per utilizzare <code class="language-plaintext highlighter-rouge">Intl.Segmenter</code>, è necessario passare un oggetto <code class="language-plaintext highlighter-rouge">options</code> contenente due parametri: la lingua locale (in formato BCP 47) e il livello di granularità da utilizzare: “word” per parole, “character” per singoli caratteri o “sentence” per frasi.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="kd">const</span> <span class="nx">text</span> <span class="o">=</span> <span class="dl">'</span><span class="s1">こんにちは、世界！</span><span class="dl">'</span><span class="p">;</span> <span class="c1">// Esempio di testo giapponese</span>
+<span class="kd">const</span> <span class="nx">jaSegmenter</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">Intl</span><span class="p">.</span><span class="nx">Segmenter</span><span class="p">(</span><span class="dl">'</span><span class="s1">ja-JP</span><span class="dl">'</span><span class="p">,</span> <span class="p">{</span> <span class="na">granularity</span><span class="p">:</span> <span class="dl">'</span><span class="s1">word</span><span class="dl">'</span> <span class="p">});</span>
+<span class="kd">const</span> <span class="nx">segments</span> <span class="o">=</span> <span class="nx">jaSegmenter</span><span class="p">.</span><span class="nx">segment</span><span class="p">(</span><span class="nx">text</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<p>Dopo aver segmentato il testo, è possibile filtrare solo le sezioni che rappresentano le parole usando la proprietà <code class="language-plaintext highlighter-rouge">isWordLike</code>. In questo modo, è possibile contare i caratteri e conoscere l’insieme delle parole che compongono un testo.</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
+2
+3
+</pre></td><td class="rouge-code"><pre><span class="kd">const</span> <span class="nx">words</span> <span class="o">=</span> <span class="nb">Array</span><span class="p">.</span><span class="k">from</span><span class="p">(</span><span class="nx">segments</span><span class="p">)</span>
+<span class="p">.</span><span class="nx">filter</span><span class="p">((</span><span class="nx">item</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nx">item</span><span class="p">.</span><span class="nx">isWordLike</span><span class="p">)</span>
+<span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">item</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nx">item</span><span class="p">.</span><span class="nx">value</span><span class="p">);</span>
+</pre></td></tr></tbody></table></code></pre></div></div>
+
+<h2 id="vantaggi-e-implicazioni-pratiche">Vantaggi e implicazioni pratiche</h2>
+
+<p>L’utilizzo di <code class="language-plaintext highlighter-rouge">Intl.Segmenter</code> ha molteplici vantaggi: la gestione delle parole, la spaziatura, il confronto di stringhe e la elaborazione di testi internazionalizzati complessi diventa più facile. Inoltre, consente di semplificare le comparazioni tra testi in lingue diverse, consentendo di concentrarsi sull’algoritmo senza dover occuparsi della manipolazione dei caratteri specifiche delle varie lingue.</p>
+
+<h2 id="conclusioni">Conclusioni</h2>
+
+<p>Il supporto di <code class="language-plaintext highlighter-rouge">Intl.Segmenter</code> rappresenta un passo avanti nella gestione del testo locale sensibile in JavaScript e semplifica la vita ai sviluppatori che lavorano su applicazioni o pagine con contenuti multi-lingue. Se hai domande o se hai notato qualcosa di mancante, non esitare a <a href="mailto:developerrelations@google.com">contattarci</a>.</p>
+
+<p>Spero che questo post abbia reso il mondo del testo internazionalizzato più facile e divertente da gestire!</p>
+
+<hr />
+
+<p>Fonte originale: https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/</p>
+
+        </article>
+        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
+             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
+             evita dipendenze da font icon esterni. -->
+        
+        <div class="post-source-link">
+            <span class="source-link-label">Fonte originale</span>
+            <a class="source-link-anchor"
+               href="https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Leggi la fonte originale di: Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="14" height="14"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/
+            </a>
+        </div>
+        
+    </main>
+    <!-- COLONNA DESTRA: sidebar post -->
+    <aside class="post-sidebar">
+        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
+        
+        <div class="sidebar-box tags-box">
+            <span class="box-label">Argomenti</span>
+            <div class="tag-cloud-sidebar">
+                
+                    <span class="sidebar-tag">javascript</span>
+                
+                    <span class="sidebar-tag">segmentazione</span>
+                
+                    <span class="sidebar-tag">lingue non-latin</span>
+                
+                    <span class="sidebar-tag">intelligenza artificiale</span>
+                
+            </div>
+        </div>
+        
+        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
+             senza dover scorrere fino in fondo all'articolo. -->
+        
+        <div class="sidebar-box source-box">
+            <span class="box-label">Fonte Originale</span>
+            <a class="sidebar-source-anchor"
+               href="https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Leggi la fonte originale di: Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="14" height="14"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Leggi l'articolo originale
+            </a>
+        </div>
+        
+        <!-- Box 3: libro consigliato -->
+        <div class="sidebar-box books-box">
+            <span class="box-label">Letture Consigliate</span>
+            <div class="book-card">
+                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Acquista Appunti di Programmazione su Amazon">
+                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
+                         alt="Copertina: Appunti di Programmazione"
+                         width="80">
+                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
+                </a>
+            </div>
+        </div>
+    </aside>
+</div>
+
+    <footer class="main-footer">
+        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
+    </footer>
+
+    <script>
+        /*
+         * toggleTheme: legge il tema corrente dall'attributo HTML,
+         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
+         * Non uso classi sul body per mantenere tutto centralizzato
+         * sull'elemento radice.
+         */
+        function toggleTheme() {
+            var html = document.documentElement;
+            var current = html.getAttribute('data-theme');
+            var next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        }
+    </script>
+
+</body>
+</html>

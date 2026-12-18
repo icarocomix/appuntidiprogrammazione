@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Approfondimento tecnico sulle agenzie AI per migliorare l'architettura del software (ITA) — DevLog</title>
+    <meta name="description" content="Le agenzie AI offrono diverse funzionalità per migliorare l'architettura del software, come la documentazione di servizi legacy, il test delle vulnerabilità, la generazione di prototipi rapidi, la migrazione di applicazioni legacy e il supporto ai developer.
+">
+    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
+
+    <script>
+        /*
+         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
+         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
+         * prima che il browser disegni qualsiasi elemento.
+         */
+        (function() {
+            var saved = localStorage.getItem('theme') || 'dark';
+            document.documentElement.setAttribute('data-theme', saved);
+        })();
+    </script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
+            APPUNTI DI <span>PROGRAMMAZIONE</span>
+        </div>
+
+        <!-- 
+            Il pulsante aggiorna l'attributo data-theme sull'<html> e
+            persiste la scelta nel localStorage per le sessioni future.
+        -->
+        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
+    </header>
+
+    <!--
+    Layout post: struttura a due colonne.
+    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
+    - Destra (post-sidebar): tags argomento + libro consigliato
+    
+    Ordine DOM: post-content prima, post-sidebar dopo.
+    Grid-template-areas in CSS li posiziona visivamente:
+    "content sidebar" su desktop, stacked su mobile.
+-->
+<div class="post-container">
+    <!-- COLONNA SINISTRA: contenuto principale -->
+    <main class="post-content">
+        <!-- Breadcrumb: navigazione verso la home -->
+        <nav class="post-breadcrumb" aria-label="Breadcrumb">
+            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
+            <span class="separator" aria-hidden="true">/</span>
+            <span>Approfondimento tecnico sulle agenzie AI per migliorare l'architettura del software (ITA)</span>
+        </nav>
+        <!-- Tags legati all'articolo -->
+        
+        <div class="post-tags-header" aria-label="Argomenti">
+            
+                <span class="post-tag-chip">ai</span>
+            
+                <span class="post-tag-chip">intelligenza artificiale</span>
+            
+                <span class="post-tag-chip">machine learning</span>
+            
+                <span class="post-tag-chip">big data</span>
+            
+        </div>
+        
+        <!-- Link al/ai PDF allegati all'articolo -->
+        
+        <!-- Corpo dell'articolo renderizzato da Kramdown -->
+        <article class="post-article-body">
+            <h2 id="approfondimento-tecnico-sulle-agenzie-ai-per-migliorare-larchitettura-del-software-ita">Approfondimento tecnico sulle agenzie AI per migliorare l’architettura del software (ITA)</h2>
+
+<p>Come Senior Developer, voglio approfondire un argomento che sta suscitando molta attenzione nel mondo della tecnologia: le agenzie AI per la codifica. In questo post, esploreremo cinque modi in cui queste agenzie possono aiutare a migliorare l’architettura del software di un progetto.</p>
+
+<h2 id="il-contesto">Il contesto</h2>
+
+<p>Moderni architetture spesso utilizzano servizi legacy per compiti specifici, ma potenzialmente questi servizi mancano di documentazione accurata e la loro utilizzo può essere rischioso se non si comprendono bene. Le agenzie AI possono aiutare a chiudere questo gap del conoscimento.</p>
+
+<h2 id="cinque-modi-per-utilizzare-le-agenzie-ai">Cinque modi per utilizzare le agenzie AI</h2>
+
+<h2 id="documentazione-di-un-servizio-legacy-critico">Documentazione di un servizio legacy critico</h2>
+
+<p>È comune che moderni architetture utilizzino servizi legacy per compiti specifici, come il recupero di dati da basi di dati legacy. Tuttavia, questi servizi spesso mancano di documentazione e questo può rendere difficile la loro gestione e l’integrazione con nuovi servizi. Le agenzie AI possono aiutare a generare la documentazione necessaria per il servizio legacy in modo rapido e accurato.</p>
+
+<h2 id="test-delle-vulnerabilità">Test delle vulnerabilità</h2>
+
+<p>Le agenzie AI possono essere utilizzate per testare le vulnerabilità di un sistema. Per esempio, possono essere usate per cercare dei vulnerabili SQL injection o altri tipi di attacchi. Le agenzie AI sono in grado di eseguire i test rapidamente e con precisione, riducendo così il tempo necessario al testing e aumentando la sicurezza del sistema.</p>
+
+<h2 id="generazione-di-prototipi-rapidi">Generazione di prototipi rapidi</h2>
+
+<p>Le agenzie AI possono aiutare a generare velocemente degli spostamenti di dati tra diversi servizi, come i database legacy e i nuovi servizi cloud. Questo può essere utile quando si desidera eseguire una ricerca o testare un concetto in fretta senza dover scrivere del codice manualmente.</p>
+
+<h2 id="migrazione-di-applicazioni-legacy">Migrazione di applicazioni legacy</h2>
+
+<p>Le agenzie AI possono aiutare a migliorare l’architettura di applicazioni legacy, come quelle scritte in COBOL o altro linguaggio legacy. In questo caso, le agenzie AI possono generare codice nuovo per la parte delle applicazioni che è più difficile da gestire e integrare con altri servizi moderni.</p>
+
+<h2 id="supporto-ai-developer">Supporto ai developer</h2>
+
+<p>Le agenzie AI possono essere utilizzate come assistenti virtuali dei developer, fornendo risposte in tempo reale alle domande su un determinato argomento o progetto. Questo può essere utile quando si lavora con una squadra dispersa geograficamente o quando ci sono richieste di supporto 24/7.</p>
+
+<h2 id="considerazioni-sulla-sicurezza">Considerazioni sulla sicurezza</h2>
+
+<p>Le agenzie AI sono un’evoluzione della codifica automatica e, come tali, possono rappresentare una potenziale minaccia alla sicurezza dei sistemi. In particolare, le agenzie AI possono essere utilizzate per generare codice malvagio o attacchi ad altri sistemi. Per questo motivo, è importante fare in modo che gli utenti delle agenzie AI siano consapevoli della sicurezza e abbiano un controllo su quanto viene generato con le agenzie AI.</p>
+
+<h2 id="conclusioni">Conclusioni</h2>
+
+<p>Le agenzie AI sono uno strumento potente per migliorare l’architettura del software di un progetto. Tuttavia, è importante che gli utenti siano consapevoli delle loro limitazioni e della sicurezza dei sistemi su cui si lavorano. Le agenzie AI sono una tecnologia promettente, ma la loro utilizzo richiede una buona comprensione della sicurezza.</p>
+
+        </article>
+        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
+             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
+             evita dipendenze da font icon esterni. -->
+        
+        <div class="post-source-link">
+            <span class="source-link-label">Fonte originale</span>
+            <a class="source-link-anchor"
+               href="https://www.infoq.com/articles/ai-agents-improve-software-architecture"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Leggi la fonte originale di: Approfondimento tecnico sulle agenzie AI per migliorare l'architettura del software (ITA)">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="14" height="14"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                https://www.infoq.com/articles/ai-agents-improve-software-architecture
+            </a>
+        </div>
+        
+    </main>
+    <!-- COLONNA DESTRA: sidebar post -->
+    <aside class="post-sidebar">
+        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
+        
+        <div class="sidebar-box tags-box">
+            <span class="box-label">Argomenti</span>
+            <div class="tag-cloud-sidebar">
+                
+                    <span class="sidebar-tag">ai</span>
+                
+                    <span class="sidebar-tag">intelligenza artificiale</span>
+                
+                    <span class="sidebar-tag">machine learning</span>
+                
+                    <span class="sidebar-tag">big data</span>
+                
+            </div>
+        </div>
+        
+        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
+             senza dover scorrere fino in fondo all'articolo. -->
+        
+        <div class="sidebar-box source-box">
+            <span class="box-label">Fonte Originale</span>
+            <a class="sidebar-source-anchor"
+               href="https://www.infoq.com/articles/ai-agents-improve-software-architecture"
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Leggi la fonte originale di: Approfondimento tecnico sulle agenzie AI per migliorare l'architettura del software (ITA)">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     width="14" height="14"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Leggi l'articolo originale
+            </a>
+        </div>
+        
+        <!-- Box 3: libro consigliato -->
+        <div class="sidebar-box books-box">
+            <span class="box-label">Letture Consigliate</span>
+            <div class="book-card">
+                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Acquista Appunti di Programmazione su Amazon">
+                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
+                         alt="Copertina: Appunti di Programmazione"
+                         width="80">
+                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
+                </a>
+            </div>
+        </div>
+    </aside>
+</div>
+
+    <footer class="main-footer">
+        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
+    </footer>
+
+    <script>
+        /*
+         * toggleTheme: legge il tema corrente dall'attributo HTML,
+         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
+         * Non uso classi sul body per mantenere tutto centralizzato
+         * sull'elemento radice.
+         */
+        function toggleTheme() {
+            var html = document.documentElement;
+            var current = html.getAttribute('data-theme');
+            var next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+        }
+    </script>
+
+</body>
+</html>
