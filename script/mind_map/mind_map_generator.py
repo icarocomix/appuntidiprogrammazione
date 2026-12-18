@@ -3,8 +3,8 @@
 mind_map_generator.py  v5.0
 
 Output:
-  _output/<nome_json>/overview.png|html        -- mappa globale
-  _output/<nome_json>/<01_nome_cat>.png|html   -- una per categoria
+  lavoro/output/infografiche/<nome_json>/overview.png|html        -- mappa globale
+  lavoro/output/infografiche/<nome_json>/<01_nome_cat>.png|html   -- una per categoria
 
 Utilizzo:
   python mind_map_generator.py <file.json>          # PNG (richiede matplotlib)
@@ -15,7 +15,14 @@ import argparse
 import os
 import json
 import textwrap
-import shutil
+import re
+import glob
+import unicodedata
+import sys
+
+# percorsi.py sta in script/, un livello sopra questa cartella
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import percorsi
 
 # Ho isolato matplotlib in un try/except cosi --html funziona anche
 # su macchine senza matplotlib installato.
@@ -726,6 +733,13 @@ def render_focus_html(cat: dict, output_path: str):
 # MAIN
 # =============================================================================
 
+def _safe_filename(name):
+    """Riduco il nome della categoria a ASCII minuscolo con underscore:
+    apostrofi, accenti e '/' nei nomi dei file creavano percorsi non portabili."""
+    ascii_name = unicodedata.normalize("NFKD", name.replace("&", " e ")).encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]+", "_", ascii_name.lower()).strip("_") or "categoria"
+
+
 def main():
     # Ho sostituito sys.argv manuale con argparse per avere --help automatico,
     # validazione dei tipi e un'interfaccia facilmente estendibile.
@@ -747,6 +761,11 @@ def main():
             "Non richiede matplotlib, apribile direttamente nel browser."
         )
     )
+    parser.add_argument(
+        "--output-dir",
+        default=str(percorsi.INFOGRAFICHE_OUTPUT_DIR),
+        help="Cartella base di output (default: lavoro/output/infografiche)"
+    )
     args = parser.parse_args()
 
     if not args.html and not _HAS_MPL:
@@ -755,10 +774,16 @@ def main():
         raise SystemExit(1)
 
     json_name = os.path.splitext(os.path.basename(args.input_file))[0]
-    out_dir   = os.path.join("_output", json_name)
-    if os.path.exists(out_dir):
-        shutil.rmtree(out_dir)
-    os.makedirs(out_dir)
+    out_dir   = os.path.join(args.output_dir, json_name)
+    os.makedirs(out_dir, exist_ok=True)
+
+    # Rimuovo solo i file che questo script stesso genera (overview e NN_*.ext):
+    # prima veniva cancellata l'intera cartella, perdendo anche gli altri file
+    # messi lì accanto (es. il cheatsheet PNG prodotto da table_generator.py).
+    ext = "html" if args.html else "png"
+    for old in [os.path.join(out_dir, f"overview.{ext}")] + glob.glob(os.path.join(out_dir, f"[0-9][0-9]_*.{ext}")):
+        if os.path.isfile(old):
+            os.remove(old)
 
     with open(args.input_file, encoding="utf-8-sig") as f:
         data = json.load(f)
@@ -773,7 +798,7 @@ def main():
 
     all_cats = data.get("left", []) + data.get("right", [])
     for i, cat in enumerate(all_cats, start=1):
-        safe_name = cat["name"].lower().replace(" ", "_").replace("&", "e")
+        safe_name = _safe_filename(cat["name"])
         if args.html:
             out_path = os.path.join(out_dir, f"{i:02d}_{safe_name}.html")
             render_focus_html(cat, out_path)

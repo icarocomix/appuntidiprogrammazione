@@ -1,5 +1,7 @@
 import sys
 import os
+
+import percorsi  # stesso livello: script/
 # Importiamo il tuo file (assicurati che si chiami code_formatter.py nella stessa cartella)
 try:
     import code_formatter as cf
@@ -41,7 +43,8 @@ def debug_formatting(input_path, tech="java"):
         print(formatted_output)
 
         # Scrittura su file di debug
-        output_path = "debug_output.txt"
+        percorsi.DEBUG_DIR.mkdir(parents=True, exist_ok=True)
+        output_path = str(percorsi.DEBUG_DIR / "debug_output.txt")
         with open(output_path, "w", encoding="utf-8") as f:
             f.write(formatted_output)
         

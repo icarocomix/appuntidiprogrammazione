@@ -86,3 +86,10 @@ exclude:
   - vendor/ruby/
   - .github/
   - .jekyll-cache/
+  - docs/
+  - CLAUDE.md
+  # Codice e dati di lavoro degli script: non fanno parte del sito
+  - script/
+  - lavoro/
+  - venv/
+  - __pycache__/

@@ -8,15 +8,19 @@ from pathlib import Path
 from datetime import datetime
 from openai import OpenAI
 
+# percorsi.py sta in script/, un livello sopra questa cartella
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import percorsi
+
 # ---------------------------------------------------------------------------
 # CONFIGURAZIONE MODELLI
 # ---------------------------------------------------------------------------
 
 MODEL_CRITIC = "nvidia/nemotron-3-super-120b-a12b:free"
-KEY_CRITIC   = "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"
+KEY_CRITIC   = os.environ.get("OPENROUTER_API_KEY_CRITIC") or os.environ.get("OPENROUTER_API_KEY", "")
 
 MODEL_LOGIC  = "minimax/minimax-m2.5:free"
-KEY_LOGIC    = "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"
+KEY_LOGIC    = os.environ.get("OPENROUTER_API_KEY_LOGIC") or os.environ.get("OPENROUTER_API_KEY", "")
 
 LOCAL_MODEL_CRITIC = "gemma2:latest"
 LOCAL_MODEL_LOGIC  = "qwen2.5-coder:latest"
@@ -31,11 +35,14 @@ MAX_TOTAL_CHARS = 1_000_000
 
 class ModelProvider:
     def __init__(self):
-        self.client_critic_remote = OpenAI(api_key=KEY_CRITIC, base_url="https://openrouter.ai/api/v1")
-        self.client_logic_remote  = OpenAI(api_key=KEY_LOGIC,  base_url="https://openrouter.ai/api/v1")
+        self.client_critic_remote = OpenAI(api_key=KEY_CRITIC or "assente", base_url="https://openrouter.ai/api/v1")
+        self.client_logic_remote  = OpenAI(api_key=KEY_LOGIC or "assente",  base_url="https://openrouter.ai/api/v1")
         self.client_local = OpenAI(api_key="ollama", base_url=OLLAMA_URL)
-        # Se il remoto fallisce una volta, non ci riproviamo più per questa esecuzione
-        self.remote_active = True
+        # Se il remoto fallisce una volta, non ci riproviamo più per questa esecuzione.
+        # Senza chiavi OpenRouter nell'ambiente lavoro direttamente in locale con Ollama.
+        self.remote_active = bool(KEY_CRITIC and KEY_LOGIC)
+        if not self.remote_active:
+            print("    [INFO] OPENROUTER_API_KEY non impostata: uso solo i modelli locali Ollama.")
 
     def get_completion(self, task_type, system_prompt, user_content):
         is_critic = (task_type == "critic")
@@ -104,8 +111,8 @@ Tono: prima persona, divulgativo ma tecnico.""",
 
         "mindmap": """TASK 2: MAPPA MENTALE JSON (mindmap.json)
 Crea una mappa mentale bilanciata e profonda basata sui concetti chiave del libro.
-Suddividi gli argomenti in macro-categorie logiche (da 3 a 5 per il lato 'left' e da 3 a 5 per il lato 'right').
-Ogni macro-categoria ha almeno 5 ulteriori sotto-categorie.
+Suddividi gli argomenti in 6 macro-categorie logiche: 3 per il lato 'left' e 3 per il lato 'right'.
+Ogni macro-categoria ha da 4 a 6 sotto-punti.
 
 REGOLE STRUTTURALI OBBLIGATORIE:
 1. "title": Titolo del Libro. Se lungo, usa '\\n' per andare a capo.
@@ -113,7 +120,7 @@ REGOLE STRUTTURALI OBBLIGATORIE:
 3. Ogni categoria deve avere:
    - "name": titolo evocativo per la macro-categoria.
    - "color": codice esadecimale (es: #e74c3c).
-   - "items": lista sotto-categorie di esattamente alemeno 5 sotto-punti.
+   - "items": lista di 4-6 sotto-punti.
 4. Ogni sotto-punto è un array di due stringhe: ["Etichetta Breve", "Descrizione di una riga"].
 
 ESEMPIO FORMATO:
@@ -147,6 +154,8 @@ REGOLE DI STRUTTURA:
    - {"type": "kv_list", "items": [{"key": "...", "value": "..."}]}
    - {"type": "shot_grid", "items": [{"label": "TAG", "style": "zero|one|few", "text": "..."}]}
    - {"type": "check_grid", "items": [...]}
+   - {"type": "text_block", "content": "..."}
+   - {"type": "tags", "items": ["...", "..."]}
    - {"type": "note", "content": "...", "html": true}
    - {"type": "section_label", "content": "..."}
    - {"type": "divider"}
@@ -203,9 +212,8 @@ def main():
     force_regenerate = "--force" in sys.argv
     provider = ModelProvider()
     
-    base_dir = Path(__file__).parent
-    libri_dir = base_dir / "libri"
-    out_dir = base_dir / "output"
+    libri_dir = percorsi.LIBRI_TESTI_DIR
+    out_dir = percorsi.LIBRI_OUTPUT_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
 
     txt_files = list(libri_dir.glob("*.txt"))
@@ -221,8 +229,9 @@ def main():
         
         book_content = filepath.read_text(encoding="utf-8")
         book_out_dir = out_dir / book_name
-        # Sottocartella per i summary temporanei
-        cache_dir = book_out_dir / "cache_summaries"
+        # I summary dei blocchi sono costosi da ricalcolare ma non sono un risultato:
+        # li tengo in lavoro/cache/ così la cartella di output contiene solo i file da usare
+        cache_dir = percorsi.CACHE_LIBRI_DIR / book_name
         book_out_dir.mkdir(parents=True, exist_ok=True)
 
         tasks = [

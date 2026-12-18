@@ -70,13 +70,22 @@ def format_with_prettier(code_string: str, language: str) -> str:
     if not parser:
         return code_string
 
+    # Prettier 3 non carica più i plugin in automatico: il parser "java" esiste solo
+    # passando esplicitamente prettier-plugin-java. Eseguo npx dalla radice del repo,
+    # dove si trova node_modules, così il risultato non dipende dalla cartella corrente.
+    cmd = ['npx', 'prettier', '--parser', parser, '--tab-width', '4']
+    if parser == "java":
+        cmd += ['--plugin', 'prettier-plugin-java']
+    repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
     try:
         process = subprocess.Popen(
-            ['npx', 'prettier', '--parser', parser, '--tab-width', '4'],
+            cmd,
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
             text=True,
+            cwd=repo_root,
             shell=True if os.name == 'nt' else False
         )
         stdout, stderr = process.communicate(input=code_string)

@@ -2,15 +2,21 @@ import feedparser
 import json
 import os
 import subprocess
+import sys
 import requests
+from pathlib import Path
 from datetime import datetime, timedelta, timezone
 
 # Configurazione
 FEED_URLS = [
     "https://www.youtube.com/feeds/videos.xml?channel_id=UCKssZEARhK7TT_5DEZmtMpw",
 ]
-DB_FILE = "download_history.json"
-VIDEO_TO_TEXT_SCRIPT = "video_to_text.py"
+# percorsi.py sta in script/, un livello sopra questa cartella
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import percorsi
+
+DB_FILE = str(percorsi.YOUTUBE_STORICO_JSON)
+VIDEO_TO_TEXT_SCRIPT = str(Path(__file__).resolve().parent / "video_to_text.py")
 
 HEADERS = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
@@ -28,6 +34,7 @@ def load_history():
         return {}
 
 def save_history(history):
+    os.makedirs(os.path.dirname(DB_FILE), exist_ok=True)
     with open(DB_FILE, 'w') as f:
         json.dump(history, f, indent=4)
 
@@ -37,8 +44,8 @@ def parse_date(date_str):
 def run_video_to_text(video_url):
     print(f"--> Eseguo {VIDEO_TO_TEXT_SCRIPT} per: {video_url}")
     try:
-        # Uso 'python' o 'python3' a seconda del tuo alias di sistema
-        subprocess.run(["python3", VIDEO_TO_TEXT_SCRIPT, video_url], check=True)
+        # Uso lo stesso interprete di questo script: è quello con faster-whisper installato
+        subprocess.run([sys.executable, VIDEO_TO_TEXT_SCRIPT, video_url], check=True)
         return True
     except Exception as e:
         print(f"Errore nell'esecuzione dello script esterno: {e}")

@@ -265,6 +265,48 @@ class LayoutEngine:
 
 # ─── HTML Generation ──────────────────────────────────────────────────────────
 
+# Campi obbligatori per ogni tipo di blocco, allineati a render_cb in template.html.j2.
+# Il template ignora in silenzio i campi sconosciuti: un JSON prodotto da un LLM con
+# "text" al posto di "content" generava una card vuota senza alcun avviso.
+BLOCK_REQUIRED = {
+    "table":         ["rows"],
+    "list":          ["items"],
+    "kv_list":       ["items"],
+    "text_block":    ["content"],
+    "tags":          ["items"],
+    "check_grid":    ["items"],
+    "shot_grid":     ["items"],
+    "section_label": ["content"],
+    "divider":       [],
+    "note":          ["content"],
+}
+CARD_COLORS = {"orange", "green", "blue", "navy", "amber", "teal", "red", "darkgreen", "purple"}
+
+
+def validate_cards(cards: list) -> list:
+    """Restituisco l'elenco dei problemi di schema trovati nelle card (lista vuota = JSON valido)."""
+    problems = []
+    for ci, card in enumerate(cards, start=1):
+        where = f"card {ci} ({card.get('title', '?')})"
+        if card.get("color") and card["color"] not in CARD_COLORS:
+            problems.append(f"{where}: colore '{card['color']}' non previsto ({', '.join(sorted(CARD_COLORS))})")
+        for bi, block in enumerate(card.get("content", []), start=1):
+            btype = block.get("type")
+            if btype not in BLOCK_REQUIRED:
+                problems.append(f"{where}, blocco {bi}: tipo '{btype}' sconosciuto")
+                continue
+            for field in BLOCK_REQUIRED[btype]:
+                if field not in block:
+                    problems.append(f"{where}, blocco {bi} ({btype}): manca il campo '{field}' "
+                                    f"(presenti: {', '.join(k for k in block if k != 'type') or 'nessuno'})")
+            items = block.get("items", [])
+            if btype == "kv_list" and any(not isinstance(i, dict) or "key" not in i or "value" not in i for i in items):
+                problems.append(f"{where}, blocco {bi} (kv_list): ogni item deve essere {{key, value}}")
+            if btype == "shot_grid" and any(not isinstance(i, dict) or "text" not in i for i in items):
+                problems.append(f"{where}, blocco {bi} (shot_grid): ogni item deve essere {{label, style, text}}")
+    return problems
+
+
 def generate_html(meta: dict, rows: list, template_path: Path) -> str:
     """
     Ho usato Jinja2 con autoescape attivo per tutti i valori utente
@@ -392,6 +434,13 @@ Esempi:
 
     if not cards:
         sys.exit("❌  Il JSON non contiene card.")
+
+    problems = validate_cards(cards)
+    if problems:
+        print("❌  Schema del JSON non valido: questi blocchi uscirebbero vuoti nel PNG.")
+        for pr in problems:
+            print(f"   - {pr}")
+        sys.exit(1)
 
     # ── Layout engine ────────────────────────────────────────────────────────
     engine = LayoutEngine()

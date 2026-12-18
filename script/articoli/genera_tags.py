@@ -3,15 +3,21 @@ import json
 import requests
 import hashlib
 from collections import Counter
+import sys
+from pathlib import Path
+
+# percorsi.py sta in script/, un livello sopra questa cartella
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import percorsi
 
 # ---------------------------------------------------------------------------
 # Configurazione centralizzata: tengo tutto qui per modifiche rapide
 # ---------------------------------------------------------------------------
 API_URL      = "http://localhost:11434/api/generate"
 MODEL_NAME   = "qwen2.5-coder:3b"
-ARTICOLI_DIR = "_articoli"
-CACHE_FILE   = "tag_cache.json"
-OUTPUT_FILE  = "top_tags.txt"
+ARTICOLI_DIR = str(percorsi.ARTICOLI_DIR)
+CACHE_FILE   = str(percorsi.TAG_CACHE_JSON)
+OUTPUT_FILE  = str(percorsi.TOP_TAGS_TXT)
 TOP_N        = 20
 
 # ---------------------------------------------------------------------------

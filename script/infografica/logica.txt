@@ -43,3 +43,7 @@ Ottimizzazioni prioritarie per CPU-only:
 Usa mistral:7b-instruct-q4_K_M (quantizzazione 4-bit bilanciata) invece di Q8
 Abilita num_thread in Ollama pari ai core fisici (non logici)
 Implementa un layer di cache disco (pickle) sui risultati di estrazione per chunk già processati — un re-run su documento modificato rigenera solo i chunk cambiati
+
+find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null
+find . -name "*.pyc" -delete
+streamlit run app.py

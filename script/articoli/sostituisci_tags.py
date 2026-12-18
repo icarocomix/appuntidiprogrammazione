@@ -2,12 +2,18 @@ import os
 import re
 import json
 import requests
+import sys
+from pathlib import Path
+
+# percorsi.py sta in script/, un livello sopra questa cartella
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import percorsi
 
 # ---------------------------------------------------------------------------
 # Configurazione
 # ---------------------------------------------------------------------------
-ARTICOLI_DIR = "_articoli"
-CACHE_FILE   = "tag_cache.json"
+ARTICOLI_DIR = str(percorsi.ARTICOLI_DIR)
+CACHE_FILE   = str(percorsi.TAG_CACHE_JSON)
 API_URL      = "http://localhost:11434/api/generate"
 MODEL_NAME   = "qwen2.5-coder:3b"
 

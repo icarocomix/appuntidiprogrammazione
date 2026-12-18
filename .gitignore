@@ -1,1 +1,11 @@
 **/output*/
+_nuovi_articoli/
+__pycache__/
+
+# Dati di lavoro (vedi script/percorsi.py): si versionano solo lavoro/input
+# (esclusi i video) e lavoro/stato; output, cache e log restano in locale
+lavoro/output/
+lavoro/cache/
+lavoro/log/
+lavoro/input/video/
+lavoro/privato/

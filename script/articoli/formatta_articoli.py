@@ -1,5 +1,11 @@
 import os
 import re
+import sys
+from pathlib import Path
+
+# percorsi.py sta in script/, un livello sopra questa cartella
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import percorsi
 
 def process_articles(directory):
     if not os.path.exists(directory):
@@ -46,4 +52,4 @@ def process_articles(directory):
                     print(f"Sistemato (doppia linea inclusa): {filename}")
 
 if __name__ == "__main__":
-    process_articles("_articoli")
+    process_articles(str(percorsi.ARTICOLI_DIR))

@@ -1,107 +1,100 @@
 import os
-import re
-import argparse
 import sys
+import argparse
+from pathlib import Path
+from tqdm import tqdm
 from yt_dlp import YoutubeDL
 from faster_whisper import WhisperModel
 
-# Configurazione del modello ottimizzata per CPU
+# percorsi.py sta in script/, un livello sopra questa cartella
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import percorsi
+
+# Inizializzo il modello una sola volta all'avvio dello script.
+# La configurazione è ottimizzata per CPU come richiesto.
 model_size = "medium"
 model = WhisperModel(
-    model_size, 
-    device="cpu", 
-    compute_type="int8", 
-    cpu_threads=8, 
+    model_size,
+    device="cpu",
+    compute_type="int8",
+    cpu_threads=8,
     num_workers=4
 )
 
-def sanitize_filename(name):
-    """
-    Sostituisce spazi e caratteri non validi con underscore.
-    Contrae underscore multipli in uno solo e pulisce i bordi.
-    """
-    # Mi assicuro di gestire i caratteri accentati ma pulisco il resto per evitare problemi al file system
-    name = re.sub(r'[^\w]', '_', name)
-    # Riduco le sequenze di underscore per una questione di pulizia estetica del nome file
-    name = re.sub(r'_+', '_', name)
-    return name.strip('_')
+def trascrivi_file(file_path, output_filename=None):
+    if not os.path.exists(file_path):
+        print(f"Errore: Il file {file_path} non esiste.")
+        return
 
-def process_single_video(url):
-    """
-    Gestisce l'intero workflow per un singolo URL passato da terminale.
-    """
-    print(f"\n--- Inizio elaborazione: {url} ---")
-    
-    # 1. Recupero metadati per il titolo
-    ydl_opts_info = {'quiet': True, 'noplaylist': True}
-    with YoutubeDL(ydl_opts_info) as ydl:
-        try:
-            info_dict = ydl.extract_info(url, download=False)
-            video_title = info_dict.get('title', "video_output")
-            clean_title = sanitize_filename(video_title)
-        except Exception as e:
-            print(f"Errore nel recupero metadati: {e}")
-            clean_title = "video_fallback"
+    if not output_filename:
+        output_filename = os.path.splitext(os.path.basename(file_path))[0] + ".txt"
+    # Le trascrizioni vanno sempre in lavoro/output/trascrizioni/, qualunque sia la cartella corrente
+    percorsi.TRASCRIZIONI_DIR.mkdir(parents=True, exist_ok=True)
+    output_filename = str(percorsi.TRASCRIZIONI_DIR / os.path.basename(output_filename))
 
-    # Uso un nome temporaneo univoco basato sul PID per evitare collisioni se lanciato in parallelo
-    base_filename = f"audio_temp_{os.getpid()}"
-    final_mp3 = f"{base_filename}.mp3"
+    print(f"Inizio trascrizione: {file_path}")
     
-    # 2. Configurazione e download audio
-    ydl_opts_dl = {
+    # 1. Otteniamo le informazioni sul file per sapere quanto è lungo
+    # Nota: model.transcribe può restituire un oggetto info se non iterato subito
+    segments, info = model.transcribe(
+        file_path,
+        beam_size=5,
+        language="it",
+        vad_filter=True
+    )
+    
+    # info.duration ci dice esattamente quanto dura l'audio (in secondi)
+    print(f"Durata audio stimata: {info.duration / 60:.2f} minuti")
+
+    # 2. Inizializziamo la barra di progressione
+    # total=info.duration ci permette di vedere la % basata sul tempo reale
+    pbar = tqdm(total=int(info.duration), unit="sec", desc="Progressione trascrizione")
+
+    with open(output_filename, "w", encoding="utf-8") as f:
+        for segment in segments:
+            # Scriviamo il testo
+            f.write(f"[{segment.start:.2f}s] {segment.text.strip()}\n")
+            f.flush() # Assicuriamo la scrittura su disco
+            
+            # 3. Aggiorniamo la barra basandoci sul tempo di fine del segmento corrente
+            pbar.update(int(segment.end - segment.start))
+            
+    pbar.close()
+    print(f"\nTrascrizione completata: {output_filename}")
+
+def scarica_e_trascrivi(url):
+    """
+    Gestisce il download dell'audio e la successiva trascrizione.
+    """
+    temp_audio = f"temp_audio_{os.getpid()}.mp3"
+    
+    ydl_opts = {
         'format': 'bestaudio/best',
-        'outtmpl': base_filename,
-        'postprocessors': [{
-            'key': 'FFmpegExtractAudio',
-            'preferredcodec': 'mp3',
-            'preferredquality': '128',
-        }],
-        'noplaylist': True,
-        'quiet': True,
-        'sleep_interval': 2,
-        'user_agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        'outtmpl': 'temp_download',
+        'postprocessors': [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3', 'preferredquality': '128'}],
+        'quiet': True
     }
 
     try:
-        with YoutubeDL(ydl_opts_dl) as ydl:
+        print(f"Download in corso da: {url}...")
+        with YoutubeDL(ydl_opts) as ydl:
             ydl.download([url])
         
-        # 3. Trascrizione con Whisper
-        print(f"Inizio trascrizione: {video_title}")
-        segments, info = model.transcribe(
-            final_mp3, 
-            beam_size=1, 
-            language="it",
-            vad_filter=True
-        )
+        # Dopo il download, trascrivo il file appena creato
+        trascrivi_file("temp_download.mp3", output_filename="trascrizione_online.txt")
         
-        # 4. Scrittura del file di testo
-        output_file = f"{clean_title}.txt"
-        with open(output_file, "w", encoding="utf-8") as f:
-            # Scrivo i segmenti man mano che vengono generati per ottimizzare l'uso della RAM
-            for segment in segments:
-                f.write(f"{segment.text.strip()} ")
-        
-        print(f"Processo completato con successo!")
-        print(f"File generato: {output_file}")
-        
-    except Exception as e:
-        print(f"Errore durante l'elaborazione del video: {e}")
     finally:
-        # Mi assicuro di pulire il file audio temporaneo anche in caso di errore nella trascrizione
-        if os.path.exists(final_mp3):
-            os.remove(final_mp3)
+        if os.path.exists(temp_audio):
+            os.remove(temp_audio)
 
 if __name__ == "__main__":
-    # Configuro il parser per leggere l'URL direttamente dal terminale
-    # Scelgo 'url' come argomento posizionale obbligatorio
-    parser = argparse.ArgumentParser(description="Scarica l'audio di un video YouTube e lo trascrive usando Faster Whisper.")
-    parser.add_argument("url", help="L'URL del video YouTube da elaborare")
+    parser = argparse.ArgumentParser(description="Tool per trascrizione video (Locale o URL).")
+    parser.add_argument("input", help="Percorso del file locale oppure URL del video")
     
     args = parser.parse_args()
     
-    # Controllo se l'utente ha fornito un URL minimo, altrimenti stampo l'help
-    if args.url:
-        process_single_video(args.url)
+    # Logica decisionale: se l'input inizia per http, scarico, altrimenti trascrivo il file.
+    if args.input.lower().startswith("http"):
+        scarica_e_trascrivi(args.input)
     else:
-        parser.print_help()
+        trascrivi_file(args.input)

@@ -21,6 +21,7 @@ import math
 import textwrap
 from pathlib import Path
 
+import percorsi  # stesso livello: script/
 import yaml  # pip install pyyaml
 from playwright.sync_api import sync_playwright  # pip install playwright + playwright install chromium
 
@@ -28,7 +29,7 @@ from playwright.sync_api import sync_playwright  # pip install playwright + play
 # Costanti di configurazione
 # ---------------------------------------------------------------------------
 
-ARTICOLI_DIR   = Path("_articoli")
+ARTICOLI_DIR   = percorsi.ARTICOLI_DIR
 SLIDES_MAX     = 10
 LINES_PER_SLIDE = 20
 IMG_SIZE       = 1080          # px, larghezza e altezza della slide quadrata

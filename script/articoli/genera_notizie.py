@@ -1,4 +1,5 @@
-# pipenv run python genera_notizie.py
+#!/usr/bin/env python3
+# Uso: ./genera_notizie.py [opzioni]  oppure  python3 genera_notizie.py [opzioni]  (anche dal menu: python3 script/menu.py)
 
 # --date YYYY-MM-DD
 # Imposta manualmente la “data di sessione”.
@@ -7,17 +8,27 @@
 # nominare cartelle e file
 # scrivere la data nel front matter
 # Se omesso → usa la data odierna.
-# 
+# NON filtra le notizie: per quello servono --dopo-ultima o --dal.
+#
+# --dopo-ultima
+# Tiene solo le notizie pubblicate dalle fonti DOPO la data dell'ultima notizia
+# già online nel blog (ramo main su GitHub, aggiornato con git fetch) e non oltre oggi.
+# Le notizie di cui non si trova la data di pubblicazione vengono scartate.
+#
+# --dal YYYY-MM-DD
+# Come --dopo-ultima, ma con una data scelta a mano: tiene le notizie pubblicate
+# dal giorno indicato (incluso) a oggi.
+#
 # --regenerate
 # Non scarica nulla.
 # Non usa AI.
 # Non fa scraping.
-# Rigenera SOLO le immagini per tutti i file .md già presenti in output/.
+# Rigenera SOLO le immagini per tutti i file .md già presenti in lavoro/output/notizie/.
 # 
 # --fix-frontmatter
 # Non scarica nulla.
 # Non genera immagini.
-# Rigenera SOLO il front matter YAML dei file .md in output/.
+# Rigenera SOLO il front matter YAML dei file .md in lavoro/output/notizie/.
 # 
 # --libri
 # Non scarica nulla.
@@ -30,32 +41,56 @@ import asyncio
 import re
 import sys
 import argparse
-from datetime import datetime
+import random
+import subprocess
+import tempfile
+from datetime import date, datetime
 from pathlib import Path
+from urllib.parse import parse_qs, urlparse
 import requests
 from bs4 import BeautifulSoup
-import yt_dlp
-import whisper
-import ollama
 from playwright.async_api import async_playwright
+# whisper, yt_dlp e ollama li importo solo quando servono (vedi _ollama, get_whisper_model,
+# transcribe_video): così --regenerate e --libri funzionano anche dove mancano, e non pago
+# l'import di torch se non trascrivo nulla.
+
+# percorsi.py sta in script/, un livello sopra questa cartella
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import percorsi
 
 # --- CONFIGURAZIONE ---
 TARGET_TOPICS = ["jdk", "java", "js", "javascript", "python", "postgresql", "postgis", "ai", "intelligenza artificiale", "machine learning", "llm", "big data", "news"]
+
+# Cerco gli argomenti come parole intere (con il plurale in -s, es. "LLMs"): cercandoli come
+# sottostringhe "ai" compariva in "chain", "availability", "maintain" e selezionava link estranei.
+TOPIC_RE = re.compile(r'\b(?:' + '|'.join(re.escape(t) for t in TARGET_TOPICS) + r')s?\b', re.IGNORECASE)
 BASE_URLS = [
-    "https://dev.to/"
-    "https://www.mrw.it/coding/",
+    # Tolte nel dicembre 2026 perché con --dopo-ultima non producevano quasi mai notizie:
+    # mrw.it (articoli vecchi), inside.java, dev.java e ainews.it (nessuna data di pubblicazione),
+    # zeusnews.it (pochissimi link pertinenti).
+    "https://dev.to/",
     "https://techfromthenet.it/software/news-produttivita/",
     "https://www.infoq.com/java/news/",
-    "https://inside.java/",
-    "https://www.zeusnews.it/",
-    "https://ainews.it/ultime-notizie/",
-    "https://developer.mozilla.org/en-US/blog/"
+    "https://developer.mozilla.org/en-US/blog/",
     "https://developers.googleblog.com/",
-    "https://dev.java/news/",
-    "https://inside.java/"
+    # Fonti aggiunte dopo una prova con la logica dello script (dicembre 2026): rispondono a
+    # requests, hanno link pertinenti in home page e dichiarano la data di pubblicazione,
+    # necessaria a --dopo-ultima. Escluse perché senza data o bloccate: spring.io, nodejs.org,
+    # devblogs TypeScript, djangoproject.com, research.google, hwupgrade.it, blogs.oracle.com (403).
+    "https://blog.python.org/",                          # Python: blog ufficiale dei rilasci
+    "https://blog.jetbrains.com/idea/",                  # Java: IntelliJ IDEA ed ecosistema JVM
+    "https://planet.postgresql.org/",                    # PostgreSQL: aggregatore dei blog della comunità
+    "https://www.postgresql.org/about/newsarchive/",     # PostgreSQL: annunci ufficiali
+    "https://huggingface.co/blog",                       # IA: modelli e librerie open source
+    "https://pytorch.org/blog/",                         # IA: machine learning, PyTorch Foundation
+    "https://www.anthropic.com/news",                    # IA: annunci su modelli e ricerca
+    "https://www.html.it/news/",                         # notizie per sviluppatori in italiano
+    "https://www.punto-informatico.it/",                 # notizie tech in italiano
 ]
 
-CACHE_FILE = "output/processed_urls.json"
+# Mappa URL → .md (relativo alla radice del repo): è lo stato che evita di rielaborare
+# una notizia, quindi sta in lavoro/stato/ e non tra gli output rigenerabili.
+CACHE_FILE = str(percorsi.NOTIZIE_ELABORATE_JSON)
 
 TECH_PALETTE = {
     "java": {
@@ -97,6 +132,18 @@ BOOK_PALETTE = {
 # URL del blog: costante condivisa tra le slide tech e le slide libro.
 BLOG_URL = "icarocomix.github.io/appuntidiprogrammazione"
 
+# Limiti della trascrizione: Whisper gira su CPU, quindi scarto i video lunghi
+# (dirette, conferenze) e trascrivo al massimo pochi video per articolo.
+MAX_VIDEO_SECONDS = 20 * 60
+MAX_VIDEOS_PER_ARTICLE = 2
+
+# Numero massimo di notizie nuove generate per esecuzione.
+MAX_NEWS_PER_RUN = 5
+
+# Ramo pubblicato su GitHub Pages: è il riferimento per "ultima notizia online".
+PUBLISHED_REMOTE = "origin"
+PUBLISHED_BRANCH = "main"
+
 
 def log(message):
     """Stampo un log con timestamp dettagliato per monitorare i tempi di esecuzione."""
@@ -112,23 +159,36 @@ def parse_arguments():
         '--date',
         type=str,
         default=None,
-        help='Data di sessione nel formato YYYY-MM-DD (es: 2026-04-09). Se omessa usa la data odierna.'
+        help='Data di sessione nel formato YYYY-MM-DD (es: 2026-04-09): nomi dei file e data nel front matter. '
+             'Se omessa usa la data odierna. Non filtra le notizie.'
+    )
+    filtro = parser.add_mutually_exclusive_group()
+    filtro.add_argument(
+        '--dopo-ultima',
+        action='store_true',
+        help='Tiene solo le notizie pubblicate dopo l\'ultima notizia già online nel blog (ramo main su GitHub).'
+    )
+    filtro.add_argument(
+        '--dal',
+        type=str,
+        default=None,
+        help='Tiene solo le notizie pubblicate dal giorno indicato (YYYY-MM-DD, incluso) a oggi.'
     )
     parser.add_argument(
         '--regenerate',
         action='store_true',
-        help='Itera su tutti i file .md in output/ e rigenera tutte le immagini. Non scarica nulla.'
+        help='Itera su tutti i file .md in lavoro/output/notizie/ e rigenera tutte le immagini. Non scarica nulla.'
     )
     parser.add_argument(
         '--fix-frontmatter',
         action='store_true',
-        help='Rigenera il front matter YAML di tutti i file .md in output/. Non scarica nulla, non rigenera immagini.'
+        help='Rigenera il front matter YAML di tutti i file .md in lavoro/output/notizie/. Non scarica nulla, non rigenera immagini.'
     )
     parser.add_argument(
         '--libri',
         type=str,
         nargs='?',
-        const='_libri',   # se l’utente scrive solo --libri, usa la cartella come fallback
+        const=str(percorsi.LIBRI_DIR),   # se l’utente scrive solo --libri, usa la cartella come fallback
         help='Genera le slide "consigli di lettura" per un singolo file .md oppure per l’intera cartella _libri/.'
     )
 
@@ -141,17 +201,58 @@ def resolve_session_date(date_arg):
     un errore esplicito invece di procedere con una data malformata che
     corromperebbe i nomi delle cartelle e i front matter dei file .md."""
     if date_arg is not None:
-        try:
-            datetime.strptime(date_arg, "%Y-%m-%d")
-            return date_arg
-        except ValueError:
-            log(f"ERRORE: --date '{date_arg}' non è nel formato YYYY-MM-DD. Esempio corretto: 2026-04-09")
-            sys.exit(1)
+        return parse_cli_date(date_arg, "--date").isoformat()
     return datetime.now().strftime("%Y-%m-%d")
 
 
-log("Inizializzazione Whisper (modello base)...")
-whisper_model = whisper.load_model("base")
+def parse_cli_date(value, option):
+    """Valido una data passata da riga di comando (YYYY-MM-DD) ed esco con un errore chiaro se è malformata."""
+    try:
+        return datetime.strptime(value, "%Y-%m-%d").date()
+    except ValueError:
+        log(f"ERRORE: {option} '{value}' non è nel formato YYYY-MM-DD. Esempio corretto: 2026-04-09")
+        sys.exit(1)
+
+
+def resolve_min_publication_date(args):
+    """Ricavo la data minima di pubblicazione (inclusa) delle notizie da tenere, o None se non filtro.
+    Con --dopo-ultima includo anche il giorno dell'ultima notizia online: le notizie di quel giorno
+    già elaborate sono nella cache delle URL e vengono saltate comunque, mentre quelle uscite più
+    tardi nello stesso giorno andrebbero perse con un confronto stretto."""
+    if args.dal:
+        return parse_cli_date(args.dal, "--dal")
+    if not args.dopo_ultima:
+        return None
+    last = last_published_news_date()
+    if last is None:
+        log("ERRORE: non trovo nessuna notizia pubblicata nel blog: usa --dal YYYY-MM-DD per indicare la data a mano.")
+        sys.exit(1)
+    last_day, last_path = last
+    log(f"Ultima notizia online: {last_day.isoformat()} ({last_path}).")
+    unpublished = count_unpublished_local_news(last_day)
+    if unpublished:
+        log(f"Attenzione: in _articoli/ ci sono {unpublished} notizie più recenti non ancora pubblicate con deploy.sh.")
+    return last_day
+
+
+# Carico Whisper solo alla prima trascrizione: le modalità --libri, --regenerate
+# e --fix-frontmatter non trascrivono nulla e non devono pagare il caricamento del modello.
+_whisper_model = None
+
+
+def get_whisper_model():
+    global _whisper_model
+    if _whisper_model is None:
+        import whisper  # import pesante (torch): lo pago solo alla prima trascrizione
+        log("Inizializzazione Whisper (modello base)...")
+        _whisper_model = whisper.load_model("base")
+    return _whisper_model
+
+
+def _ollama():
+    """Importo ollama solo dove serve: --regenerate e --libri non lo usano."""
+    import ollama
+    return ollama
 
 
 # --- CACHE ---
@@ -183,25 +284,157 @@ def slugify(text):
     return re.sub(r'[-\s]+', '-', text).strip('-')
 
 
-def find_youtube_links(soup):
-    """Identifico link YouTube nel corpo della pagina, escludendo duplicati."""
-    yt_links = []
-    for a in soup.find_all('a', href=True):
-        href = a['href']
-        if "youtube.com/watch" in href or "youtu.be/" in href:
-            clean_url = href.split('&')[0]
-            yt_links.append(clean_url)
-    return list(set(yt_links))
+# --- VIDEO YOUTUBE ---
+
+_YT_ID_RE = re.compile(r'^[A-Za-z0-9_-]{11}$')
+_YT_HOSTS = ("youtube.com", "youtube-nocookie.com")
+
+
+def youtube_video_id(url):
+    """Ricavo l'ID del video da un URL YouTube in qualunque forma (watch, youtu.be,
+    embed, shorts, live, nocookie). Leggo il parametro v dalla query invece di tagliare
+    sulla prima '&', perché in link come watch?feature=share&v=ID l'ID viene dopo.
+    Restituisco None se l'URL non è un video YouTube."""
+    if not url:
+        return None
+    url = url.strip()
+    if url.startswith("//"):
+        url = "https:" + url
+    try:
+        parsed = urlparse(url)
+    except ValueError:
+        return None
+    host = (parsed.hostname or "").lower()
+    for prefix in ("www.", "m."):
+        if host.startswith(prefix):
+            host = host[len(prefix):]
+    candidate = None
+    if host == "youtu.be":
+        candidate = parsed.path.lstrip("/").split("/")[0]
+    elif host in _YT_HOSTS:
+        parts = [p for p in parsed.path.split("/") if p]
+        if parts[:1] == ["watch"]:
+            candidate = parse_qs(parsed.query).get("v", [None])[0]
+        elif len(parts) >= 2 and parts[0] in ("embed", "shorts", "live", "v"):
+            candidate = parts[1]
+    if candidate and _YT_ID_RE.match(candidate):
+        return candidate
+    return None
+
+
+def find_youtube_videos(container):
+    """Cerco i video YouTube nel contenitore dato (il corpo dell'articolo, già ripulito da
+    menu, barre laterali e piè di pagina): link <a>, ma soprattutto iframe incorporati, anche
+    con caricamento differito (data-src). Normalizzo ogni video a un URL canonico, così lo
+    stesso video scritto in forme diverse viene trascritto una volta sola, e mantengo
+    l'ordine della pagina: il primo video è di solito quello principale."""
+    found = []
+    seen = set()
+    for tag in container.find_all(['a', 'iframe', 'embed']):
+        for attr in ('href', 'src', 'data-src', 'data-lazy-src'):
+            video_id = youtube_video_id(tag.get(attr))
+            if video_id and video_id not in seen:
+                seen.add(video_id)
+                found.append(f"https://www.youtube.com/watch?v={video_id}")
+    return found
+
+
+# --- DATA DI PUBBLICAZIONE ---
+
+# Meta tag che i siti usano per la data di pubblicazione, in ordine di affidabilità.
+_DATE_META_KEYS = (
+    "article:published_time", "og:published_time", "datepublished", "publishdate",
+    "publish-date", "pubdate", "parsely-pub-date", "sailthru.date", "dc.date.issued",
+    "dc.date", "dcterms.date", "date",
+)
+
+
+def parse_date_value(value):
+    """Converto una data trovata nella pagina (ISO 8601, RFC 2822 o testo che contiene
+    AAAA-MM-GG) in un oggetto date. Restituisco None se non la riconosco."""
+    if not value:
+        return None
+    value = str(value).strip()
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
+    except ValueError:
+        pass
+    try:
+        from email.utils import parsedate_to_datetime
+        return parsedate_to_datetime(value).date()
+    except (TypeError, ValueError, IndexError):
+        pass
+    match = re.search(r'(\d{4})-(\d{2})-(\d{2})', value)
+    if match:
+        try:
+            return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+        except ValueError:
+            return None
+    return None
+
+
+def _json_ld_date_published(node):
+    """Cerco ricorsivamente datePublished nei blocchi JSON-LD (anche dentro @graph o liste)."""
+    if isinstance(node, dict):
+        if "datePublished" in node:
+            found = parse_date_value(node["datePublished"])
+            if found:
+                return found
+        for child in node.values():
+            found = _json_ld_date_published(child)
+            if found:
+                return found
+    elif isinstance(node, list):
+        for child in node:
+            found = _json_ld_date_published(child)
+            if found:
+                return found
+    return None
+
+
+def extract_publication_date(soup):
+    """Ricavo la data di pubblicazione dalla pagina completa (va chiamata PRIMA di rimuovere
+    script e header): meta tag, poi JSON-LD, poi il primo <time datetime> del corpo.
+    Restituisco None se la pagina non la dichiara."""
+    metas = {}
+    for meta in soup.find_all('meta'):
+        key = (meta.get('property') or meta.get('name') or meta.get('itemprop') or "").strip().lower()
+        if key and meta.get('content') and key not in metas:
+            metas[key] = meta['content']
+    for key in _DATE_META_KEYS:
+        found = parse_date_value(metas.get(key))
+        if found:
+            return found
+
+    for script in soup.find_all('script', type='application/ld+json'):
+        try:
+            data = json.loads(script.string or script.get_text() or "")
+        except (json.JSONDecodeError, TypeError):
+            continue
+        found = _json_ld_date_published(data)
+        if found:
+            return found
+
+    # Il <time> lo cerco prima nel corpo, perché nelle barre laterali ci sono le date di altre notizie.
+    body = soup.find('article') or soup.find('main') or soup
+    time_tag = (body.find('time', attrs={'itemprop': 'datePublished'}) or
+                body.find('time', attrs={'pubdate': True}) or
+                body.find('time', datetime=True))
+    if time_tag:
+        return parse_date_value(time_tag.get('datetime') or time_tag.get_text())
+    return None
 
 
 def extract_article_data(url):
-    """Recupero il testo dell'articolo e identifico link video tramite scraping BeautifulSoup."""
+    """Recupero testo, video e data di pubblicazione dell'articolo.
+    Restituisco (testo, lista_video, data_pubblicazione_o_None)."""
     try:
         log(f"Analisi testuale (Scraping): {url}")
         resp = requests.get(url, timeout=15)
         soup = BeautifulSoup(resp.text, 'html.parser')
 
-        video_links = find_youtube_links(soup)
+        # La data va letta prima della pulizia: meta e JSON-LD stanno in <head> e negli <script>.
+        published = extract_publication_date(soup)
 
         for tag in soup(['nav', 'footer', 'header', 'aside', 'script', 'style']):
             tag.decompose()
@@ -209,37 +442,160 @@ def extract_article_data(url):
         article_body = (soup.find('article') or
                         soup.find('main') or
                         soup.find('div', id=re.compile('entry|content|post')))
+        container = article_body or soup
 
-        text = article_body.get_text(separator='\n', strip=True) if article_body else soup.get_text(separator='\n', strip=True)
-        return text, video_links
+        # Cerco i video solo dopo la pulizia e nel solo corpo: prima prendevo anche i video
+        # "correlati" delle barre laterali, che non c'entrano con la notizia.
+        video_links = find_youtube_videos(container)
+
+        text = container.get_text(separator='\n', strip=True)
+        return text, video_links, published
     except Exception as e:
         log(f"Errore durante lo scraping di {url}: {e}")
-        return "", []
+        return "", [], None
 
 
 def transcribe_video(url):
-    """Scarico l'audio del video con yt-dlp e lo trascrivo con Whisper."""
+    """Scarico l'audio del video con yt-dlp e lo trascrivo con Whisper.
+    Controllo la durata PRIMA di scaricare e scarto dirette e video oltre MAX_VIDEO_SECONDS:
+    Whisper gira su CPU e un video di ore bloccherebbe la macchina. L'audio va in una
+    cartella temporanea sotto lavoro/cache/ (non in /tmp, che è in RAM), rimossa sempre,
+    anche in caso di errore. Restituisco il testo, oppure "" se il video viene saltato."""
     log(f"Elaborazione video rilevato: {url}")
-    ydl_opts = {
-        'format': 'bestaudio/best',
-        'outtmpl': 'temp_audio.%(ext)s',
-        'postprocessors': [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3'}],
-        'quiet': True, 'no_warnings': True
-    }
     try:
-        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-            ydl.download([url])
+        import yt_dlp
+        percorsi.CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="audio_notizie_", dir=percorsi.CACHE_DIR) as tmp_dir:
+            ydl_opts = {
+                'format': 'bestaudio/best',
+                'outtmpl': os.path.join(tmp_dir, 'audio.%(ext)s'),
+                'postprocessors': [{'key': 'FFmpegExtractAudio', 'preferredcodec': 'mp3'}],
+                'noplaylist': True,
+                'quiet': True,
+                'no_warnings': True,
+                'noprogress': True,  # quiet da solo non nasconde la barra di avanzamento del download
+            }
+            with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+                info = ydl.extract_info(url, download=False)
+                if info.get('is_live') or info.get('live_status') in ('is_live', 'is_upcoming'):
+                    log("  Diretta in corso o programmata: salto il video.")
+                    return ""
+                duration = info.get('duration')
+                if not duration:
+                    log("  Durata sconosciuta: salto il video per non rischiare una trascrizione lunghissima.")
+                    return ""
+                if duration > MAX_VIDEO_SECONDS:
+                    log(f"  Video di {int(duration) // 60} minuti, oltre il limite di {MAX_VIDEO_SECONDS // 60}: lo salto.")
+                    return ""
+                # Riuso le informazioni già estratte invece di interrogare YouTube una seconda volta.
+                ydl.process_ie_result(info, download=True)
 
-        log("Whisper sta elaborando la trascrizione...")
-        result = whisper_model.transcribe("temp_audio.mp3")
+            audio_path = os.path.join(tmp_dir, "audio.mp3")
+            if not os.path.exists(audio_path):
+                log("  yt-dlp non ha prodotto il file audio (ffmpeg mancante?): salto il video.")
+                return ""
 
-        if os.path.exists("temp_audio.mp3"):
-            os.remove("temp_audio.mp3")
-
-        return result['text']
+            log(f"Whisper sta elaborando la trascrizione ({int(duration) // 60}:{int(duration) % 60:02d} min)...")
+            # fp16=False: su CPU Whisper userebbe comunque FP32, ma senza il flag stampa un avviso a ogni video.
+            result = get_whisper_model().transcribe(audio_path, fp16=False)
+            return result.get('text', '').strip()
     except Exception as e:
         log(f"Errore download/trascrizione: {e}")
         return ""
+
+
+# --- ULTIMA NOTIZIA PUBBLICATA NEL BLOG ---
+
+def _front_matter_fields(text):
+    """Leggo i campi semplici 'chiave: valore' del front matter (mi bastano date e link)."""
+    match = re.match(r'^---\s*\n(.*?)\n---', text, re.DOTALL)
+    if not match:
+        return {}
+    fields = {}
+    for line in match.group(1).splitlines():
+        field = re.match(r'^([A-Za-z_]+):\s*(.*)$', line)
+        if field:
+            fields[field.group(1)] = field.group(2).strip().strip('"\'')
+    return fields
+
+
+def _news_date(text):
+    """Restituisco la data di una notizia, None per gli altri articoli. Una notizia è un articolo
+    con layout post e 'link:' alla fonte, come lo scrive generate_frontmatter: il solo link non
+    basta, perché ce l'hanno anche le schede dei libri (layout libro, link al negozio)."""
+    fields = _front_matter_fields(text)
+    if fields.get('layout') != 'post' or not fields.get('link', '').startswith(('http://', 'https://')):
+        return None
+    match = re.match(r'(\d{4})-(\d{2})-(\d{2})', fields.get('date', ''))
+    if not match:
+        return None
+    try:
+        return date(int(match.group(1)), int(match.group(2)), int(match.group(3)))
+    except ValueError:
+        return None
+
+
+def _git(args, **kwargs):
+    return subprocess.run(["git", *args], cwd=percorsi.REPO_ROOT, capture_output=True, timeout=120, **kwargs)
+
+
+def last_published_news_date():
+    """Trovo la data dell'ultima notizia già online nel blog.
+    Il riferimento è il ramo main su GitHub (da cui GitHub Pages costruisce il sito), non la
+    cartella _articoli/ locale, che può contenere notizie copiate ma non ancora pubblicate.
+    Aggiorno prima il riferimento con git fetch; se la rete manca uso l'ultimo stato noto.
+    Considero notizie gli articoli con layout post e link alla fonte (vedi _news_date), e scarto quelli
+    con data futura (programmati: non ancora visibili). Restituisco (data, percorso) o None."""
+    ref = f"{PUBLISHED_REMOTE}/{PUBLISHED_BRANCH}"
+    fetch = _git(["fetch", "--quiet", PUBLISHED_REMOTE, PUBLISHED_BRANCH], text=True)
+    if fetch.returncode != 0:
+        log(f"Attenzione: git fetch non riuscito ({fetch.stderr.strip()}): uso l'ultimo stato noto di {ref}.")
+
+    listing = _git(["ls-tree", "-r", "--name-only", ref, "--", "_articoli"], text=True)
+    if listing.returncode != 0:
+        log(f"ERRORE: impossibile leggere {ref}: {listing.stderr.strip()}")
+        return None
+    paths = [p for p in listing.stdout.splitlines() if p.endswith(".md")]
+    if not paths:
+        return None
+
+    # Leggo tutti i file con un solo processo git (cat-file --batch) invece di uno per file.
+    batch = _git(["cat-file", "--batch"], input="".join(f"{ref}:{p}\n" for p in paths).encode())
+    if batch.returncode != 0:
+        log(f"ERRORE: lettura dei file di {ref} non riuscita: {batch.stderr.decode(errors='replace').strip()}")
+        return None
+
+    today = date.today()
+    best = None
+    out = batch.stdout
+    pos = 0
+    for path in paths:
+        newline = out.index(b"\n", pos)
+        header = out[pos:newline].decode(errors="replace")
+        pos = newline + 1
+        if header.endswith(" missing"):
+            continue
+        size = int(header.split()[2])
+        content = out[pos:pos + size].decode("utf-8", errors="replace")
+        pos += size + 1
+        news_day = _news_date(content)
+        if news_day and news_day <= today and (best is None or news_day > best[0]):
+            best = (news_day, path)
+    return best
+
+
+def count_unpublished_local_news(after_day):
+    """Conto le notizie in _articoli/ locale più recenti dell'ultima online: sono state copiate
+    ma non ancora pubblicate con deploy.sh, e lo segnalo per evitare doppioni."""
+    count = 0
+    for md in percorsi.ARTICOLI_DIR.glob("*.md"):
+        try:
+            news_day = _news_date(md.read_text(encoding="utf-8"))
+        except OSError:
+            continue
+        if news_day and news_day > after_day:
+            count += 1
+    return count
 
 
 # --- FILTRO CONTENUTO PROMOZIONALE ---
@@ -267,7 +623,7 @@ Rispondi con una sola parola:
 Non aggiungere nulla altro. Solo una parola.
 """
     try:
-        response = ollama.chat(model='qwen2.5-coder', messages=[{'role': 'user', 'content': prompt}])
+        response = _ollama().chat(model='qwen2.5-coder', messages=[{'role': 'user', 'content': prompt}])
         answer = response['message']['content'].strip().upper()
         return "PUBBLICITA" in answer
     except Exception as e:
@@ -302,7 +658,7 @@ REGOLE OBBLIGATORIE:
 4. Profondità: Non limitarti a riassumere. Analizza il "perché" dietro alle scelte, confrontale con alternative e spiega le implicazioni pratiche.
 5. Chiusura: Termina con una riga '---' seguita da 'Fonte originale: {source_url}'.
 """
-    response = ollama.chat(model='mistral', messages=[{'role': 'user', 'content': prompt}])
+    response = _ollama().chat(model='mistral', messages=[{'role': 'user', 'content': prompt}])
     return sanitize_article_headings(response['message']['content'])
 
 
@@ -319,6 +675,12 @@ def sanitize_article_headings(article):
     - Righe "# testo" (H1) → degradate a "## testo".
     - Righe "### testo" o più profondi → degradate a "## testo".
     - Righe "#testo" senza spazio → corrette in "## testo"."""
+    # Mistral a volte racchiude l'intero articolo in un blocco ```markdown:
+    # lo tolgo, altrimenti Jekyll renderizzerebbe tutto il corpo come codice.
+    fenced = re.match(r'^\s*```(?:markdown|md)?[ \t]*\n(.*?)\n```\s*$', article, re.DOTALL | re.IGNORECASE)
+    if fenced:
+        article = fenced.group(1)
+
     lines = article.split('\n')
     result = []
 
@@ -382,7 +744,7 @@ Formato atteso:
   {{"title": "Titolo specifico slide 2", "text": "Testo della pillola 2."}}
 ]
 """
-    response = ollama.chat(model='qwen2.5-coder', messages=[{'role': 'user', 'content': prompt}])
+    response = _ollama().chat(model='qwen2.5-coder', messages=[{'role': 'user', 'content': prompt}])
     raw = response['message']['content']
 
     # Primo tentativo: parso il JSON grezzo cercando l'array di oggetti.
@@ -956,7 +1318,7 @@ Esempio formato atteso:
 {{"title": "Titolo esempio", "sintesi": "Breve riassunto senza newline.", "tech": "java", "tags": ["java", "jvm", "news"]}}
 """
     try:
-        response = ollama.chat(model='qwen2.5-coder', messages=[{'role': 'user', 'content': prompt}])
+        response = _ollama().chat(model='qwen2.5-coder', messages=[{'role': 'user', 'content': prompt}])
         raw = response['message']['content'].strip()
 
         match = re.search(r'\{.*\}', raw, re.DOTALL)
@@ -1113,7 +1475,7 @@ async def process_single_book(md_path):
     chapter_titles = extract_chapter_titles(content)
     chunks = chunk_titles(chapter_titles)
 
-    out_dir = os.path.join("_libri", Path(md_path).stem)
+    out_dir = str(percorsi.LIBRI_DIR / Path(md_path).stem)
     os.makedirs(out_dir, exist_ok=True)
 
     # Rendering Playwright
@@ -1146,11 +1508,9 @@ async def main():
     args = parse_arguments()
     session_date = resolve_session_date(args.date)
 
-    log(f"--- START SESSION: {session_date} (Regenerate: {args.regenerate}, Fix-frontmatter: {args.fix_frontmatter}, Libri: {args.libri}) ---")
+    log(f"--- START SESSION: {session_date} (Regenerate: {args.regenerate}, Fix-frontmatter: {args.fix_frontmatter}, Libri: {args.libri}, Dopo-ultima: {args.dopo_ultima}, Dal: {args.dal}) ---")
 
-    output_root = "output_news"
-    if not os.path.exists(output_root):
-        os.makedirs(output_root)
+    output_root = str(percorsi.NOTIZIE_DIR)
 
     if args.libri:
         libri_path = args.libri
@@ -1170,6 +1530,7 @@ async def main():
         log(f"ERRORE: il path passato a --libri non esiste: {libri_path}")
         return
 
+    os.makedirs(output_root, exist_ok=True)
 
     if args.regenerate:
         await regenerate_all(output_root)
@@ -1179,73 +1540,89 @@ async def main():
         fix_frontmatter_all(output_root)
         return
 
+    # Risolvo il filtro per data prima dello scraping: se la data è sbagliata esco subito.
+    min_day = resolve_min_publication_date(args)
+    today = date.today()
+    if min_day is not None:
+        if min_day > today:
+            log(f"La data minima {min_day.isoformat()} è nel futuro: nessuna notizia da cercare.")
+            return
+        log(f"Filtro per data: tengo le notizie pubblicate dal {min_day.isoformat()} al {today.isoformat()}.")
+
     cache = load_cache()
+    news_links = collect_news_links()
+    log(f"Link candidati trovati nelle fonti: {len(news_links)}.")
 
-    news_links = set()
-    for url in BASE_URLS:
-        try:
-            resp = requests.get(url, timeout=10)
-            soup = BeautifulSoup(resp.text, 'html.parser')
-            for a in soup.find_all('a', href=True):
-                if any(t in a.text.lower() for t in TARGET_TOPICS) and len(a.text.strip()) > 15:
-                    full_link = a['href']
-                    if full_link.startswith('/'):
-                        full_link = "/".join(url.split('/')[:3]) + full_link
-                    news_links.add((full_link, a.text.strip()))
-        except:
-            continue
-
+    stats = {"cache": 0, "senza_data": 0, "fuori_data": 0, "poveri": 0, "promozionali": 0}
     processed_count = 0
     for link, title in news_links:
-        if processed_count >= 5:
+        if processed_count >= MAX_NEWS_PER_RUN:
             break
+
+        # Le URL già elaborate le salto e basta: prima rigeneravo a ogni esecuzione le immagini
+        # di tutte le notizie vecchie ancora presenti nelle home page (--regenerate serve a quello).
+        if link in cache:
+            stats["cache"] += 1
+            continue
 
         slug = slugify(title[:50])
         folder_path = os.path.join(output_root, f"{session_date}-{slug}")
         md_filename = f"{session_date}-{slug}.md"
         md_path = os.path.join(folder_path, md_filename)
 
-        if link in cache:
-            existing_md_path = cache[link]
-            log(f"URL già in cache: {link} -> {existing_md_path}")
-            if os.path.exists(existing_md_path):
-                with open(existing_md_path, "r", encoding="utf-8") as f:
-                    content = f.read()
-                slides = extract_slides(content)
-                topic_key = next((k for k in TECH_PALETTE if k in content.lower()), "default")
-                await create_images(topic_key, slides, os.path.dirname(existing_md_path))
-            else:
-                log(f"File .md in cache non trovato su disco ({existing_md_path}), salto.")
-            continue
+        page_text, video_urls, published = extract_article_data(link)
 
-        page_text, video_urls = extract_article_data(link)
+        if min_day is not None:
+            if published is None:
+                stats["senza_data"] += 1
+                log(f"  Data di pubblicazione non trovata, scarto: {title}")
+                continue
+            if not (min_day <= published <= today):
+                stats["fuori_data"] += 1
+                log(f"  Pubblicata il {published.isoformat()}, fuori dall'intervallo: scarto.")
+                continue
 
-        video_text = ""
-        for v_url in video_urls:
-            video_text += "\n" + transcribe_video(v_url)
-
-        full_context = page_text + "\n" + video_text
-
-        if len(full_context) < 300:
-            log(f"Contenuto troppo povero per '{title}'. Salto.")
-            continue
-
-        if is_promotional(full_context):
+        # Filtro anti-pubblicità sul solo testo, prima di scaricare e trascrivere i video:
+        # la trascrizione è la fase più pesante e non va spesa per notizie da scartare.
+        # Se il testo è troppo breve per giudicare (pagina quasi solo video) rimando il controllo.
+        text_is_enough = len(page_text) >= 300
+        if text_is_enough and is_promotional(page_text):
+            stats["promozionali"] += 1
             log(f"Contenuto promozionale rilevato, scarto: {title}")
             continue
 
-        if not os.path.exists(folder_path):
-            os.makedirs(folder_path)
+        video_text = ""
+        for v_url in video_urls[:MAX_VIDEOS_PER_ARTICLE]:
+            transcript = transcribe_video(v_url)
+            if transcript:
+                video_text += "\n" + transcript
+        if len(video_urls) > MAX_VIDEOS_PER_ARTICLE:
+            log(f"  Trascritti solo i primi {MAX_VIDEOS_PER_ARTICLE} video su {len(video_urls)}.")
+
+        full_context = (page_text + "\n" + video_text).strip()
+
+        if len(full_context) < 300:
+            stats["poveri"] += 1
+            log(f"Contenuto troppo povero per '{title}'. Salto.")
+            continue
+
+        if not text_is_enough and is_promotional(full_context):
+            stats["promozionali"] += 1
+            log(f"Contenuto promozionale rilevato, scarto: {title}")
+            continue
 
         article_md = generate_article(full_context, link)
 
         frontmatter, topic_key = generate_frontmatter(article_md, link, session_date)
 
+        # Creo la cartella solo ora che ho l'articolo: se la generazione si interrompe non lascio
+        # cartelle vuote, che il menu scambierebbe per notizie nuove senza file .md.
+        os.makedirs(folder_path, exist_ok=True)
         final_md = frontmatter + article_md
         with open(md_path, "w", encoding="utf-8") as f:
             f.write(final_md)
 
-        cache[link] = md_path
+        cache[link] = percorsi.relativo(md_path)
         save_cache(cache)
 
         slides = extract_slides(article_md)
@@ -1253,6 +1630,55 @@ async def main():
 
         processed_count += 1
         log(f"Notizia completata con successo: {folder_path}")
+
+    log(f"--- FINE: {processed_count} notizie nuove. Saltate: {stats['cache']} già elaborate, "
+        f"{stats['senza_data']} senza data, {stats['fuori_data']} fuori intervallo, "
+        f"{stats['poveri']} con contenuto povero, {stats['promozionali']} promozionali ---")
+
+
+def collect_news_links():
+    """Raccolgo dalle home page delle fonti i link che citano un argomento di interesse.
+    Ignoro i link di menu, intestazioni, piè di pagina e barre laterali: portano a pagine di
+    categoria, non ad articoli. Tolgo i doppioni per URL e alterno le fonti (un link per fonte
+    a giro), partendo ogni volta da un ordine casuale delle fonti: con il limite di
+    MAX_NEWS_PER_RUN notizie, un ordine fisso farebbe vincere sempre le prime dell'elenco."""
+    per_source = []
+    seen = set()
+    for url in BASE_URLS:
+        links = []
+        try:
+            resp = requests.get(url, timeout=10)
+            soup = BeautifulSoup(resp.text, 'html.parser')
+        except Exception as e:
+            log(f"Fonte non raggiungibile, la salto: {url} ({e})")
+            continue
+        # header e footer li tolgo solo fuori dagli <article>: molti siti mettono il titolo di
+        # ogni notizia dell'elenco in un <header> dentro la sua scheda <article>.
+        for tag in soup(['nav', 'aside']):
+            tag.decompose()
+        for tag in soup(['header', 'footer']):
+            if not tag.find_parent('article'):
+                tag.decompose()
+        for a in soup.find_all('a', href=True):
+            text = a.get_text(" ", strip=True)
+            if len(text) <= 15 or not TOPIC_RE.search(text):
+                continue
+            full_link = a['href']
+            if full_link.startswith('/'):
+                full_link = "/".join(url.split('/')[:3]) + full_link
+            if not full_link.startswith(('http://', 'https://')) or full_link in seen:
+                continue
+            seen.add(full_link)
+            links.append((full_link, text))
+        per_source.append(links)
+
+    random.shuffle(per_source)
+    interleaved = []
+    for row in range(max((len(links) for links in per_source), default=0)):
+        for links in per_source:
+            if row < len(links):
+                interleaved.append(links[row])
+    return interleaved
 
 
 if __name__ == "__main__":

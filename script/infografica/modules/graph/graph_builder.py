@@ -14,34 +14,30 @@ class KnowledgeGraphBuilder:
         self.graph = nx.DiGraph()
 
     def add_triples(self, triples: list[dict], doc_id: str):
-        """
-        Cosa: Aggiunge le triple al grafo NetworkX.
-        Come: Ogni entità diventa un nodo, ogni relazione un arco pesato.
-              Il peso aumenta ad ogni occorrenza della stessa triple
-              (frequenza come proxy di importanza).
-        Perché: Un arco con peso 5 (la relazione appare 5 volte
-                in parti diverse del documento) è semanticamente
-                più affidabile di un arco con peso 1.
-        """
         for triple in triples:
-            head = triple["head"].strip().lower()
-            tail = triple["tail"].strip().lower()
-            relation = triple["relation"].strip().lower()
-            confidence = triple.get("confidence", 1.0)
+            try:
+                head = triple["head"].strip().lower()
+                tail = triple["tail"].strip().lower()
+                relation = triple["relation"].strip().lower()
+                confidence = float(triple.get("confidence", 1.0))
+            except (KeyError, TypeError, ValueError) as e:
+                # Ho scelto di loggare e continuare invece di propagare:
+                # una tripla corrotta non deve bloccare le altre 10.000.
+                logger.warning(f"[GraphBuilder] Tripla malformata ignorata: {triple} — {e}")
+                continue
 
-            # Aggiungo o aggiorno il nodo head
+            if not head or not tail or head == tail:
+                continue
+
             if not self.graph.has_node(head):
                 self.graph.add_node(head, doc_ids={doc_id}, mention_count=1)
             else:
                 self.graph.nodes[head]["mention_count"] += 1
                 self.graph.nodes[head]["doc_ids"].add(doc_id)
 
-            # Stesso per tail
             if not self.graph.has_node(tail):
                 self.graph.add_node(tail, doc_ids={doc_id}, mention_count=1)
 
-            # Per gli archi uso (head, tail, relation) come chiave logica.
-            # Se l'arco esiste già, incremento il peso invece di duplicarlo.
             if self.graph.has_edge(head, tail):
                 self.graph[head][tail]["weight"] += confidence
                 self.graph[head][tail]["relations"].add(relation)
@@ -52,7 +48,7 @@ class KnowledgeGraphBuilder:
                     weight=confidence,
                     doc_id=doc_id
                 )
-
+            
     def compute_clusters(self) -> dict[str, int]:
         """
         Cosa: Raggruppa i nodi in macro-aree tematiche.

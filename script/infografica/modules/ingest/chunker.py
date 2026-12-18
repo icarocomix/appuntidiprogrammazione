@@ -24,7 +24,7 @@ class Chunk:
 class SlidingWindowChunker:
     def __init__(
         self,
-        chunk_size: int = 800,       # token approssimati, safe per 8B models
+        chunk_size: int = 600,       # token approssimati, safe per 8B models
         overlap_size: int = 150,     # overlap per continuità semantica
         anchor_entity_count: int = 5 # entità da portare nel chunk successivo
     ):

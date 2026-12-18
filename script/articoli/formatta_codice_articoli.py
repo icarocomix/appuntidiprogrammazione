@@ -1,12 +1,19 @@
 import os
 import re
+import sys
 from pathlib import Path
-# Importiamo direttamente le funzioni core dal tuo script
-import code_formatter as cf
 
-# Configurazione percorsi
-INPUT_DIR = "_articoli/"
-OUTPUT_DIR = "_nuovi_articoli/"
+# Risolvo i percorsi dalla posizione dello script: code_formatter.py sta in script/
+# e la collection da leggere è _articoli/ alla radice del repository.
+SCRIPT_DIR = Path(__file__).resolve().parent
+REPO_ROOT = SCRIPT_DIR.parent.parent
+sys.path.insert(0, str(SCRIPT_DIR.parent))
+import code_formatter as cf
+import percorsi
+
+# Configurazione percorsi: l'output resta separato per poterlo rivedere prima di sostituire gli originali
+INPUT_DIR = str(percorsi.ARTICOLI_DIR)
+OUTPUT_DIR = str(percorsi.ARTICOLI_RIFORMATTATI_DIR)
 
 def process_articles():
     if not os.path.exists(OUTPUT_DIR):
