@@ -1,75 +1,44 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci — DevLog</title>
-    <meta name="description" content="Un metodo rivoluzionario per trasformare il pensiero confuso in un processo strutturato ed efficace attraverso l'uso di ruoli simbolici.  Abbandonando la dialettica dello scontro, Edward de Bono insegna come esplorare ogni problema da sei prospettive diverse per prendere decisioni migliori in meno tempo.
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci | Appunti di programmazione</title>
+<meta name="description" content="Un metodo rivoluzionario per trasformare il pensiero confuso in un processo strutturato ed efficace attraverso l&#39;uso di ruoli simbolici. Abbandonando la dialettica dello scontro, Edward de Bono ins...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
-
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
-
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
-
-    <div class="post-container">
-    <main class="post-content">
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci</span>
-        </nav>
-
-        
-        <div class="post-tags-header">
-            
-                <span class="post-tag-chip">Creatività</span>
-            
-                <span class="post-tag-chip">Edward de Bono</span>
-            
-                <span class="post-tag-chip">Problem Solving</span>
-            
-                <span class="post-tag-chip">Management</span>
-            
-                <span class="post-tag-chip">Psicologia</span>
-            
-                <span class="post-tag-chip">Pensiero Laterale</span>
-            
-                <span class="post-tag-chip">Efficienza</span>
-            
-                <span class="post-tag-chip">Strategia</span>
-            
-        </div>
-        
-
-        <article class="post-article-body">
-            <h1>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci di Edward de Bono</h1>
-            <p><strong>Sintesi:</strong> Un metodo rivoluzionario per trasformare il pensiero confuso in un processo strutturato ed efficace attraverso l'uso di ruoli simbolici.  Abbandonando la dialettica dello scontro, Edward de Bono insegna come esplorare ogni problema da sei prospettive diverse per prendere decisioni migliori in meno tempo.
-</p>
-            <hr>
-            <h2 id="sei-cappelli-per-pensare">Sei cappelli per pensare</h2>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Creatività"><p><a class="testuale" href="/appuntidiprogrammazione/serie/creativita/">Creatività</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/libri/Edward_del_Bono_pensiero_laterale/" class="l-libri" data-nota="/libri/Edward_del_Bono_pensiero_laterale/"><i></i><b>Creatività e pensiero laterale</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/Edward_del_Bono_Sei_cappelli_per_pensare/" class="l-libri" data-nota="/libri/Edward_del_Bono_Sei_cappelli_per_pensare/" aria-current="page"><i></i><b>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/agguato_creativo/" class="l-libri" data-nota="/libri/agguato_creativo/"><i></i><b>Agguato Creativo</b></a></li>
+</ol></nav><article class="testo" data-leggo="/libri/Edward_del_Bono_Sei_cappelli_per_pensare/">
+<img class="copertina" src="https://m.media-amazon.com/images/I/610f05Cm1+L._SY466_.jpg" alt="Copertina di Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci" width="150">
+<h1>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci</h1>
+<p class="sotto">di Edward de Bono, 15 maggio 2026, nota 2 di 3</p><p class="problema">Un metodo rivoluzionario per trasformare il pensiero confuso in un processo strutturato ed efficace attraverso l'uso di ruoli simbolici.  Abbandonando la dialettica dello scontro, Edward de Bono insegna come esplorare ogni problema da sei prospettive diverse per prendere decisioni migliori in meno tempo.</p>
+<div class="corpo">
+<h2 id="sei-cappelli-per-pensare">Sei cappelli per pensare</h2>
 
 <p><em>Sei cappelli per pensare</em> di <strong>Edward de Bono</strong> è un testo fondamentale che ha segnato una svolta epocale nel campo della creatività e della gestione dei processi decisionali. Il padre del <strong>pensiero laterale</strong> affronta qui il problema atavico della mente umana: la confusione derivante dal tentativo di gestire troppe informazioni, emozioni e logiche contemporaneamente. Attraverso un’analogia semplice ma potentissima, de Bono propone di “indossare” metaforicamente sei cappelli di colore diverso, ognuno rappresentante un modo di pensare specifico e isolato. Questo approccio non solo ottimizza i tempi delle riunioni aziendali, come dimostrato dai successi in giganti come <strong>IBM</strong> o <strong>NTT</strong>, ma libera l’individuo dalla prigione del proprio carattere e della difesa del proprio ego. Leggere questo manuale significa acquisire un software mentale capace di trasformare ogni discussione in una mappatura costruttiva della realtà, dove la priorità non è più avere ragione, ma trovare la soluzione migliore.</p>
 
@@ -128,63 +97,19 @@
 
 <p><em>Sei cappelli per pensare</em> è un capolavoro di semplicità applicata alla complessità della mente umana. Edward de Bono è riuscito a distillare decenni di studi sulla psicologia cognitiva in un sistema pratico che chiunque può imparare in pochi minuti. Non è solo un libro sulla creatività, ma un vero e proprio <strong>manuale di igiene mentale</strong> che insegna a pensare con intenzione, disciplina e, incredibilmente, con divertimento. Se cercate uno strumento che possa davvero cambiare il modo in cui voi e le persone intorno a voi affrontate le sfide quotidiane, non troverete nulla di più efficace e immediato di questa guida.</p>
 
-        </article>
-    </main>
+<h2>Il libro in 10 slide</h2>
+<div class="slide" tabindex="0" role="group" aria-label="Slide del libro"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/01.jpg" alt="Slide 1 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/02.jpg" alt="Slide 2 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/03.jpg" alt="Slide 3 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/04.jpg" alt="Slide 4 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/05.jpg" alt="Slide 5 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/06.jpg" alt="Slide 6 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/07.jpg" alt="Slide 7 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/08.jpg" alt="Slide 8 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/09.jpg" alt="Slide 9 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-15-Edward_del_Bono_Sei_cappelli_per_pensare/10.jpg" alt="Slide 10 di 10" width="300" height="300" loading="lazy"></div><p class="allegati">
+<a href="https://amzn.eu/d/05ta92U7" target="_blank" rel="noopener noreferrer">Vedi il libro su Amazon</a></p></div></article></div>
+<a class="prossima l-libri" href="/appuntidiprogrammazione/libri/agguato_creativo/"><span class="largo">Prossima nota<b>Agguato Creativo</b></span></a>
 
-    <aside class="post-sidebar">
-        
-        <div class="sidebar-box book-cover-box">
-            <span class="box-label">Acquista su Amazon</span>
-            <a href="https://amzn.eu/d/05ta92U7" target="_blank" rel="noopener noreferrer" class="book-cover-link">
-                <img src="https://m.media-amazon.com/images/I/610f05Cm1+L._SY466_.jpg" alt="Copertina di Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci" style="width: 100%; height: auto; border-radius: 4px;">
-            </a>
-        </div>
-        
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">Creatività</span>
-                
-                    <span class="sidebar-tag">Edward de Bono</span>
-                
-                    <span class="sidebar-tag">Problem Solving</span>
-                
-                    <span class="sidebar-tag">Management</span>
-                
-                    <span class="sidebar-tag">Psicologia</span>
-                
-                    <span class="sidebar-tag">Pensiero Laterale</span>
-                
-                    <span class="sidebar-tag">Efficienza</span>
-                
-                    <span class="sidebar-tag">Strategia</span>
-                
-            </div>
-        </div>
-    </aside>
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

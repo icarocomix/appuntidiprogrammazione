@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Node.js | Appunti di programmazione</title>
+<meta name="description" content="Thread pool, stream, code di microtask e cluster.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="cartello l-javascript"><div class="largo"><a href="/appuntidiprogrammazione/">Mappa</a><h1>Node.js</h1>
+<p>Thread pool, stream, code di microtask e cluster.</p></div></div>
+<div class="largo"><div class="stazione"><a class="azione" id="riprendi" href="/appuntidiprogrammazione/articoli/libuv-thread-pool-uvthreadpoolsize/">Comincia dalla prima nota</a>
+  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/libuv-thread-pool-uvthreadpoolsize/" class="l-javascript" data-nota="/articoli/libuv-thread-pool-uvthreadpoolsize/"><i></i><b>Libuv Thread Pool &amp; UV_THREADPOOL_SIZE</b><time datetime="2026-08-24">24 ago</time><span>Latenza elevata in operazioni asincrone non-network a causa della coda di attesa nella thread pool di Libuv.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/zero-copy-con-bufferallocunsafe/" class="l-javascript" data-nota="/articoli/zero-copy-con-bufferallocunsafe/"><i></i><b>Zero-Copy con Buffer.allocUnsafe</b><time datetime="2026-08-26">26 ago</time><span>Latenza eccessiva nella pre-allocazione di grandi aree di memoria per la manipolazione di pacchetti di rete.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/backpressure-in-stream-pipeline/" class="l-javascript" data-nota="/articoli/backpressure-in-stream-pipeline/"><i></i><b>Backpressure in Stream Pipeline</b><time datetime="2026-08-31">31 ago</time><span>OutOfMemoryError causato dall’accumulo di chunk di dati nel buffer di scrittura (writable.write() restituisce false).</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/microtask-vs-macrotask-queue/" class="l-javascript" data-nota="/articoli/microtask-vs-macrotask-queue/"><i></i><b>Microtask vs Macrotask Queue</b><time datetime="2026-09-02">2 set</time><span>L’applicazione non risponde all’I/O esterno perché saturata da una catena infinita di microtask ricorsivi.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/nodejs-cluster-shared-sockets/" class="l-javascript" data-nota="/articoli/nodejs-cluster-shared-sockets/"><i></i><b>Node.js Cluster &amp; Shared Sockets</b><time datetime="2026-09-07">7 set</time><span>Sotto-utilizzo delle risorse hardware: un solo core al 100% e gli altri 31 inattivi durante i picchi di traffico.</span></a></li>
+</ol></div></div>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

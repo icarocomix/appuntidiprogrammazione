@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Template veloci | Appunti di programmazione</title>
+<meta name="description" content="Cache dei frammenti, SpEL compilato e meno lavoro per ogni pagina.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="cartello l-java"><div class="largo"><a href="/appuntidiprogrammazione/">Mappa</a><h1>Template veloci</h1>
+<p>Cache dei frammenti, SpEL compilato e meno lavoro per ogni pagina.</p></div></div>
+<div class="largo"><div class="stazione"><a class="azione" id="riprendi" href="/appuntidiprogrammazione/articoli/fragment-caching-jcacheredis/">Comincia dalla prima nota</a>
+  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/fragment-caching-jcacheredis/" class="l-java" data-nota="/articoli/fragment-caching-jcacheredis/"><i></i><b>Fragment Caching (JCache/Redis)</b><time datetime="2026-04-20">20 apr</time><span>Il motore di template ri-elabora frammenti identici (es. header/footer) per ogni singola richiesta HTTP.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/evitare-il-reflection-stack-con-thwith/" class="l-java" data-nota="/articoli/evitare-il-reflection-stack-con-thwith/"><i></i><b>Evitare il Reflection Stack con th:with</b><time datetime="2026-04-22">22 apr</time><span>Degradazione delle performance dovuta a chiamate ridondanti a metodi del modello o dei bean all’interno dei loop.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/spel-compilation-mode/" class="l-java" data-nota="/articoli/spel-compilation-mode/"><i></i><b>SpEL Compilation Mode</b><time datetime="2026-04-27">27 apr</time><span>Overhead eccessivo di CPU dovuto all’interpretazione continua di espressioni dinamiche durante il rendering.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/ottimizzazione-inline-js-jackson-integration/" class="l-java" data-nota="/articoli/ottimizzazione-inline-js-jackson-integration/"><i></i><b>Ottimizzazione Inline JS (Jackson Integration)</b><time datetime="2026-04-29">29 apr</time><span>Il rendering dei dati in blocchi th:inline=”javascript” diventa un collo di bottiglia se gli oggetti sono complessi.</span></a></li>
+</ol></div></div>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

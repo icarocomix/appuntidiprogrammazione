@@ -1,94 +1,53 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Predicate Locking in SSI — DevLog</title>
-    <meta name="description" content="Il Predicate Locking è la tecnologia che permette al livello SERIALIZABLE di funzionare. A differenza dei lock normali, non blocca i dati esistenti, ma "segna" le condizioni di ricerca (i predicati). Se una transazione A legge tutti gli utenti "attiv
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicate Locking in SSI | Appunti di programmazione</title>
+<meta name="description" content="Il Predicate Locking è la tecnologia che permette al livello SERIALIZABLE di funzionare. A differenza dei lock normali, non blocca i dati esistenti, ma &quot;segna&quot; le condizioni di ricerca (i predicati...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Lock e isolamento"><p><a class="testuale" href="/appuntidiprogrammazione/serie/lock/">Lock e isolamento</a></p>
+<ol class="percorso"></ol></nav><article class="testo" data-leggo="/articoli/predicate-locking-in-ssi/">
 
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
+<h1>Predicate Locking in SSI</h1>
+<p class="sotto">15 febbraio 2027</p>
+<div class="corpo">
 
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
+<p class="problema"> Come bloccare una “condizione” (la somma) invece di singole righe che potrebbero non esistere ancora.</p>
 
-    <!--
-    Layout post: struttura a due colonne.
-    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
-    - Destra (post-sidebar): tags argomento + libro consigliato
-    
-    Ordine DOM: post-content prima, post-sidebar dopo.
-    Grid-template-areas in CSS li posiziona visivamente:
-    "content sidebar" su desktop, stacked su mobile.
--->
-<div class="post-container">
-    <!-- COLONNA SINISTRA: contenuto principale -->
-    <main class="post-content">
-        <!-- Breadcrumb: navigazione verso la home -->
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>Predicate Locking in SSI</span>
-        </nav>
-        <!-- Tags legati all'articolo -->
-        
-        <div class="post-tags-header" aria-label="Argomenti">
-            
-                <span class="post-tag-chip">sql</span>
-            
-                <span class="post-tag-chip">db</span>
-            
-                <span class="post-tag-chip">concurrency</span>
-            
-                <span class="post-tag-chip">postgresql</span>
-            
-        </div>
-        
-        <!-- Link al/ai PDF allegati all'articolo -->
-        
-        <div class="pdf-link-wrapper">
-            <a class="pdf-link"
-               href="/appuntidiprogrammazione/assets/pdf/predicate-locking-in-ssi.pdf"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Scarica il PDF: Predicate Locking in SSI">
-                Scarica PDF
-            </a>
-        </div>
-        
-        <!-- Corpo dell'articolo renderizzato da Kramdown -->
-        <article class="post-article-body">
-            <h2 id="esigenza-reale">Esigenza Reale</h2>
+
+<h2>Obiettivo</h2>
 <p>Garantire la coerenza di un sistema di allocazione budget dove la somma delle spese non deve mai superare il tetto massimo, anche se le spese vengono inserite contemporaneamente.</p>
 
-<h2 id="analisi-tecnica">Analisi Tecnica</h2>
-<p><strong>Problema:</strong> Come bloccare una “condizione” (la somma) invece di singole righe che potrebbero non esistere ancora.</p>
 
-<p><strong>Perché:</strong> Sfrutto l’infrastruttura SSI di Postgres. Ho scelto questo metodo perché è l’unico che garantisce l’assenza di anomalie senza dover bloccare l’intera tabella dei pagamenti.</p>
 
-<h2 id="esempio-implementativo">Esempio Implementativo</h2>
+<h2>La scelta e il perché</h2><p> Sfrutto l’infrastruttura SSI di Postgres. Ho scelto questo metodo perché è l’unico che garantisce l’assenza di anomalie senza dover bloccare l’intera tabella dei pagamenti.</p>
+
+
+<h2>Esempio</h2>
 
 <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
@@ -109,92 +68,72 @@
 17
 18
 19
-</pre></td><td class="rouge-code"><pre>    <span class="cm">/* Il database "ricorda" che ho letto questa somma tramite un predicate lock
-        implicito sulla condizione WHERE project_id = 5. Se qualcuno inserisce
-        una spesa sullo stesso progetto prima del mio COMMIT, Postgres rileva la
-        sovrapposizione logica e annulla una delle due transazioni. */</span> <span class="k">BEGIN</span>
-        <span class="k">ISOLATION</span> <span class="k">LEVEL</span> <span class="k">SERIALIZABLE</span><span class="p">;</span> <span class="cm">/* Leggo il budget disponibile e la spesa
-        corrente. Questi due SELECT creano predicate lock su entrambe le tabelle
-        per le condizioni usate. */</span> <span class="k">SELECT</span> <span class="n">budget_limit</span> <span class="k">INTO</span> <span class="n">v_limit</span> <span class="k">FROM</span>
-        <span class="n">projects</span> <span class="k">WHERE</span> <span class="n">id</span> <span class="o">=</span> <span class="mi">5</span> <span class="k">FOR</span> <span class="k">SHARE</span><span class="p">;</span> <span class="k">SELECT</span> <span class="n">coalesce</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span> <span class="k">INTO</span>
-        <span class="n">v_spent</span> <span class="k">FROM</span> <span class="n">expenses</span> <span class="k">WHERE</span> <span class="n">project_id</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span> <span class="cm">/* Verifico il vincolo a
-        livello applicativo prima di inserire. */</span> <span class="n">IF</span> <span class="n">v_spent</span> <span class="o">+</span> <span class="mi">100</span> <span class="o">&gt;</span> <span class="n">v_limit</span>
-        <span class="k">THEN</span> <span class="n">RAISE</span> <span class="n">EXCEPTION</span> <span class="s1">'Budget superato: disponibile %, richiesto %'</span><span class="p">,</span>
-        <span class="n">v_limit</span> <span class="o">-</span> <span class="n">v_spent</span><span class="p">,</span> <span class="mi">100</span><span class="p">;</span> <span class="k">END</span> <span class="n">IF</span><span class="p">;</span> <span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">expenses</span> <span class="p">(</span><span class="n">project_id</span><span class="p">,</span>
-        <span class="n">amount</span><span class="p">,</span> <span class="n">description</span><span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="s1">'Acquisto hardware'</span><span class="p">);</span> <span class="k">COMMIT</span><span class="p">;</span> <span class="cm">/*
-        Monitoro i predicate lock attivi per capire cosa sta proteggendo il
-        sistema in un dato momento: */</span> <span class="k">SELECT</span> <span class="k">database</span><span class="p">,</span> <span class="n">relation</span><span class="p">::</span><span class="n">regclass</span><span class="p">,</span>
-        <span class="k">mode</span><span class="p">,</span> <span class="n">pid</span> <span class="k">FROM</span> <span class="n">pg_locks</span> <span class="k">WHERE</span> <span class="n">locktype</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'relation'</span><span class="p">,</span> <span class="s1">'page'</span><span class="p">,</span> <span class="s1">'tuple'</span><span class="p">,</span>
-        <span class="s1">'object'</span><span class="p">,</span> <span class="s1">'advisory'</span><span class="p">)</span> <span class="k">AND</span> <span class="k">mode</span> <span class="k">LIKE</span> <span class="s1">'%Siread%'</span><span class="p">;</span> <span class="cm">/* SIREAD è il tipo di
-        lock usato da SSI: è invisibile agli altri processi (non li blocca) ma
-        viene confrontato con i nuovi lock per rilevare cicli di dipendenze. */</span>
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+</pre></td><td class="rouge-code"><pre><span class="cm">/* Il database "ricorda" che ho letto questa somma tramite un predicate lock implicito
+   sulla condizione WHERE project_id = 5. Se qualcuno inserisce una spesa sullo stesso
+   progetto prima del mio COMMIT, Postgres rileva la sovrapposizione logica e annulla
+   una delle due transazioni. */</span>
+<span class="k">BEGIN</span> <span class="k">ISOLATION</span> <span class="k">LEVEL</span> <span class="k">SERIALIZABLE</span><span class="p">;</span>
+
+<span class="cm">/* Leggo il budget disponibile e la spesa corrente. Questi due SELECT creano predicate
+   lock su entrambe le tabelle per le condizioni usate. */</span>
+<span class="k">SELECT</span> <span class="n">budget_limit</span>
+  <span class="k">INTO</span> <span class="n">v_limit</span>
+  <span class="k">FROM</span> <span class="n">projects</span>
+  <span class="k">WHERE</span> <span class="n">id</span> <span class="o">=</span> <span class="mi">5</span>
+  <span class="k">FOR</span> <span class="k">SHARE</span><span class="p">;</span>
+<span class="k">SELECT</span> <span class="n">coalesce</span><span class="p">(</span><span class="k">sum</span><span class="p">(</span><span class="n">amount</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+  <span class="k">INTO</span> <span class="n">v_spent</span>
+  <span class="k">FROM</span> <span class="n">expenses</span>
+  <span class="k">WHERE</span> <span class="n">project_id</span> <span class="o">=</span> <span class="mi">5</span><span class="p">;</span>
+
+<span class="cm">/* Verifico il vincolo a livello applicativo prima di inserire. */</span>
+<span class="n">IF</span> <span class="n">v_spent</span> <span class="o">+</span> <span class="mi">100</span> <span class="o">&gt;</span> <span class="n">v_limit</span> <span class="k">THEN</span>
+    <span class="n">RAISE</span> <span class="n">EXCEPTION</span> <span class="s1">'Budget superato: disponibile %, richiesto %'</span><span class="p">,</span> <span class="n">v_limit</span> <span class="o">-</span> <span class="n">v_spent</span><span class="p">,</span> <span class="mi">100</span><span class="p">;</span>
+<span class="k">END</span> <span class="n">IF</span><span class="p">;</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">expenses</span> <span class="p">(</span><span class="n">project_id</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="n">description</span><span class="p">)</span>
+  <span class="k">VALUES</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="s1">'Acquisto hardware'</span><span class="p">);</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+
+<span class="cm">/* Monitoro i predicate lock attivi per capire cosa sta proteggendo il sistema in un
+   dato momento: */</span>
+<span class="k">SELECT</span> <span class="k">database</span><span class="p">,</span> <span class="n">relation</span><span class="p">::</span><span class="n">regclass</span><span class="p">,</span> <span class="k">mode</span><span class="p">,</span> <span class="n">pid</span>
+  <span class="k">FROM</span> <span class="n">pg_locks</span>
+  <span class="k">WHERE</span> <span class="n">locktype</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'relation'</span><span class="p">,</span> <span class="s1">'page'</span><span class="p">,</span> <span class="s1">'tuple'</span><span class="p">,</span> <span class="s1">'object'</span><span class="p">,</span> <span class="s1">'advisory'</span><span class="p">)</span>
+    <span class="k">AND</span> <span class="k">mode</span> <span class="k">LIKE</span> <span class="s1">'%Siread%'</span><span class="p">;</span>
+
+<span class="cm">/* SIREAD è il tipo di lock usato da SSI: è invisibile agli altri processi (non li
+   blocca) ma viene confrontato con i nuovi lock per rilevare cicli di dipendenze. */</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-        </article>
-        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
-             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
-             evita dipendenze da font icon esterni. -->
-        
-    </main>
-    <!-- COLONNA DESTRA: sidebar post -->
-    <aside class="post-sidebar">
-        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">sql</span>
-                
-                    <span class="sidebar-tag">db</span>
-                
-                    <span class="sidebar-tag">concurrency</span>
-                
-                    <span class="sidebar-tag">postgresql</span>
-                
-            </div>
-        </div>
-        
-        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
-             senza dover scorrere fino in fondo all'articolo. -->
-        
-        <!-- Box 3: libro consigliato -->
-        <div class="sidebar-box books-box">
-            <span class="box-label">Letture Consigliate</span>
-            <div class="book-card">
-                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Acquista Appunti di Programmazione su Amazon">
-                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
-                         alt="Copertina: Appunti di Programmazione"
-                         width="80">
-                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
-                </a>
-            </div>
-        </div>
-    </aside>
+
+<p class="allegati"><a href="/appuntidiprogrammazione/assets/pdf/predicate-locking-in-ssi.pdf" target="_blank" rel="noopener">Apri il PDF</a>
+</p></div></article></div>
+<a class="prossima l-sql" href="/appuntidiprogrammazione/"><span class="largo">Fine della serie Lock e isolamento<b>Scegli un'altra linea sulla mappa</b></span></a>
+
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

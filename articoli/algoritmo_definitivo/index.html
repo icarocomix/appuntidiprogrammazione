@@ -1,67 +1,42 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>L'algoritmo definitivo — DevLog</title>
-    <meta name="description" content="Un'esplorazione visionaria della ricerca informatica per trovare un unico algoritmo capace di apprendere tutto dai dati. Pedro Domingos analizza le cinque scuole di pensiero del machine learning, guidando il lettore verso la comprensione di come l'intelligenza artificiale trasformerà radicalmente scienza, società e medicina.
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L&#39;algoritmo definitivo | Appunti di programmazione</title>
+<meta name="description" content="Un&#39;esplorazione visionaria della ricerca informatica per trovare un unico algoritmo capace di apprendere tutto dai dati. Pedro Domingos analizza le cinque scuole di pensiero del machine learning, g...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
-
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
-
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
-
-    <div class="post-container">
-    <main class="post-content">
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>L'algoritmo definitivo</span>
-        </nav>
-
-        
-        <div class="post-tags-header">
-            
-                <span class="post-tag-chip">machine learning</span>
-            
-                <span class="post-tag-chip">intelligenza artificiale</span>
-            
-                <span class="post-tag-chip">big data</span>
-            
-                <span class="post-tag-chip">ai</span>
-            
-        </div>
-        
-
-        <article class="post-article-body">
-            <h1>L'algoritmo definitivo di </h1>
-            <p><strong>Sintesi:</strong> Un'esplorazione visionaria della ricerca informatica per trovare un unico algoritmo capace di apprendere tutto dai dati. Pedro Domingos analizza le cinque scuole di pensiero del machine learning, guidando il lettore verso la comprensione di come l'intelligenza artificiale trasformerà radicalmente scienza, società e medicina.
-</p>
-            <hr>
-            <h2 id="lalgoritmo-definitivo">L’algoritmo definitivo</h2>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Libri sull&#39;IA"><p><a class="testuale" href="/appuntidiprogrammazione/serie/libri-ia/">Libri sull&#39;IA</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/articoli/algoritmo_definitivo/" class="l-libri" data-nota="/articoli/algoritmo_definitivo/" aria-current="page"><i></i><b>L&#39;algoritmo definitivo</b></a></li>
+</ol></nav><article class="testo" data-leggo="/articoli/algoritmo_definitivo/">
+<img class="copertina" src="https://m.media-amazon.com/images/I/71m7e5-K58L._AC_UF1000,1000_QL80_.jpg" alt="Copertina di L&#39;algoritmo definitivo" width="150">
+<h1>L&#39;algoritmo definitivo</h1>
+<p class="sotto">22 maggio 2026, nota 1 di 1</p><p class="problema">Un'esplorazione visionaria della ricerca informatica per trovare un unico algoritmo capace di apprendere tutto dai dati. Pedro Domingos analizza le cinque scuole di pensiero del machine learning, guidando il lettore verso la comprensione di come l'intelligenza artificiale trasformerà radicalmente scienza, società e medicina.</p>
+<div class="corpo">
+<h2 id="lalgoritmo-definitivo">L’algoritmo definitivo</h2>
 
 <p><em>L’algoritmo definitivo</em> di <strong>Pedro Domingos</strong> è un’opera fondamentale che demistifica la rivoluzione silenziosa del <strong>machine learning</strong>, presentandola come il nuovo paradigma della scoperta scientifica. Domingos, uno dei massimi esperti mondiali del settore, non scrive un semplice manuale tecnico, ma un manifesto per il futuro in cui gli algoritmi smettono di essere istruzioni rigide per diventare sistemi capaci di programmare se stessi. Il libro è un viaggio intellettuale che unisce informatica, biologia e filosofia, spiegando come la ricerca dell’<strong>Algoritmo Definitivo</strong> rappresenti il “Santo Graal” dell’informatica: una singola teoria unificata capace di derivare tutta la conoscenza dai dati. Leggerlo significa acquisire gli strumenti per navigare in un mondo in cui ogni nostra traccia digitale alimenta modelli che decidono cosa compriamo, chi incontriamo e persino come ci cureremo.</p>
 
@@ -120,55 +95,19 @@
 
 <p><em>L’algoritmo definitivo</em> è un capolavoro di divulgazione scientifica che riesce a spiegare la complessità dell’IA senza ricorrere a meandri matematici inaccessibili. Pedro Domingos ci offre una bussola per orientarci nella più grande rivoluzione tecnologica della nostra epoca, insegnandoci che il futuro appartiene a chi saprà combinare l’unicità umana con la potenza dei dati. Non è solo un libro sugli algoritmi, ma un invito a immaginare un mondo in cui la conoscenza non ha più confini e l’apprendimento diventa la forza trainante dell’intera civiltà. Se volete capire cosa sta succedendo “sotto il cofano” dei giganti del web e dove ci sta portando la tecnologia, questo testo è semplicemente imprescindibile.</p>
 
-        </article>
-    </main>
+<h2>Il libro in 10 slide</h2>
+<div class="slide" tabindex="0" role="group" aria-label="Slide del libro"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/01.jpg" alt="Slide 1 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/02.jpg" alt="Slide 2 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/03.jpg" alt="Slide 3 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/04.jpg" alt="Slide 4 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/05.jpg" alt="Slide 5 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/06.jpg" alt="Slide 6 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/07.jpg" alt="Slide 7 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/08.jpg" alt="Slide 8 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/09.jpg" alt="Slide 9 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-05-22-algoritmo_definitivo/10.jpg" alt="Slide 10 di 10" width="300" height="300" loading="lazy"></div><p class="allegati">
+<a href="https://www.amazon.it/Lalgoritmo-definitivo-macchina-impara-scoperte/dp/8833927464" target="_blank" rel="noopener noreferrer">Vedi il libro su Amazon</a></p></div></article></div>
+<a class="prossima l-libri" href="/appuntidiprogrammazione/"><span class="largo">Fine della serie Libri sull&#39;IA<b>Scegli un'altra linea sulla mappa</b></span></a>
 
-    <aside class="post-sidebar">
-        
-        <div class="sidebar-box book-cover-box">
-            <span class="box-label">Acquista su Amazon</span>
-            <a href="https://www.amazon.it/Lalgoritmo-definitivo-macchina-impara-scoperte/dp/8833927464" target="_blank" rel="noopener noreferrer" class="book-cover-link">
-                <img src="https://m.media-amazon.com/images/I/71m7e5-K58L._AC_UF1000,1000_QL80_.jpg" alt="Copertina di L'algoritmo definitivo" style="width: 100%; height: auto; border-radius: 4px;">
-            </a>
-        </div>
-        
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">machine learning</span>
-                
-                    <span class="sidebar-tag">intelligenza artificiale</span>
-                
-                    <span class="sidebar-tag">big data</span>
-                
-                    <span class="sidebar-tag">ai</span>
-                
-            </div>
-        </div>
-    </aside>
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

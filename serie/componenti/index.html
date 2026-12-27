@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Componenti Thymeleaf | Appunti di programmazione</title>
+<meta name="description" content="Frammenti, dialetti e layout per non ripetere HTML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="cartello l-java"><div class="largo"><a href="/appuntidiprogrammazione/">Mappa</a><h1>Componenti Thymeleaf</h1>
+<p>Frammenti, dialetti e layout per non ripetere HTML.</p></div></div>
+<div class="largo"><div class="stazione"><a class="azione" id="riprendi" href="/appuntidiprogrammazione/articoli/thymeleaf-reactive-data-driven/">Comincia dalla prima nota</a>
+  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/thymeleaf-reactive-data-driven/" class="l-java" data-nota="/articoli/thymeleaf-reactive-data-driven/"><i></i><b>Thymeleaf Reactive (Data-Driven)</b><time datetime="2026-05-04">4 mag</time><span>Latenza percepita alta (schermata bianca) durante l’elaborazione di grandi volumi di dati lato server.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/element-tag-processors-web-components/" class="l-java" data-nota="/articoli/element-tag-processors-web-components/"><i></i><b>Element Tag Processors (Web Components)</b><time datetime="2026-05-06">6 mag</time><span>Markup del menu di navigazione enorme e difficile da manutenere se copiato in ogni pagina.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/precedenza-dei-processori/" class="l-java" data-nota="/articoli/precedenza-dei-processori/"><i></i><b>Precedenza dei Processori</b><time datetime="2026-05-11">11 mag</time><span>Errori di rendering o variabili non trovate perché il processore di visualizzazione scatta prima di quello di popolamento dati.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/decoupled-logic-thref/" class="l-java" data-nota="/articoli/decoupled-logic-thref/"><i></i><b>Decoupled Logic (th:ref)</b><time datetime="2026-05-13">13 mag</time><span>I file di template diventano illeggibili per i tool di design a causa dell’eccessiva presenza di attributi logici.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/expression-objects-custom/" class="l-java" data-nota="/articoli/expression-objects-custom/"><i></i><b>Expression Objects Custom</b><time datetime="2026-05-18">18 mag</time><span>Inserimento di logica di formattazione pesante nei Controller o nei DTO, violando la separazione delle responsabilità.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/custom-dialects-e-iprocessor/" class="l-java" data-nota="/articoli/custom-dialects-e-iprocessor/"><i></i><b>Custom Dialects e IProcessor</b><time datetime="2026-05-20">20 mag</time><span>Duplicazione di codice HTML e logica CSS/JS in decine di template diversi.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/thymeleaf-layout-dialect-decoration/" class="l-java" data-nota="/articoli/thymeleaf-layout-dialect-decoration/"><i></i><b>Thymeleaf Layout Dialect (Decoration)</b><time datetime="2026-05-25">25 mag</time><span>Gestione difficoltosa dei meta-tag SEO e degli script specifici per pagina quando si usa l’inclusione classica “bottom-up”.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/dynamic-fragment-injection/" class="l-java" data-nota="/articoli/dynamic-fragment-injection/"><i></i><b>Dynamic Fragment Injection</b><time datetime="2026-05-27">27 mag</time><span>Necessità di gestire decine di th:if per decidere quale frammento mostrare, creando template illeggibili.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/component-based-architecture-fragment-parameters/" class="l-java" data-nota="/articoli/component-based-architecture-fragment-parameters/"><i></i><b>Component-Based Architecture (Fragment Parameters)</b><time datetime="2026-06-01">1 giu</time><span>Frammenti troppo rigidi che forzano a passare parametri vuoti o nulli, rendendo il codice verboso.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/headless-ready-fragment-rendering-htmx/" class="l-java" data-nota="/articoli/headless-ready-fragment-rendering-htmx/"><i></i><b>Headless-Ready: Fragment Rendering (HTMX)</b><time datetime="2026-06-03">3 giu</time><span>Overhead di banda e tempi di caricamento dovuti al re-rendering dell’intero layout per piccole modifiche alla UI.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/synthetic-local-variables-ids/" class="l-java" data-nota="/articoli/synthetic-local-variables-ids/"><i></i><b>Synthetic Local Variables (#ids)</b><time datetime="2026-06-08">8 giu</time><span>ID duplicati nel DOM che causano malfunzionamenti negli script JS e violazioni delle norme di accessibilità.</span></a></li>
+</ol></div></div>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

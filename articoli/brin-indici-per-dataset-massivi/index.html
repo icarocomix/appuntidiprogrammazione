@@ -1,92 +1,53 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BRIN: Indici per dataset massivi — DevLog</title>
-    <meta name="description" content="Quando una tabella raggiunge i terabyte, un indice B-Tree può diventare più grande della RAM disponibile. Gli indici BRIN (Block Range Indexes) nascono per questo scenario: invece di salvare ogni singola riga, memorizzano solo il valore minimo e mass
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRIN: Indici per dataset massivi | Appunti di programmazione</title>
+<meta name="description" content="Quando una tabella raggiunge i terabyte, un indice B-Tree può diventare più grande della RAM disponibile. Gli indici BRIN (Block Range Indexes) nascono per questo scenario: invece di salvare ogni s...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Indici"><p><a class="testuale" href="/appuntidiprogrammazione/serie/indici/">Indici</a></p>
+<ol class="percorso"></ol></nav><article class="testo" data-leggo="/articoli/brin-indici-per-dataset-massivi/">
 
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
+<h1>BRIN: Indici per dataset massivi</h1>
+<p class="sotto">11 gennaio 2027</p>
+<div class="corpo">
 
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
+<p class="problema"> L’indice B-Tree standard consuma troppo spazio disco e satura la cache, rallentando l’intero sistema.</p>
 
-    <!--
-    Layout post: struttura a due colonne.
-    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
-    - Destra (post-sidebar): tags argomento + libro consigliato
-    
-    Ordine DOM: post-content prima, post-sidebar dopo.
-    Grid-template-areas in CSS li posiziona visivamente:
-    "content sidebar" su desktop, stacked su mobile.
--->
-<div class="post-container">
-    <!-- COLONNA SINISTRA: contenuto principale -->
-    <main class="post-content">
-        <!-- Breadcrumb: navigazione verso la home -->
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>BRIN: Indici per dataset massivi</span>
-        </nav>
-        <!-- Tags legati all'articolo -->
-        
-        <div class="post-tags-header" aria-label="Argomenti">
-            
-                <span class="post-tag-chip">sql</span>
-            
-                <span class="post-tag-chip">db</span>
-            
-                <span class="post-tag-chip">spring boot</span>
-            
-        </div>
-        
-        <!-- Link al/ai PDF allegati all'articolo -->
-        
-        <div class="pdf-link-wrapper">
-            <a class="pdf-link"
-               href="/appuntidiprogrammazione/assets/pdf/brin-indici-per-dataset-massivi.pdf"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Scarica il PDF: BRIN: Indici per dataset massivi">
-                Scarica PDF
-            </a>
-        </div>
-        
-        <!-- Corpo dell'articolo renderizzato da Kramdown -->
-        <article class="post-article-body">
-            <h2 id="esigenza-reale">Esigenza Reale</h2>
+
+<h2>Obiettivo</h2>
 <p>Gestire l’indicizzazione di tabelle di telemetria IoT che crescono di 500 milioni di righe al mese con un overhead di storage minimo.</p>
 
-<h2 id="analisi-tecnica">Analisi Tecnica</h2>
-<p><strong>Problema:</strong> L’indice B-Tree standard consuma troppo spazio disco e satura la cache, rallentando l’intero sistema.</p>
 
-<p><strong>Perché:</strong> Ho optato per BRIN. Ho scelto questa soluzione perché i log arrivano in ordine cronologico, permettendo a BRIN di escludere il 99% dei blocchi disco con una frazione dello spazio di un B-Tree.</p>
 
-<h2 id="esempio-implementativo">Esempio Implementativo</h2>
+<h2>La scelta e il perché</h2><p> Ho optato per BRIN. Ho scelto questa soluzione perché i log arrivano in ordine cronologico, permettendo a BRIN di escludere il 99% dei blocchi disco con una frazione dello spazio di un B-Tree.</p>
+
+
+<h2>Esempio</h2>
 
 <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
@@ -122,105 +83,85 @@
 32
 33
 34
-</pre></td><td class="rouge-code"><pre>    <span class="cm">/* Creo un indice BRIN su una colonna timestamp. pages_per_range=64
-        significa che ogni voce dell'indice copre 64 pagine (512KB con
-        block_size=8KB): più piccolo = più preciso ma indice più grande. */</span>
-        <span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_telemetry_brin</span> <span class="k">ON</span> <span class="n">telemetry_data</span> <span class="k">USING</span> <span class="n">BRIN</span>
-        <span class="p">(</span><span class="n">recorded_at</span><span class="p">)</span> <span class="k">WITH</span> <span class="p">(</span><span class="n">pages_per_range</span> <span class="o">=</span> <span class="mi">64</span><span class="p">);</span> <span class="cm">/* Confronto la dimensione
-        con un B-Tree equivalente: */</span> <span class="k">SELECT</span>
-        <span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'idx_telemetry_brin'</span><span class="p">))</span> <span class="k">AS</span> <span class="n">brin_size</span><span class="p">;</span> <span class="c1">--</span>
-        <span class="n">Es</span><span class="p">:</span> <span class="mi">48</span> <span class="n">kB</span> <span class="c1">-- CREATE INDEX idx_telemetry_btree ON telemetry_data</span>
-        <span class="p">(</span><span class="n">recorded_at</span><span class="p">);</span> <span class="c1">-- SELECT</span>
-        <span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'idx_telemetry_btree'</span><span class="p">))</span> <span class="k">AS</span> <span class="n">btree_size</span><span class="p">;</span>
-        <span class="c1">-- Es: 4200 MB /* Verifico la correlazione fisica della colonna per</span>
-        <span class="n">confermare</span> <span class="n">che</span> <span class="n">BRIN</span> <span class="n">sia</span> <span class="n">adatto</span><span class="p">:</span> <span class="n">un</span> <span class="n">valore</span> <span class="n">vicino</span> <span class="n">a</span> <span class="mi">1</span><span class="p">.</span><span class="mi">0</span> <span class="n">o</span> <span class="o">-</span><span class="mi">1</span><span class="p">.</span><span class="mi">0</span> <span class="n">indica</span>
-        <span class="n">dati</span> <span class="n">ordinati</span> <span class="n">e</span> <span class="n">BRIN</span> <span class="n">sar</span><span class="err">à</span> <span class="n">efficace</span><span class="p">.</span> <span class="o">*/</span> <span class="k">SELECT</span> <span class="n">attname</span><span class="p">,</span> <span class="n">correlation</span> <span class="k">FROM</span>
-        <span class="n">pg_stats</span> <span class="k">WHERE</span> <span class="n">tablename</span> <span class="o">=</span> <span class="s1">'telemetry_data'</span> <span class="k">AND</span> <span class="n">attname</span> <span class="o">=</span> <span class="s1">'recorded_at'</span><span class="p">;</span>
-        <span class="cm">/* Eseguo una query su un intervallo temporale e verifico che BRIN
-        elimini la maggior parte dei blocchi: */</span> <span class="k">EXPLAIN</span> <span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span> <span class="n">BUFFERS</span><span class="p">)</span>
-        <span class="k">SELECT</span> <span class="n">device_id</span><span class="p">,</span> <span class="n">value</span> <span class="k">FROM</span> <span class="n">telemetry_data</span> <span class="k">WHERE</span> <span class="n">recorded_at</span> <span class="k">BETWEEN</span>
-        <span class="s1">'2026-03-01'</span> <span class="k">AND</span> <span class="s1">'2026-03-07'</span><span class="p">;</span> <span class="cm">/* Nell'output cerco "Lossy" e
-        "pages_removed": un alto numero di pagine rimosse indica che BRIN sta
-        lavorando bene. */</span> <span class="cm">/* Se nel tempo i dati vengono inseriti fuori ordine
-        (es. dati in ritardo da sensori offline), aggiorno il riepilogo BRIN
-        manualmente: */</span> <span class="k">SELECT</span>
-        <span class="n">brin_summarize_new_values</span><span class="p">(</span><span class="s1">'idx_telemetry_brin'</span><span class="p">::</span><span class="n">regclass</span><span class="p">);</span> <span class="cm">/* Per
-        trovare il pages_per_range ottimale, testo diversi valori e misuro il
-        rapporto tra dimensione indice e pagine escluse nelle query tipiche: */</span>
-        <span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_telemetry_brin_32</span> <span class="k">ON</span> <span class="n">telemetry_data</span> <span class="k">USING</span> <span class="n">BRIN</span>
-        <span class="p">(</span><span class="n">recorded_at</span><span class="p">)</span> <span class="k">WITH</span> <span class="p">(</span><span class="n">pages_per_range</span> <span class="o">=</span> <span class="mi">32</span><span class="p">);</span> <span class="k">CREATE</span> <span class="k">INDEX</span>
-        <span class="n">idx_telemetry_brin_128</span> <span class="k">ON</span> <span class="n">telemetry_data</span> <span class="k">USING</span> <span class="n">BRIN</span> <span class="p">(</span><span class="n">recorded_at</span><span class="p">)</span> <span class="k">WITH</span>
-        <span class="p">(</span><span class="n">pages_per_range</span> <span class="o">=</span> <span class="mi">128</span><span class="p">);</span> <span class="cm">/* In Spring Boot, per tabelle IoT uso sempre
-        BRIN sulle colonne temporali e B-Tree solo su device_id per i lookup
-        puntuali: */</span> <span class="c1">-- CREATE INDEX idx_telemetry_device ON telemetry_data</span>
-        <span class="p">(</span><span class="n">device_id</span><span class="p">);</span> <span class="c1">-- B-Tree per lookup puntuale -- CREATE INDEX</span>
-        <span class="n">idx_telemetry_brin</span> <span class="k">ON</span> <span class="n">telemetry_data</span> <span class="k">USING</span> <span class="n">BRIN</span> <span class="p">(</span><span class="n">recorded_at</span><span class="p">);</span> <span class="c1">-- BRIN</span>
-        <span class="n">per</span> <span class="k">range</span> <span class="n">temporali</span>
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+</pre></td><td class="rouge-code"><pre><span class="cm">/* Creo un indice BRIN su una colonna timestamp. pages_per_range=64 significa che ogni
+   voce dell'indice copre 64 pagine (512KB con block_size=8KB): più piccolo = più
+   preciso ma indice più grande. */</span>
+<span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_telemetry_brin</span> <span class="k">ON</span> <span class="n">telemetry_data</span>
+  <span class="k">USING</span> <span class="n">BRIN</span> <span class="p">(</span><span class="n">recorded_at</span><span class="p">)</span>
+  <span class="k">WITH</span> <span class="p">(</span><span class="n">pages_per_range</span> <span class="o">=</span> <span class="mi">64</span><span class="p">);</span>
+
+<span class="cm">/* Confronto la dimensione con un B-Tree equivalente: */</span>
+<span class="k">SELECT</span> <span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="s1">'idx_telemetry_brin'</span><span class="p">))</span> <span class="k">AS</span> <span class="n">brin_size</span><span class="p">;</span> <span class="c1">-- Es: 48 kB</span>
+<span class="c1">-- CREATE INDEX idx_telemetry_btree ON telemetry_data (recorded_at);</span>
+<span class="c1">-- SELECT pg_size_pretty(pg_relation_size('idx_telemetry_btree')) AS btree_size;</span>
+<span class="c1">-- Es: 4200 MB</span>
+
+<span class="cm">/* Verifico la correlazione fisica della colonna per confermare che BRIN sia adatto:
+   un valore vicino a 1.0 o -1.0 indica dati ordinati e BRIN sarà efficace. */</span>
+<span class="k">SELECT</span> <span class="n">attname</span><span class="p">,</span> <span class="n">correlation</span>
+  <span class="k">FROM</span> <span class="n">pg_stats</span>
+  <span class="k">WHERE</span> <span class="n">tablename</span> <span class="o">=</span> <span class="s1">'telemetry_data'</span>
+    <span class="k">AND</span> <span class="n">attname</span> <span class="o">=</span> <span class="s1">'recorded_at'</span><span class="p">;</span>
+
+<span class="cm">/* Eseguo una query su un intervallo temporale e verifico che BRIN elimini la maggior
+   parte dei blocchi: */</span>
+<span class="k">EXPLAIN</span> <span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span> <span class="n">BUFFERS</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="n">device_id</span><span class="p">,</span> <span class="n">value</span>
+  <span class="k">FROM</span> <span class="n">telemetry_data</span>
+  <span class="k">WHERE</span> <span class="n">recorded_at</span> <span class="k">BETWEEN</span> <span class="s1">'2026-03-01'</span> <span class="k">AND</span> <span class="s1">'2026-03-07'</span><span class="p">;</span>
+
+<span class="cm">/* Nell'output cerco "Lossy" e "pages_removed": un alto numero di pagine rimosse
+   indica che BRIN sta lavorando bene. */</span>
+
+<span class="cm">/* Se nel tempo i dati vengono inseriti fuori ordine (es. dati in ritardo da sensori
+   offline), aggiorno il riepilogo BRIN manualmente: */</span>
+<span class="k">SELECT</span> <span class="n">brin_summarize_new_values</span><span class="p">(</span><span class="s1">'idx_telemetry_brin'</span><span class="p">::</span><span class="n">regclass</span><span class="p">);</span>
+
+<span class="cm">/* Per trovare il pages_per_range ottimale, testo diversi valori e misuro il rapporto
+   tra dimensione indice e pagine escluse nelle query tipiche: */</span>
+<span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_telemetry_brin_32</span> <span class="k">ON</span> <span class="n">telemetry_data</span>
+  <span class="k">USING</span> <span class="n">BRIN</span> <span class="p">(</span><span class="n">recorded_at</span><span class="p">)</span>
+  <span class="k">WITH</span> <span class="p">(</span><span class="n">pages_per_range</span> <span class="o">=</span> <span class="mi">32</span><span class="p">);</span>
+<span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_telemetry_brin_128</span> <span class="k">ON</span> <span class="n">telemetry_data</span>
+  <span class="k">USING</span> <span class="n">BRIN</span> <span class="p">(</span><span class="n">recorded_at</span><span class="p">)</span>
+  <span class="k">WITH</span> <span class="p">(</span><span class="n">pages_per_range</span> <span class="o">=</span> <span class="mi">128</span><span class="p">);</span>
+
+<span class="cm">/* In Spring Boot, per tabelle IoT uso sempre BRIN sulle colonne temporali e B-Tree
+   solo su device_id per i lookup puntuali: */</span>
+<span class="c1">-- CREATE INDEX idx_telemetry_device ON telemetry_data (device_id);</span>
+<span class="c1">-- B-Tree per lookup puntuale</span>
+<span class="c1">-- CREATE INDEX idx_telemetry_brin ON telemetry_data USING BRIN (recorded_at);</span>
+<span class="c1">-- BRIN per range temporali</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-        </article>
-        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
-             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
-             evita dipendenze da font icon esterni. -->
-        
-    </main>
-    <!-- COLONNA DESTRA: sidebar post -->
-    <aside class="post-sidebar">
-        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">sql</span>
-                
-                    <span class="sidebar-tag">db</span>
-                
-                    <span class="sidebar-tag">spring boot</span>
-                
-            </div>
-        </div>
-        
-        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
-             senza dover scorrere fino in fondo all'articolo. -->
-        
-        <!-- Box 3: libro consigliato -->
-        <div class="sidebar-box books-box">
-            <span class="box-label">Letture Consigliate</span>
-            <div class="book-card">
-                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Acquista Appunti di Programmazione su Amazon">
-                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
-                         alt="Copertina: Appunti di Programmazione"
-                         width="80">
-                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
-                </a>
-            </div>
-        </div>
-    </aside>
+
+<p class="allegati"><a href="/appuntidiprogrammazione/assets/pdf/brin-indici-per-dataset-massivi.pdf" target="_blank" rel="noopener">Apri il PDF</a>
+</p></div></article></div>
+<a class="prossima l-sql" href="/appuntidiprogrammazione/"><span class="largo">Fine della serie Indici<b>Scegli un'altra linea sulla mappa</b></span></a>
+
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

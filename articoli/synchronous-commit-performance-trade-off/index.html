@@ -1,92 +1,62 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Synchronous Commit & Performance Trade-off — DevLog</title>
-    <meta name="description" content="La replica sincrona garantisce che una transazione sia confermata solo dopo essere stata scritta su almeno un nodo standby. Questo elimina il rischio di perdere dati in caso di failover, ma introduce una latenza pari al Round Trip Time (RTT) tra i se
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Synchronous Commit &amp; Performance Trade-off | Appunti di programmazione</title>
+<meta name="description" content="La replica sincrona garantisce che una transazione sia confermata solo dopo essere stata scritta su almeno un nodo standby. Questo elimina il rischio di perdere dati in caso di failover, ma introdu...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Replica e failover"><p><a class="testuale" href="/appuntidiprogrammazione/serie/replica/">Replica e failover</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/articoli/monitoring-replication-lag-lsn-algebra/" class="l-sql" data-nota="/articoli/monitoring-replication-lag-lsn-algebra/"><i></i><b>Monitoring Replication Lag (LSN Algebra)</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/fencing-e-stonith-in-high-availability/" class="l-sql" data-nota="/articoli/fencing-e-stonith-in-high-availability/"><i></i><b>Fencing e STONITH in High Availability</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/logical-replication-slots-e-upgrade-near-zero-downtime/" class="l-sql" data-nota="/articoli/logical-replication-slots-e-upgrade-near-zero-downtime/"><i></i><b>Logical Replication Slots e Upgrade Near-Zero Downtime</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/logical-decoding-replication-slots/" class="l-sql" data-nota="/articoli/logical-decoding-replication-slots/"><i></i><b>Logical Decoding &amp; Replication Slots</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/synchronous-commit-performance-trade-off/" class="l-sql" data-nota="/articoli/synchronous-commit-performance-trade-off/" aria-current="page"><i></i><b>Synchronous Commit &amp; Performance Trade-off</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/conflict-detection-in-logical-replication/" class="l-sql" data-nota="/articoli/conflict-detection-in-logical-replication/"><i></i><b>Conflict Detection in Logical Replication</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/wal-archiving-point-in-time-recovery-pitr/" class="l-sql" data-nota="/articoli/wal-archiving-point-in-time-recovery-pitr/"><i></i><b>WAL Archiving &amp; Point-In-Time Recovery (PITR)</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/cascading-replication-per-scalabilit-geografica/" class="l-sql" data-nota="/articoli/cascading-replication-per-scalabilit-geografica/"><i></i><b>Cascading Replication per Scalabilit Geografica</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/quorum-based-synchronous-replication/" class="l-sql" data-nota="/articoli/quorum-based-synchronous-replication/"><i></i><b>Quorum-based Synchronous Replication</b></a></li>
+</ol></nav><article class="testo" data-leggo="/articoli/synchronous-commit-performance-trade-off/">
 
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
+<h1>Synchronous Commit &amp; Performance Trade-off</h1>
+<p class="sotto">7 ottobre 2026, nota 5 di 9</p>
+<div class="corpo">
 
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
+<p class="problema"> L’overhead della rete rallenta ogni singola scrittura se configurato globalmente in modalità sincrona.</p>
 
-    <!--
-    Layout post: struttura a due colonne.
-    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
-    - Destra (post-sidebar): tags argomento + libro consigliato
-    
-    Ordine DOM: post-content prima, post-sidebar dopo.
-    Grid-template-areas in CSS li posiziona visivamente:
-    "content sidebar" su desktop, stacked su mobile.
--->
-<div class="post-container">
-    <!-- COLONNA SINISTRA: contenuto principale -->
-    <main class="post-content">
-        <!-- Breadcrumb: navigazione verso la home -->
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>Synchronous Commit & Performance Trade-off</span>
-        </nav>
-        <!-- Tags legati all'articolo -->
-        
-        <div class="post-tags-header" aria-label="Argomenti">
-            
-                <span class="post-tag-chip">sql</span>
-            
-                <span class="post-tag-chip">db</span>
-            
-                <span class="post-tag-chip">spring boot</span>
-            
-        </div>
-        
-        <!-- Link al/ai PDF allegati all'articolo -->
-        
-        <div class="pdf-link-wrapper">
-            <a class="pdf-link"
-               href="/appuntidiprogrammazione/assets/pdf/synchronous-commit-performance-trade-off.pdf"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Scarica il PDF: Synchronous Commit & Performance Trade-off">
-                Scarica PDF
-            </a>
-        </div>
-        
-        <!-- Corpo dell'articolo renderizzato da Kramdown -->
-        <article class="post-article-body">
-            <h2 id="esigenza-reale">Esigenza Reale</h2>
+
+<h2>Obiettivo</h2>
 <p>Proteggere le transazioni finanziarie critiche garantendo che siano scritte su due server prima di rispondere “OK” all’utente.</p>
 
-<h2 id="analisi-tecnica">Analisi Tecnica</h2>
-<p><strong>Problema:</strong> L’overhead della rete rallenta ogni singola scrittura se configurato globalmente in modalità sincrona.</p>
 
-<p><strong>Perché:</strong> Uso la configurazione granulare. Ho scelto di impostare la sincronia solo per le sessioni che gestiscono bilanci economici, lasciando le altre transazioni in modalità asincrona per massimizzare il throughput.</p>
 
-<h2 id="esempio-implementativo">Esempio Implementativo</h2>
+<h2>La scelta e il perché</h2><p> Uso la configurazione granulare. Ho scelto di impostare la sincronia solo per le sessioni che gestiscono bilanci economici, lasciando le altre transazioni in modalità asincrona per massimizzare il throughput.</p>
+
+
+<h2>Esempio</h2>
 
 <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
@@ -123,106 +93,110 @@
 33
 34
 35
-</pre></td><td class="rouge-code"><pre>    <span class="cm">/* Configuro il nodo standby come sincrono nel postgresql.conf del Master:
-        */</span> <span class="c1">-- synchronous_standby_names = 'FIRST 1 (standby1, standby2)' /*</span>
-        <span class="n">Nella</span> <span class="n">sessione</span> <span class="n">critica</span> <span class="n">del</span> <span class="n">pagamento</span> <span class="n">forzo</span> <span class="n">la</span> <span class="n">replica</span> <span class="n">sincrona</span> <span class="n">al</span>
-        <span class="n">livello</span> <span class="n">pi</span><span class="err">ù</span> <span class="n">alto</span><span class="p">:</span> <span class="n">remote_apply</span> <span class="n">garantisce</span> <span class="n">che</span> <span class="n">la</span> <span class="n">transazione</span> <span class="n">sia</span> <span class="n">non</span>
-        <span class="n">solo</span> <span class="n">ricevuta</span> <span class="n">ma</span> <span class="n">anche</span> <span class="n">applicata</span> <span class="n">sulla</span> <span class="n">replica</span> <span class="n">prima</span> <span class="n">del</span> <span class="k">commit</span><span class="p">.</span> <span class="o">*/</span> <span class="k">SET</span>
-        <span class="n">synchronous_commit</span> <span class="o">=</span> <span class="s1">'remote_apply'</span><span class="p">;</span> <span class="k">BEGIN</span><span class="p">;</span> <span class="k">UPDATE</span> <span class="n">accounts</span> <span class="k">SET</span> <span class="n">balance</span>
-        <span class="o">=</span> <span class="n">balance</span> <span class="o">-</span> <span class="mi">100</span> <span class="k">WHERE</span> <span class="n">id</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span> <span class="k">UPDATE</span> <span class="n">accounts</span> <span class="k">SET</span> <span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">+</span>
-        <span class="mi">100</span> <span class="k">WHERE</span> <span class="n">id</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span> <span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">payment_audit</span> <span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">from_account</span><span class="p">,</span>
-        <span class="n">to_account</span><span class="p">,</span> <span class="n">ts</span><span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">now</span><span class="p">());</span> <span class="k">COMMIT</span><span class="p">;</span> <span class="cm">/* La risposta "OK"
-        arriva al client solo dopo che la replica ha applicato queste righe. Il
-        costo è il doppio RTT di rete ma la garanzia è assoluta. */</span> <span class="cm">/* Per i log
-        applicativi non critici, uso off: Postgres scrive nel WAL buffer locale
-        e risponde subito, accettando il rischio di perdere al massimo gli
-        ultimi 3 WAL segment in caso di crash. */</span> <span class="k">SET</span> <span class="n">synchronous_commit</span> <span class="o">=</span>
-        <span class="s1">'off'</span><span class="p">;</span> <span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">app_logs</span> <span class="p">(</span><span class="k">level</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">created_at</span><span class="p">)</span> <span class="k">VALUES</span> <span class="p">(</span><span class="s1">'INFO'</span><span class="p">,</span>
-        <span class="s1">'User logged in'</span><span class="p">,</span> <span class="n">now</span><span class="p">());</span> <span class="cm">/* Riepilogo dei livelli disponibili e delle
-        loro garanzie: off -&gt; nessuna garanzia, massima velocità local -&gt;
-        scritto nel WAL locale, non sulla replica remote_write -&gt; WAL ricevuto
-        dalla replica ma non scritto su disco remote_apply -&gt; WAL applicato
-        sulla replica (massima garanzia) */</span> <span class="cm">/* In Spring Boot, uso due
-        DataSource separati con configurazioni diverse: */</span> <span class="o">@</span><span class="n">Bean</span> <span class="o">@</span><span class="k">Primary</span> <span class="k">public</span>
-        <span class="n">DataSource</span> <span class="n">primaryDataSource</span><span class="p">()</span> <span class="p">{</span> <span class="n">HikariConfig</span> <span class="n">config</span> <span class="o">=</span> <span class="k">new</span>
-        <span class="n">HikariConfig</span><span class="p">();</span> <span class="n">config</span><span class="p">.</span><span class="n">setConnectionInitSql</span><span class="p">(</span><span class="nv">"SET synchronous_commit =
-        'remote_apply'"</span><span class="p">);</span> <span class="k">return</span> <span class="k">new</span> <span class="n">HikariDataSource</span><span class="p">(</span><span class="n">config</span><span class="p">);</span> <span class="p">}</span> <span class="o">@</span><span class="n">Bean</span>
-        <span class="o">@</span><span class="n">Qualifier</span><span class="p">(</span><span class="nv">"loggingDataSource"</span><span class="p">)</span> <span class="k">public</span> <span class="n">DataSource</span> <span class="n">loggingDataSource</span><span class="p">()</span> <span class="p">{</span>
-        <span class="n">HikariConfig</span> <span class="n">config</span> <span class="o">=</span> <span class="k">new</span> <span class="n">HikariConfig</span><span class="p">();</span>
-        <span class="n">config</span><span class="p">.</span><span class="n">setConnectionInitSql</span><span class="p">(</span><span class="nv">"SET synchronous_commit = 'off'"</span><span class="p">);</span> <span class="k">return</span>
-        <span class="k">new</span> <span class="n">HikariDataSource</span><span class="p">(</span><span class="n">config</span><span class="p">);</span> <span class="p">}</span> <span class="cm">/* Nel servizio di pagamento uso il
-        DataSource primario con replica sincrona, nel servizio di logging uso
-        quello asincrono: */</span> <span class="o">@</span><span class="n">Service</span> <span class="k">public</span> <span class="k">class</span> <span class="n">PaymentService</span> <span class="p">{</span> <span class="o">@</span><span class="n">Autowired</span>
-        <span class="o">@</span><span class="k">Primary</span> <span class="n">private</span> <span class="n">JdbcTemplate</span> <span class="n">primaryJdbc</span><span class="p">;</span> <span class="o">//</span> <span class="n">synchronous_commit</span> <span class="o">=</span>
-        <span class="n">remote_apply</span> <span class="o">@</span><span class="n">Transactional</span> <span class="k">public</span> <span class="n">void</span> <span class="n">transfer</span><span class="p">(</span><span class="n">long</span> <span class="k">from</span><span class="p">,</span> <span class="n">long</span> <span class="k">to</span><span class="p">,</span>
-        <span class="n">BigDecimal</span> <span class="n">amount</span><span class="p">)</span> <span class="p">{</span> <span class="n">primaryJdbc</span><span class="p">.</span><span class="k">update</span><span class="p">(</span><span class="nv">"UPDATE accounts SET balance =
-        balance - ? WHERE id = ?"</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="k">from</span><span class="p">);</span> <span class="n">primaryJdbc</span><span class="p">.</span><span class="k">update</span><span class="p">(</span><span class="nv">"UPDATE
-        accounts SET balance = balance + ? WHERE id = ?"</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="k">to</span><span class="p">);</span> <span class="p">}</span> <span class="p">}</span>
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+</pre></td><td class="rouge-code"><pre><span class="cm">/* Configuro il nodo standby come sincrono nel postgresql.conf del Master: */</span>
+<span class="c1">-- synchronous_standby_names = 'FIRST 1 (standby1, standby2)'</span>
+
+<span class="cm">/* Nella sessione critica del pagamento forzo la replica sincrona al livello più alto:
+   remote_apply garantisce che la transazione sia non solo ricevuta ma anche applicata
+   sulla replica prima del commit. */</span>
+<span class="k">SET</span> <span class="n">synchronous_commit</span> <span class="o">=</span> <span class="s1">'remote_apply'</span><span class="p">;</span>
+<span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">UPDATE</span> <span class="n">accounts</span>
+  <span class="k">SET</span> <span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">-</span> <span class="mi">100</span>
+  <span class="k">WHERE</span> <span class="n">id</span> <span class="o">=</span> <span class="mi">1</span><span class="p">;</span>
+<span class="k">UPDATE</span> <span class="n">accounts</span>
+  <span class="k">SET</span> <span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span> <span class="o">+</span> <span class="mi">100</span>
+  <span class="k">WHERE</span> <span class="n">id</span> <span class="o">=</span> <span class="mi">2</span><span class="p">;</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">payment_audit</span> <span class="p">(</span><span class="n">amount</span><span class="p">,</span> <span class="n">from_account</span><span class="p">,</span> <span class="n">to_account</span><span class="p">,</span> <span class="n">ts</span><span class="p">)</span>
+  <span class="k">VALUES</span> <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">now</span><span class="p">());</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+
+<span class="cm">/* La risposta "OK" arriva al client solo dopo che la replica ha applicato queste
+   righe. Il costo è il doppio RTT di rete ma la garanzia è assoluta. */</span>
+
+<span class="cm">/* Per i log applicativi non critici, uso off: Postgres scrive nel WAL buffer locale e
+   risponde subito, accettando il rischio di perdere al massimo gli ultimi 3 WAL
+   segment in caso di crash. */</span>
+<span class="k">SET</span> <span class="n">synchronous_commit</span> <span class="o">=</span> <span class="s1">'off'</span><span class="p">;</span>
+<span class="k">INSERT</span> <span class="k">INTO</span> <span class="n">app_logs</span> <span class="p">(</span><span class="k">level</span><span class="p">,</span> <span class="n">message</span><span class="p">,</span> <span class="n">created_at</span><span class="p">)</span>
+  <span class="k">VALUES</span> <span class="p">(</span><span class="s1">'INFO'</span><span class="p">,</span> <span class="s1">'User logged in'</span><span class="p">,</span> <span class="n">now</span><span class="p">());</span>
+
+<span class="cm">/* Riepilogo dei livelli disponibili e delle loro garanzie: off -&gt; nessuna garanzia,
+   massima velocità local -&gt; scritto nel WAL locale, non sulla replica remote_write -&gt;
+   WAL ricevuto dalla replica ma non scritto su disco remote_apply -&gt; WAL applicato
+   sulla replica (massima garanzia) */</span>
+
+<span class="cm">/* In Spring Boot, uso due DataSource separati con configurazioni diverse: */</span>
+<span class="o">@</span><span class="n">Bean</span>
+<span class="o">@</span><span class="k">Primary</span>
+<span class="k">public</span> <span class="n">DataSource</span> <span class="n">primaryDataSource</span><span class="p">()</span> <span class="p">{</span>
+    <span class="n">HikariConfig</span> <span class="n">config</span> <span class="o">=</span> <span class="k">new</span> <span class="n">HikariConfig</span><span class="p">();</span>
+    <span class="n">config</span><span class="p">.</span><span class="n">setConnectionInitSql</span><span class="p">(</span><span class="nv">"SET synchronous_commit = 'remote_apply'"</span><span class="p">);</span>
+    <span class="k">return</span> <span class="k">new</span> <span class="n">HikariDataSource</span><span class="p">(</span><span class="n">config</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="o">@</span><span class="n">Bean</span>
+<span class="o">@</span><span class="n">Qualifier</span><span class="p">(</span><span class="nv">"loggingDataSource"</span><span class="p">)</span>
+<span class="k">public</span> <span class="n">DataSource</span> <span class="n">loggingDataSource</span><span class="p">()</span> <span class="p">{</span>
+    <span class="n">HikariConfig</span> <span class="n">config</span> <span class="o">=</span> <span class="k">new</span> <span class="n">HikariConfig</span><span class="p">();</span>
+    <span class="n">config</span><span class="p">.</span><span class="n">setConnectionInitSql</span><span class="p">(</span><span class="nv">"SET synchronous_commit = 'off'"</span><span class="p">);</span>
+    <span class="k">return</span> <span class="k">new</span> <span class="n">HikariDataSource</span><span class="p">(</span><span class="n">config</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="cm">/* Nel servizio di pagamento uso il DataSource primario con replica sincrona, nel
+   servizio di logging uso quello asincrono: */</span>
+<span class="o">@</span><span class="n">Service</span>
+<span class="k">public</span> <span class="k">class</span> <span class="n">PaymentService</span> <span class="p">{</span>
+    <span class="o">@</span><span class="n">Autowired</span>
+    <span class="o">@</span><span class="k">Primary</span>
+    <span class="n">private</span> <span class="n">JdbcTemplate</span> <span class="n">primaryJdbc</span><span class="p">;</span> <span class="o">//</span> <span class="n">synchronous_commit</span> <span class="o">=</span> <span class="n">remote_apply</span>
+    <span class="o">@</span><span class="n">Transactional</span>
+    <span class="k">public</span> <span class="n">void</span> <span class="n">transfer</span><span class="p">(</span><span class="n">long</span> <span class="k">from</span><span class="p">,</span> <span class="n">long</span> <span class="k">to</span><span class="p">,</span> <span class="n">BigDecimal</span> <span class="n">amount</span><span class="p">)</span> <span class="p">{</span>
+        <span class="n">primaryJdbc</span><span class="p">.</span><span class="k">update</span><span class="p">(</span><span class="nv">"UPDATE accounts SET balance = balance - ? WHERE id = ?"</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="k">from</span><span class="p">);</span>
+        <span class="n">primaryJdbc</span><span class="p">.</span><span class="k">update</span><span class="p">(</span><span class="nv">"UPDATE accounts SET balance = balance + ? WHERE id = ?"</span><span class="p">,</span> <span class="n">amount</span><span class="p">,</span> <span class="k">to</span><span class="p">);</span>
+    <span class="p">}</span>
+<span class="p">}</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-        </article>
-        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
-             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
-             evita dipendenze da font icon esterni. -->
-        
-    </main>
-    <!-- COLONNA DESTRA: sidebar post -->
-    <aside class="post-sidebar">
-        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">sql</span>
-                
-                    <span class="sidebar-tag">db</span>
-                
-                    <span class="sidebar-tag">spring boot</span>
-                
-            </div>
-        </div>
-        
-        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
-             senza dover scorrere fino in fondo all'articolo. -->
-        
-        <!-- Box 3: libro consigliato -->
-        <div class="sidebar-box books-box">
-            <span class="box-label">Letture Consigliate</span>
-            <div class="book-card">
-                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Acquista Appunti di Programmazione su Amazon">
-                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
-                         alt="Copertina: Appunti di Programmazione"
-                         width="80">
-                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
-                </a>
-            </div>
-        </div>
-    </aside>
+
+<p class="allegati"><a href="/appuntidiprogrammazione/assets/pdf/synchronous-commit-performance-trade-off.pdf" target="_blank" rel="noopener">Apri il PDF</a>
+</p></div></article></div>
+<a class="prossima l-sql" href="/appuntidiprogrammazione/articoli/conflict-detection-in-logical-replication/"><span class="largo">Prossima nota<b>Conflict Detection in Logical Replication</b></span></a>
+
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

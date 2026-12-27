@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spazio e vacuum | Appunti di programmazione</title>
+<meta name="description" content="Bloat, autovacuum, TOAST e mappe dello spazio libero.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="cartello l-sql"><div class="largo"><a href="/appuntidiprogrammazione/">Mappa</a><h1>Spazio e vacuum</h1>
+<p>Bloat, autovacuum, TOAST e mappe dello spazio libero.</p></div></div>
+<div class="largo"><div class="stazione"><a class="azione" id="riprendi" href="/appuntidiprogrammazione/articoli/monitoring-io-con-pgstatbgwriter/">Comincia dalla prima nota</a>
+  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/monitoring-io-con-pgstatbgwriter/" class="l-sql" data-nota="/articoli/monitoring-io-con-pgstatbgwriter/"><i></i><b>Monitoring I/O con pg_stat_bgwriter</b><time datetime="2026-11-30">30 nov</time><span>Picchi di latenza improvvisi durante le scritture pesanti, dovuti a un inefficiente scaricamento della cache sul disco.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/visibility-map-e-index-scans/" class="l-sql" data-nota="/articoli/visibility-map-e-index-scans/"><i></i><b>Visibility Map e Index Scans</b><time datetime="2026-12-02">2 dic</time><span>Query che dovrebbero usare solo l’indice risultano lente perché devono accedere continuamente ai dati della tabella per confermare la visibilità MVCC.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/freezing-wraparound-prevention/" class="l-sql" data-nota="/articoli/freezing-wraparound-prevention/"><i></i><b>Freezing &amp; Wraparound Prevention</b><time datetime="2026-12-07">7 dic</time><span>Accumulo di ID transazione non congelati che minaccia l’integrità del database a lungo termine.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/bloat-analysis-pgrepack/" class="l-sql" data-nota="/articoli/bloat-analysis-pgrepack/"><i></i><b>Bloat Analysis &amp; pg_repack</b><time datetime="2026-12-09">9 dic</time><span>Tabella enorme che occupa molto più spazio della somma reale dei record, rallentando le query sequenziali.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/autovacuum-tuning-cost-based/" class="l-sql" data-nota="/articoli/autovacuum-tuning-cost-based/"><i></i><b>Autovacuum Tuning (Cost-Based)</b><time datetime="2026-12-14">14 dic</time><span>Il Vacuum è troppo lento rispetto alla velocità di generazione delle dead tuples, causando il “bloat” della tabella.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/toast-storage-strategies/" class="l-sql" data-nota="/articoli/toast-storage-strategies/"><i></i><b>TOAST Storage Strategies</b><time datetime="2026-12-16">16 dic</time><span>Latenza extra introdotta dal recupero dei dati dai chunk della tabella TOAST esterna.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/fsm-e-vm-gestione-dello-spazio-libero/" class="l-sql" data-nota="/articoli/fsm-e-vm-gestione-dello-spazio-libero/"><i></i><b>FSM e VM: Gestione dello spazio libero</b><time datetime="2026-12-21">21 dic</time><span>Il database chiede nuovo spazio al sistema operativo anche se sono stati appena cancellati milioni di record.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/fillfactor-e-hot-updates/" class="l-sql" data-nota="/articoli/fillfactor-e-hot-updates/"><i></i><b>Fillfactor e HOT Updates</b><time datetime="2026-12-23">23 dic</time><span>Ogni aggiornamento di riga genera una nuova voce in tutti gli indici della tabella, raddoppiando il lavoro di I/O.</span></a></li>
+</ol></div></div>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

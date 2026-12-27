@@ -1,90 +1,53 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indici GIN su Array e JSONB — DevLog</title>
-    <meta name="description" content="PostgreSQL eccelle nel gestire dati non strutturati grazie agli indici GIN applicati ad array o oggetti JSONB. Questi indici permettono di interrogare "l'interno" del dato: trovare tutti i documenti che contengono un certo tag o una specifica chiave/
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indici GIN su Array e JSONB | Appunti di programmazione</title>
+<meta name="description" content="PostgreSQL eccelle nel gestire dati non strutturati grazie agli indici GIN applicati ad array o oggetti JSONB. Questi indici permettono di interrogare &quot;l&#39;interno&quot; del dato: trovare tutti i document...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Indici"><p><a class="testuale" href="/appuntidiprogrammazione/serie/indici/">Indici</a></p>
+<ol class="percorso"></ol></nav><article class="testo" data-leggo="/articoli/indici-gin-su-array-e-jsonb/">
 
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
+<h1>Indici GIN su Array e JSONB</h1>
+<p class="sotto">30 dicembre 2026</p>
+<div class="corpo">
 
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
+<p class="problema"> Le query che cercano chiavi nidificate dentro il JSONB eseguono un Sequential Scan perché il database non sa come “entrare” nell’oggetto.</p>
 
-    <!--
-    Layout post: struttura a due colonne.
-    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
-    - Destra (post-sidebar): tags argomento + libro consigliato
-    
-    Ordine DOM: post-content prima, post-sidebar dopo.
-    Grid-template-areas in CSS li posiziona visivamente:
-    "content sidebar" su desktop, stacked su mobile.
--->
-<div class="post-container">
-    <!-- COLONNA SINISTRA: contenuto principale -->
-    <main class="post-content">
-        <!-- Breadcrumb: navigazione verso la home -->
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>Indici GIN su Array e JSONB</span>
-        </nav>
-        <!-- Tags legati all'articolo -->
-        
-        <div class="post-tags-header" aria-label="Argomenti">
-            
-                <span class="post-tag-chip">sql</span>
-            
-                <span class="post-tag-chip">db</span>
-            
-        </div>
-        
-        <!-- Link al/ai PDF allegati all'articolo -->
-        
-        <div class="pdf-link-wrapper">
-            <a class="pdf-link"
-               href="/appuntidiprogrammazione/assets/pdf/indici-gin-su-array-e-jsonb.pdf"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Scarica il PDF: Indici GIN su Array e JSONB">
-                Scarica PDF
-            </a>
-        </div>
-        
-        <!-- Corpo dell'articolo renderizzato da Kramdown -->
-        <article class="post-article-body">
-            <h2 id="esigenza-reale">Esigenza Reale</h2>
+
+<h2>Obiettivo</h2>
 <p>Implementare un sistema di ricerca filtri per un e-commerce dove ogni prodotto ha attributi variabili salvati in un campo JSONB.</p>
 
-<h2 id="analisi-tecnica">Analisi Tecnica</h2>
-<p><strong>Problema:</strong> Le query che cercano chiavi nidificate dentro il JSONB eseguono un Sequential Scan perché il database non sa come “entrare” nell’oggetto.</p>
 
-<p><strong>Perché:</strong> Uso un indice GIN con jsonb_path_ops. Ho scelto questa opzione perché mi interessano solo le query di contenimento (@&gt;), ottenendo un indice più snello e performante rispetto a quello standard.</p>
 
-<h2 id="esempio-implementativo">Esempio Implementativo</h2>
+<h2>La scelta e il perché</h2><p> Uso un indice GIN con jsonb_path_ops. Ho scelto questa opzione perché mi interessano solo le query di contenimento (@&gt;), ottenendo un indice più snello e performante rispetto a quello standard.</p>
+
+
+<h2>Esempio</h2>
 
 <div class="language-sql highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr><td class="rouge-gutter gl"><pre class="lineno">1
 2
@@ -121,104 +84,94 @@
 33
 34
 35
-</pre></td><td class="rouge-code"><pre>    <span class="cm">/* Creo l'indice GIN con jsonb_path_ops per query di contenimento. È più
-        piccolo di jsonb_ops perché non indicizza le chiavi isolate, solo i path
-        completi. */</span> <span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_products_attrs_path</span> <span class="k">ON</span> <span class="n">products</span> <span class="k">USING</span> <span class="n">GIN</span>
-        <span class="p">(</span><span class="n">attributes</span> <span class="n">jsonb_path_ops</span><span class="p">);</span> <span class="cm">/* Verifico che il Planner usi l'indice per
-        la query di contenimento: */</span> <span class="k">EXPLAIN</span> <span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span> <span class="n">BUFFERS</span><span class="p">)</span> <span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span>
-        <span class="n">price</span> <span class="k">FROM</span> <span class="n">products</span> <span class="k">WHERE</span> <span class="n">attributes</span> <span class="o">@&gt;</span> <span class="s1">'{"color": "red", "size":
-        "XL"}'</span><span class="p">;</span> <span class="cm">/* Per confronto, creo anche l'indice con jsonb_ops (default)
-        che supporta operatori aggiuntivi come ?, ?|, ?&amp; (esistenza chiave): */</span>
-        <span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_products_attrs_ops</span> <span class="k">ON</span> <span class="n">products</span> <span class="k">USING</span> <span class="n">GIN</span> <span class="p">(</span><span class="n">attributes</span><span class="p">);</span>
-        <span class="c1">-- Con jsonb_ops posso fare query su esistenza di chiave (non supportata</span>
-        <span class="n">da</span> <span class="n">jsonb_path_ops</span><span class="p">):</span> <span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="k">FROM</span> <span class="n">products</span> <span class="k">WHERE</span> <span class="n">attributes</span> <span class="o">?</span>
-        <span class="s1">'discount_code'</span><span class="p">;</span> <span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span> <span class="k">FROM</span> <span class="n">products</span> <span class="k">WHERE</span> <span class="n">attributes</span> <span class="o">?|</span>
-        <span class="n">ARRAY</span><span class="p">[</span><span class="s1">'color'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">];</span> <span class="cm">/* Confronto la dimensione dei due indici per
-        quantificare il risparmio: */</span> <span class="k">SELECT</span> <span class="n">indexrelname</span><span class="p">,</span>
-        <span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="n">indexrelid</span><span class="p">))</span> <span class="k">AS</span> <span class="k">size</span> <span class="k">FROM</span>
-        <span class="n">pg_stat_user_indexes</span> <span class="k">WHERE</span> <span class="n">relname</span> <span class="o">=</span> <span class="s1">'products'</span> <span class="k">AND</span> <span class="n">indexrelname</span> <span class="k">IN</span>
-        <span class="p">(</span><span class="s1">'idx_products_attrs_path'</span><span class="p">,</span> <span class="s1">'idx_products_attrs_ops'</span><span class="p">);</span> <span class="cm">/* Applico lo
-        stesso concetto agli array. Per una tabella di articoli con un campo
-        tags text[], creo un indice GIN che permette ricerche di contenimento e
-        sovrapposizione: */</span> <span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_articles_tags</span> <span class="k">ON</span> <span class="n">articles</span> <span class="k">USING</span> <span class="n">GIN</span>
-        <span class="p">(</span><span class="n">tags</span><span class="p">);</span> <span class="c1">-- Trova articoli che contengono TUTTI i tag specificati: SELECT</span>
-        <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="k">FROM</span> <span class="n">articles</span> <span class="k">WHERE</span> <span class="n">tags</span> <span class="o">@&gt;</span> <span class="n">ARRAY</span><span class="p">[</span><span class="s1">'postgresql'</span><span class="p">,</span>
-        <span class="s1">'performance'</span><span class="p">];</span> <span class="c1">-- Trova articoli che contengono ALMENO UNO dei tag</span>
-        <span class="n">specificati</span><span class="p">:</span> <span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="k">FROM</span> <span class="n">articles</span> <span class="k">WHERE</span> <span class="n">tags</span> <span class="o">&amp;&amp;</span>
-        <span class="n">ARRAY</span><span class="p">[</span><span class="s1">'postgresql'</span><span class="p">,</span> <span class="s1">'indexing'</span><span class="p">];</span> <span class="cm">/* Verifico le performance prima e dopo
-        la creazione dell'indice GIN su array: */</span> <span class="k">EXPLAIN</span> <span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span> <span class="n">BUFFERS</span><span class="p">)</span>
-        <span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span> <span class="k">FROM</span> <span class="n">articles</span> <span class="k">WHERE</span> <span class="n">tags</span> <span class="o">@&gt;</span> <span class="n">ARRAY</span><span class="p">[</span><span class="s1">'postgresql'</span><span class="p">];</span> <span class="cm">/* In
-        Spring Boot, le query su JSONB con indice GIN richiedono query native.
-        Con Spring Data JPA non è possibile esprimere l'operatore @&gt; in JPQL: */</span>
-        <span class="o">@</span><span class="n">Query</span><span class="p">(</span><span class="n">value</span> <span class="o">=</span> <span class="nv">"SELECT * FROM products WHERE attributes @&gt;
-        :filter::jsonb"</span><span class="p">,</span> <span class="n">nativeQuery</span> <span class="o">=</span> <span class="k">true</span><span class="p">)</span> <span class="n">List</span><span class="o">&lt;</span><span class="n">Product</span><span class="o">&gt;</span>
-        <span class="n">findByAttributes</span><span class="p">(</span><span class="o">@</span><span class="n">Param</span><span class="p">(</span><span class="nv">"filter"</span><span class="p">)</span> <span class="n">String</span> <span class="n">jsonFilter</span><span class="p">);</span> <span class="cm">/* Lato Java,
-        costruisco il filtro JSON come stringa: */</span> <span class="n">String</span> <span class="n">filter</span> <span class="o">=</span>
-        <span class="n">objectMapper</span><span class="p">.</span><span class="n">writeValueAsString</span><span class="p">(</span><span class="k">Map</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="nv">"color"</span><span class="p">,</span> <span class="nv">"red"</span><span class="p">,</span> <span class="nv">"size"</span><span class="p">,</span> <span class="nv">"XL"</span><span class="p">));</span>
-        <span class="n">List</span><span class="o">&lt;</span><span class="n">Product</span><span class="o">&gt;</span> <span class="n">results</span> <span class="o">=</span> <span class="n">productRepository</span><span class="p">.</span><span class="n">findByAttributes</span><span class="p">(</span><span class="n">filter</span><span class="p">);</span>
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+</pre></td><td class="rouge-code"><pre><span class="cm">/* Creo l'indice GIN con jsonb_path_ops per query di contenimento. È più piccolo di
+   jsonb_ops perché non indicizza le chiavi isolate, solo i path completi. */</span>
+<span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_products_attrs_path</span> <span class="k">ON</span> <span class="n">products</span> <span class="k">USING</span> <span class="n">GIN</span> <span class="p">(</span><span class="n">attributes</span> <span class="n">jsonb_path_ops</span><span class="p">);</span>
+
+<span class="cm">/* Verifico che il Planner usi l'indice per la query di contenimento: */</span>
+<span class="k">EXPLAIN</span> <span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span> <span class="n">BUFFERS</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">price</span>
+  <span class="k">FROM</span> <span class="n">products</span>
+  <span class="k">WHERE</span> <span class="n">attributes</span> <span class="o">@&gt;</span> <span class="s1">'{"color": "red", "size": "XL"}'</span><span class="p">;</span>
+
+<span class="cm">/* Per confronto, creo anche l'indice con jsonb_ops (default) che supporta operatori
+   aggiuntivi come ?, ?|, ?&amp; (esistenza chiave): */</span>
+<span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_products_attrs_ops</span> <span class="k">ON</span> <span class="n">products</span> <span class="k">USING</span> <span class="n">GIN</span> <span class="p">(</span><span class="n">attributes</span><span class="p">);</span>
+<span class="c1">-- Con jsonb_ops posso fare query su esistenza di chiave (non supportata da jsonb_path_ops):</span>
+<span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span>
+  <span class="k">FROM</span> <span class="n">products</span>
+  <span class="k">WHERE</span> <span class="n">attributes</span> <span class="o">?</span> <span class="s1">'discount_code'</span><span class="p">;</span>
+<span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">name</span>
+  <span class="k">FROM</span> <span class="n">products</span>
+  <span class="k">WHERE</span> <span class="n">attributes</span> <span class="o">?|</span> <span class="n">ARRAY</span><span class="p">[</span><span class="s1">'color'</span><span class="p">,</span> <span class="s1">'size'</span><span class="p">];</span>
+
+<span class="cm">/* Confronto la dimensione dei due indici per quantificare il risparmio: */</span>
+<span class="k">SELECT</span> <span class="n">indexrelname</span><span class="p">,</span> <span class="n">pg_size_pretty</span><span class="p">(</span><span class="n">pg_relation_size</span><span class="p">(</span><span class="n">indexrelid</span><span class="p">))</span> <span class="k">AS</span> <span class="k">size</span>
+  <span class="k">FROM</span> <span class="n">pg_stat_user_indexes</span>
+  <span class="k">WHERE</span> <span class="n">relname</span> <span class="o">=</span> <span class="s1">'products'</span>
+    <span class="k">AND</span> <span class="n">indexrelname</span> <span class="k">IN</span> <span class="p">(</span><span class="s1">'idx_products_attrs_path'</span><span class="p">,</span> <span class="s1">'idx_products_attrs_ops'</span><span class="p">);</span>
+
+<span class="cm">/* Applico lo stesso concetto agli array. Per una tabella di articoli con un campo
+   tags text[], creo un indice GIN che permette ricerche di contenimento e
+   sovrapposizione: */</span>
+<span class="k">CREATE</span> <span class="k">INDEX</span> <span class="n">idx_articles_tags</span> <span class="k">ON</span> <span class="n">articles</span> <span class="k">USING</span> <span class="n">GIN</span> <span class="p">(</span><span class="n">tags</span><span class="p">);</span>
+<span class="c1">-- Trova articoli che contengono TUTTI i tag specificati:</span>
+<span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span>
+  <span class="k">FROM</span> <span class="n">articles</span>
+  <span class="k">WHERE</span> <span class="n">tags</span> <span class="o">@&gt;</span> <span class="n">ARRAY</span><span class="p">[</span><span class="s1">'postgresql'</span><span class="p">,</span> <span class="s1">'performance'</span><span class="p">];</span>
+<span class="c1">-- Trova articoli che contengono ALMENO UNO dei tag specificati:</span>
+<span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span>
+  <span class="k">FROM</span> <span class="n">articles</span>
+  <span class="k">WHERE</span> <span class="n">tags</span> <span class="o">&amp;&amp;</span> <span class="n">ARRAY</span><span class="p">[</span><span class="s1">'postgresql'</span><span class="p">,</span> <span class="s1">'indexing'</span><span class="p">];</span>
+
+<span class="cm">/* Verifico le performance prima e dopo la creazione dell'indice GIN su array: */</span>
+<span class="k">EXPLAIN</span> <span class="p">(</span><span class="k">ANALYZE</span><span class="p">,</span> <span class="n">BUFFERS</span><span class="p">)</span>
+<span class="k">SELECT</span> <span class="n">id</span><span class="p">,</span> <span class="n">title</span>
+  <span class="k">FROM</span> <span class="n">articles</span>
+  <span class="k">WHERE</span> <span class="n">tags</span> <span class="o">@&gt;</span> <span class="n">ARRAY</span><span class="p">[</span><span class="s1">'postgresql'</span><span class="p">];</span>
+
+<span class="cm">/* In Spring Boot, le query su JSONB con indice GIN richiedono query native. Con
+   Spring Data JPA non è possibile esprimere l'operatore @&gt; in JPQL: */</span>
+<span class="o">@</span><span class="n">Query</span><span class="p">(</span><span class="n">value</span> <span class="o">=</span> <span class="nv">"SELECT * FROM products WHERE attributes @&gt; :filter::jsonb"</span><span class="p">,</span> <span class="n">nativeQuery</span> <span class="o">=</span> <span class="k">true</span><span class="p">)</span>
+<span class="n">List</span><span class="o">&lt;</span><span class="n">Product</span><span class="o">&gt;</span> <span class="n">findByAttributes</span><span class="p">(</span><span class="o">@</span><span class="n">Param</span><span class="p">(</span><span class="nv">"filter"</span><span class="p">)</span> <span class="n">String</span> <span class="n">jsonFilter</span><span class="p">);</span>
+
+<span class="cm">/* Lato Java, costruisco il filtro JSON come stringa: */</span>
+<span class="n">String</span> <span class="n">filter</span> <span class="o">=</span> <span class="n">objectMapper</span><span class="p">.</span><span class="n">writeValueAsString</span><span class="p">(</span><span class="k">Map</span><span class="p">.</span><span class="k">of</span><span class="p">(</span><span class="nv">"color"</span><span class="p">,</span> <span class="nv">"red"</span><span class="p">,</span> <span class="nv">"size"</span><span class="p">,</span> <span class="nv">"XL"</span><span class="p">));</span>
+<span class="n">List</span><span class="o">&lt;</span><span class="n">Product</span><span class="o">&gt;</span> <span class="n">results</span> <span class="o">=</span> <span class="n">productRepository</span><span class="p">.</span><span class="n">findByAttributes</span><span class="p">(</span><span class="n">filter</span><span class="p">);</span>
 </pre></td></tr></tbody></table></code></pre></div></div>
 
-        </article>
-        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
-             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
-             evita dipendenze da font icon esterni. -->
-        
-    </main>
-    <!-- COLONNA DESTRA: sidebar post -->
-    <aside class="post-sidebar">
-        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">sql</span>
-                
-                    <span class="sidebar-tag">db</span>
-                
-            </div>
-        </div>
-        
-        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
-             senza dover scorrere fino in fondo all'articolo. -->
-        
-        <!-- Box 3: libro consigliato -->
-        <div class="sidebar-box books-box">
-            <span class="box-label">Letture Consigliate</span>
-            <div class="book-card">
-                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Acquista Appunti di Programmazione su Amazon">
-                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
-                         alt="Copertina: Appunti di Programmazione"
-                         width="80">
-                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
-                </a>
-            </div>
-        </div>
-    </aside>
+
+<p class="allegati"><a href="/appuntidiprogrammazione/assets/pdf/indici-gin-su-array-e-jsonb.pdf" target="_blank" rel="noopener">Apri il PDF</a>
+</p></div></article></div>
+<a class="prossima l-sql" href="/appuntidiprogrammazione/"><span class="largo">Fine della serie Indici<b>Scegli un'altra linea sulla mappa</b></span></a>
+
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

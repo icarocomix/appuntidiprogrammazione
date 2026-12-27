@@ -1,75 +1,44 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agguato Creativo — DevLog</title>
-    <meta name="description" content="Un viaggio trasformativo che demolisce i dogmi della produttività forzata per riscoprire l'essenza magica dell'ispirazione. Matteo Di Pascale invita a un "agguato" verso se stessi, bilanciando intuizione femminile e disciplina maschile per vivere una vita creativa autentica.
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agguato Creativo | Appunti di programmazione</title>
+<meta name="description" content="Un viaggio trasformativo che demolisce i dogmi della produttività forzata per riscoprire l&#39;essenza magica dell&#39;ispirazione. Matteo Di Pascale invita a un &quot;agguato&quot; verso se stessi, bilanciando intu...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
-
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
-
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
-
-    <div class="post-container">
-    <main class="post-content">
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>Agguato Creativo</span>
-        </nav>
-
-        
-        <div class="post-tags-header">
-            
-                <span class="post-tag-chip">Creatività</span>
-            
-                <span class="post-tag-chip">Matteo Di Pascale</span>
-            
-                <span class="post-tag-chip">Problem Solving</span>
-            
-                <span class="post-tag-chip">Crescita Personale</span>
-            
-                <span class="post-tag-chip">Ispirazione</span>
-            
-                <span class="post-tag-chip">Design Thinking</span>
-            
-                <span class="post-tag-chip">Sefirot</span>
-            
-                <span class="post-tag-chip">Innovazione</span>
-            
-        </div>
-        
-
-        <article class="post-article-body">
-            <h1>Agguato Creativo di Matteo Di Pascale</h1>
-            <p><strong>Sintesi:</strong> Un viaggio trasformativo che demolisce i dogmi della produttività forzata per riscoprire l'essenza magica dell'ispirazione. Matteo Di Pascale invita a un "agguato" verso se stessi, bilanciando intuizione femminile e disciplina maschile per vivere una vita creativa autentica.
-</p>
-            <hr>
-            <h2 id="agguato-creativo">Agguato Creativo</h2>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Creatività"><p><a class="testuale" href="/appuntidiprogrammazione/serie/creativita/">Creatività</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/libri/Edward_del_Bono_pensiero_laterale/" class="l-libri" data-nota="/libri/Edward_del_Bono_pensiero_laterale/"><i></i><b>Creatività e pensiero laterale</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/Edward_del_Bono_Sei_cappelli_per_pensare/" class="l-libri" data-nota="/libri/Edward_del_Bono_Sei_cappelli_per_pensare/"><i></i><b>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/agguato_creativo/" class="l-libri" data-nota="/libri/agguato_creativo/" aria-current="page"><i></i><b>Agguato Creativo</b></a></li>
+</ol></nav><article class="testo" data-leggo="/libri/agguato_creativo/">
+<img class="copertina" src="https://www.sefirot.it/media/images/agguato-creativo-copertina.jpg" alt="Copertina di Agguato Creativo" width="150">
+<h1>Agguato Creativo</h1>
+<p class="sotto">di Matteo Di Pascale, 15 agosto 2026, nota 3 di 3</p><p class="problema">Un viaggio trasformativo che demolisce i dogmi della produttività forzata per riscoprire l'essenza magica dell'ispirazione. Matteo Di Pascale invita a un "agguato" verso se stessi, bilanciando intuizione femminile e disciplina maschile per vivere una vita creativa autentica.</p>
+<div class="corpo">
+<h2 id="agguato-creativo">Agguato Creativo</h2>
 
 <p><em>Agguato Creativo</em>, pubblicato nel 2024 da <strong>Matteo Di Pascale</strong>, si presenta non come un semplice manuale tecnico, ma come un “libro-terremoto” destinato a scuotere le fondamenta di chiunque desideri intraprendere un percorso espressivo. L’autore, fondatore della casa editrice Sefirot e già noto per il suo approccio pragmatico al design, distilla vent’anni di esperienza multidisciplinare per offrire una guida che è allo stesso tempo filosofica e profondamente pratica. Il testo nasce dall’esigenza di superare i blocchi che spesso rendono la vita creativa una serie di tentativi frustranti, proponendo un ritorno alla verità del “sentire” e alla responsabilità dell’azione. Leggere quest’opera significa accettare una sfida: smettere di cercare formule magiche esterne per diventare, finalmente, il proprio creativo preferito.</p>
 
@@ -128,63 +97,19 @@
 
 <p><em>Agguato Creativo</em> è un manifesto brutale e onesto sulla natura selvaggia dell’ispirazione, lontano dalle lusinghe del marketing motivazionale da “due più due uguale successo”. Matteo Di Pascale riesce a bilanciare la durezza del “generale” maschile con la magia della “strega” femminile, offrendo al lettore non una mappa rigida, ma la bussola necessaria per navigare l’oceano del proprio io. È un’opera che non lascia indifferenti, capace di trasformare il disagio in fede e la mediocrità in fierezza, ricordandoci che la nostra unica responsabilità è quella di risplendere come il “bellissimo errore di natura” che siamo.</p>
 
-        </article>
-    </main>
+<h2>Il libro in 10 slide</h2>
+<div class="slide" tabindex="0" role="group" aria-label="Slide del libro"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/01.jpg" alt="Slide 1 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/02.jpg" alt="Slide 2 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/03.jpg" alt="Slide 3 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/04.jpg" alt="Slide 4 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/05.jpg" alt="Slide 5 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/06.jpg" alt="Slide 6 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/07.jpg" alt="Slide 7 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/08.jpg" alt="Slide 8 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/09.jpg" alt="Slide 9 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-08-15-agguato_creativo/10.jpg" alt="Slide 10 di 10" width="300" height="300" loading="lazy"></div><p class="allegati">
+<a href="https://www.sefirot.it/it/agguato-creativo" target="_blank" rel="noopener noreferrer">Vedi il libro su Amazon</a></p></div></article></div>
+<a class="prossima l-libri" href="/appuntidiprogrammazione/"><span class="largo">Fine della serie Creatività<b>Scegli un'altra linea sulla mappa</b></span></a>
 
-    <aside class="post-sidebar">
-        
-        <div class="sidebar-box book-cover-box">
-            <span class="box-label">Acquista su Amazon</span>
-            <a href="https://www.sefirot.it/it/agguato-creativo" target="_blank" rel="noopener noreferrer" class="book-cover-link">
-                <img src="https://www.sefirot.it/media/images/agguato-creativo-copertina.jpg" alt="Copertina di Agguato Creativo" style="width: 100%; height: auto; border-radius: 4px;">
-            </a>
-        </div>
-        
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">Creatività</span>
-                
-                    <span class="sidebar-tag">Matteo Di Pascale</span>
-                
-                    <span class="sidebar-tag">Problem Solving</span>
-                
-                    <span class="sidebar-tag">Crescita Personale</span>
-                
-                    <span class="sidebar-tag">Ispirazione</span>
-                
-                    <span class="sidebar-tag">Design Thinking</span>
-                
-                    <span class="sidebar-tag">Sefirot</span>
-                
-                    <span class="sidebar-tag">Innovazione</span>
-                
-            </div>
-        </div>
-    </aside>
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

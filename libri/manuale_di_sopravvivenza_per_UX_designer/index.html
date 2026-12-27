@@ -1,75 +1,44 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Manuale di sopravvivenza per UX designer — DevLog</title>
-    <meta name="description" content="Un approccio pragmatico e diretto per barcamenarsi nel mondo del design dell'esperienza utente, unendo il buon senso alla strategia di business. Matteo Di Pascale demistifica la disciplina con illustrazioni ironiche e consigli pronti all'uso per non soccombere alla complessità della teoria.
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manuale di sopravvivenza per UX designer | Appunti di programmazione</title>
+<meta name="description" content="Un approccio pragmatico e diretto per barcamenarsi nel mondo del design dell&#39;esperienza utente, unendo il buon senso alla strategia di business. Matteo Di Pascale demistifica la disciplina con illu...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
-
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
-
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
-
-    <div class="post-container">
-    <main class="post-content">
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>Manuale di sopravvivenza per UX designer</span>
-        </nav>
-
-        
-        <div class="post-tags-header">
-            
-                <span class="post-tag-chip">UX Design</span>
-            
-                <span class="post-tag-chip">User Experience</span>
-            
-                <span class="post-tag-chip">Matteo Di Pascale</span>
-            
-                <span class="post-tag-chip">Web Design</span>
-            
-                <span class="post-tag-chip">Business Aware Design</span>
-            
-                <span class="post-tag-chip">User-Centered Design</span>
-            
-                <span class="post-tag-chip">Product Management</span>
-            
-                <span class="post-tag-chip">Design Thinking</span>
-            
-        </div>
-        
-
-        <article class="post-article-body">
-            <h1>Manuale di sopravvivenza per UX designer di Matteo Di Pascale</h1>
-            <p><strong>Sintesi:</strong> Un approccio pragmatico e diretto per barcamenarsi nel mondo del design dell'esperienza utente, unendo il buon senso alla strategia di business. Matteo Di Pascale demistifica la disciplina con illustrazioni ironiche e consigli pronti all'uso per non soccombere alla complessità della teoria.
-</p>
-            <hr>
-            <h2 id="manuale-di-sopravvivenza-per-ux-designer">Manuale di sopravvivenza per UX designer</h2>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Design e UX"><p><a class="testuale" href="/appuntidiprogrammazione/serie/design/">Design e UX</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/libri/manuale_di_sopravvivenza_per_UX_designer/" class="l-libri" data-nota="/libri/manuale_di_sopravvivenza_per_UX_designer/" aria-current="page"><i></i><b>Manuale di sopravvivenza per UX designer</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/UX_Writing/" class="l-libri" data-nota="/libri/UX_Writing/"><i></i><b>UX Writing. Micro testi, macro impatto</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/design-yourself/" class="l-libri" data-nota="/libri/design-yourself/"><i></i><b>Design yourself. Crea la tua identità visiva e verbale</b></a></li>
+</ol></nav><article class="testo" data-leggo="/libri/manuale_di_sopravvivenza_per_UX_designer/">
+<img class="copertina" src="https://m.media-amazon.com/images/I/61yzI+B4sYL._SY466_.jpg" alt="Copertina di Manuale di sopravvivenza per UX designer" width="150">
+<h1>Manuale di sopravvivenza per UX designer</h1>
+<p class="sotto">di Matteo Di Pascale, 15 giugno 2026, nota 1 di 3</p><p class="problema">Un approccio pragmatico e diretto per barcamenarsi nel mondo del design dell'esperienza utente, unendo il buon senso alla strategia di business. Matteo Di Pascale demistifica la disciplina con illustrazioni ironiche e consigli pronti all'uso per non soccombere alla complessità della teoria.</p>
+<div class="corpo">
+<h2 id="manuale-di-sopravvivenza-per-ux-designer">Manuale di sopravvivenza per UX designer</h2>
 
 <p>Il <em>Manuale di sopravvivenza per UX designer</em> di Matteo Di Pascale nasce come una risorsa indispensabile per chiunque si trovi a dover progettare interfacce digitali senza una preparazione accademica specifica o per chi, pur avendola, si scontra con la realtà imperfetta del mercato. L’autore, un esperto art director e UX designer, adotta un tono schietto, ironico e privo di barbose formalità, utilizzando illustrazioni che strappano sorrisi mentre spiegano concetti complessi. In un settore spesso dominato da acronimi criptici e metodologie rigide, questo libro riporta la disciplina alla sua essenza: la buona progettazione basata sull’empatia e sul buon senso. Leggerlo significa acquisire non solo tecniche operative per app e siti web, ma un vero e proprio “superpotere” capace di allineare i bisogni degli utenti con gli obiettivi di profitto delle aziende.</p>
 
@@ -128,63 +97,19 @@
 
 <p><em>Manuale di sopravvivenza per UX designer</em> è un soffio di aria fresca in un panorama tecnico spesso troppo ingessato. Matteo Di Pascale riesce nell’impresa di rendere divertente lo studio dell’architettura dell’informazione e dei modelli di business, fornendo strumenti che hanno un impatto immediato sulla qualità del lavoro. Non è solo un libro sulla UX, ma un manifesto sulla <strong>gentilezza progettuale</strong> e sull’importanza di usare il cervello prima del mouse.</p>
 
-        </article>
-    </main>
+<h2>Il libro in 10 slide</h2>
+<div class="slide" tabindex="0" role="group" aria-label="Slide del libro"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/01.jpg" alt="Slide 1 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/02.jpg" alt="Slide 2 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/03.jpg" alt="Slide 3 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/04.jpg" alt="Slide 4 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/05.jpg" alt="Slide 5 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/06.jpg" alt="Slide 6 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/07.jpg" alt="Slide 7 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/08.jpg" alt="Slide 8 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/09.jpg" alt="Slide 9 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-06-15-manuale_di_sopravvivenza_per_UX_designer/10.jpg" alt="Slide 10 di 10" width="300" height="300" loading="lazy"></div><p class="allegati">
+<a href="https://amzn.eu/d/05Id7U9k" target="_blank" rel="noopener noreferrer">Vedi il libro su Amazon</a></p></div></article></div>
+<a class="prossima l-libri" href="/appuntidiprogrammazione/libri/UX_Writing/"><span class="largo">Prossima nota<b>UX Writing. Micro testi, macro impatto</b></span></a>
 
-    <aside class="post-sidebar">
-        
-        <div class="sidebar-box book-cover-box">
-            <span class="box-label">Acquista su Amazon</span>
-            <a href="https://amzn.eu/d/05Id7U9k" target="_blank" rel="noopener noreferrer" class="book-cover-link">
-                <img src="https://m.media-amazon.com/images/I/61yzI+B4sYL._SY466_.jpg" alt="Copertina di Manuale di sopravvivenza per UX designer" style="width: 100%; height: auto; border-radius: 4px;">
-            </a>
-        </div>
-        
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">UX Design</span>
-                
-                    <span class="sidebar-tag">User Experience</span>
-                
-                    <span class="sidebar-tag">Matteo Di Pascale</span>
-                
-                    <span class="sidebar-tag">Web Design</span>
-                
-                    <span class="sidebar-tag">Business Aware Design</span>
-                
-                    <span class="sidebar-tag">User-Centered Design</span>
-                
-                    <span class="sidebar-tag">Product Management</span>
-                
-                    <span class="sidebar-tag">Design Thinking</span>
-                
-            </div>
-        </div>
-    </aside>
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

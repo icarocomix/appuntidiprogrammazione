@@ -1,76 +1,45 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript — DevLog</title>
-    <meta name="description" content="Il post introduce la libreria JavaScript Intl.Segmenter per la segmentazione di testi a livello di parole, caratteri o frasi basata sulla lingua locale. Esegue l'elaborazione di testi internazionalizzati complessi e semplifica le comparazioni tra testi in lingue diverse.
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript | Appunti di programmazione</title>
+<meta name="description" content="Il post introduce la libreria JavaScript Intl.Segmenter per la segmentazione di testi a livello di parole, caratteri o frasi basata sulla lingua locale. Esegue l&#39;elaborazione di testi internazional...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Tipi e linguaggio"><p><a class="testuale" href="/appuntidiprogrammazione/serie/tipi/">Tipi e linguaggio</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/articoli/discriminated-unions-ed-exhaustiveness-checking/" class="l-javascript" data-nota="/articoli/discriminated-unions-ed-exhaustiveness-checking/"><i></i><b>Discriminated Unions ed Exhaustiveness Checking</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/template-literal-types-ts-40/" class="l-javascript" data-nota="/articoli/template-literal-types-ts-40/"><i></i><b>Template Literal Types (TS 4.0+)</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/conditional-types-e-inferenza-infer/" class="l-javascript" data-nota="/articoli/conditional-types-e-inferenza-infer/"><i></i><b>Conditional Types e Inferenza (infer)</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/locale-sensitive-text-segmentation-in-javascript-w/" class="l-javascript" data-nota="/articoli/locale-sensitive-text-segmentation-in-javascript-w/" aria-current="page"><i></i><b>Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript</b></a></li>
+</ol></nav><article class="testo" data-leggo="/articoli/locale-sensitive-text-segmentation-in-javascript-w/">
 
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
-
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
-
-    <!--
-    Layout post: struttura a due colonne.
-    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
-    - Destra (post-sidebar): tags argomento + libro consigliato
-    
-    Ordine DOM: post-content prima, post-sidebar dopo.
-    Grid-template-areas in CSS li posiziona visivamente:
-    "content sidebar" su desktop, stacked su mobile.
--->
-<div class="post-container">
-    <!-- COLONNA SINISTRA: contenuto principale -->
-    <main class="post-content">
-        <!-- Breadcrumb: navigazione verso la home -->
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript</span>
-        </nav>
-        <!-- Tags legati all'articolo -->
-        
-        <div class="post-tags-header" aria-label="Argomenti">
-            
-                <span class="post-tag-chip">javascript</span>
-            
-                <span class="post-tag-chip">segmentazione</span>
-            
-                <span class="post-tag-chip">lingue non-latin</span>
-            
-                <span class="post-tag-chip">intelligenza artificiale</span>
-            
-        </div>
-        
-        <!-- Link al/ai PDF allegati all'articolo -->
-        
-        <!-- Corpo dell'articolo renderizzato da Kramdown -->
-        <article class="post-article-body">
-            <h2 id="introduzione-alla-segmentazione-del-testo-internazionale-con-intlsegmenter-in-javascript">Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript</h2>
+<h1>Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript</h1>
+<p class="sotto">29 settembre 2026, nota 4 di 4</p>
+<div class="corpo">
+<h2 id="introduzione-alla-segmentazione-del-testo-internazionale-con-intlsegmenter-in-javascript">Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript</h2>
 
 <p>L’ultima generazione di browser ha introdotto un’ottimale ergonomia per la segmentazione del testo locale sensibile grazie al supporto della libreria JavaScript <code class="language-plaintext highlighter-rouge">Intl.Segmenter</code>. Questa funzionalità è particolarmente utile per gestire le lingue non-Latin, dove i metodi di manipolazione standard dei stringhe saranno inaffidabili.</p>
 
@@ -114,119 +83,18 @@
 
 <p>Fonte originale: https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/</p>
 
-        </article>
-        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
-             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
-             evita dipendenze da font icon esterni. -->
-        
-        <div class="post-source-link">
-            <span class="source-link-label">Fonte originale</span>
-            <a class="source-link-anchor"
-               href="https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Leggi la fonte originale di: Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="14" height="14"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" y1="14" x2="21" y2="3"/>
-                </svg>
-                https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/
-            </a>
-        </div>
-        
-    </main>
-    <!-- COLONNA DESTRA: sidebar post -->
-    <aside class="post-sidebar">
-        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">javascript</span>
-                
-                    <span class="sidebar-tag">segmentazione</span>
-                
-                    <span class="sidebar-tag">lingue non-latin</span>
-                
-                    <span class="sidebar-tag">intelligenza artificiale</span>
-                
-            </div>
-        </div>
-        
-        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
-             senza dover scorrere fino in fondo all'articolo. -->
-        
-        <div class="sidebar-box source-box">
-            <span class="box-label">Fonte Originale</span>
-            <a class="sidebar-source-anchor"
-               href="https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Leggi la fonte originale di: Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript">
-                <svg xmlns="http://www.w3.org/2000/svg"
-                     width="14" height="14"
-                     viewBox="0 0 24 24"
-                     fill="none"
-                     stroke="currentColor"
-                     stroke-width="2"
-                     stroke-linecap="round"
-                     stroke-linejoin="round"
-                     aria-hidden="true">
-                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
-                    <polyline points="15 3 21 3 21 9"/>
-                    <line x1="10" y1="14" x2="21" y2="3"/>
-                </svg>
-                Leggi l'articolo originale
-            </a>
-        </div>
-        
-        <!-- Box 3: libro consigliato -->
-        <div class="sidebar-box books-box">
-            <span class="box-label">Letture Consigliate</span>
-            <div class="book-card">
-                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Acquista Appunti di Programmazione su Amazon">
-                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
-                         alt="Copertina: Appunti di Programmazione"
-                         width="80">
-                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
-                </a>
-            </div>
-        </div>
-    </aside>
+<p class="allegati">
+<a href="https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/" target="_blank" rel="noopener noreferrer">Leggi la fonte originale</a></p></div></article></div>
+<a class="prossima l-javascript" href="/appuntidiprogrammazione/"><span class="largo">Fine della serie Tipi e linguaggio<b>Scegli un'altra linea sulla mappa</b></span></a>
+
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

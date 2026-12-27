@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cambiamenti nel campo Machine Learning | Appunti di programmazione</title>
+<meta name="description" content="Il post descrive come i linguaggi di machine learning, in particolare Python e R, si siano evoluti nel tempo. Viene evidenziata l&#39;importanza crescente dei Large Language Models (LLM) e degli Deep N...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Novità IA e dati"><p><a class="testuale" href="/appuntidiprogrammazione/serie/novita-ia/">Novità IA e dati</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/articoli/ai-infrastructure/" class="l-ia" data-nota="/articoli/ai-infrastructure/"><i></i><b>Nuovi sviluppi in AI, ML e Ingegneria delle Informazioni</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/stateful-continuation-for-ai-agents-why-transport/" class="l-ia" data-nota="/articoli/stateful-continuation-for-ai-agents-why-transport/"><i></i><b>Transport Layer Matters per Agenti Intelligenti: Il Perché e Come</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/all-in-ai-ml-data-eng/" class="l-ia" data-nota="/articoli/all-in-ai-ml-data-eng/"><i></i><b>Scoperte ed esperienze in AI, ML &amp; Data Engineering nel 2026</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/altra-ferraglia-stand-alone/" class="l-ia" data-nota="/articoli/altra-ferraglia-stand-alone/"><i></i><b>Stato e futuro dei dispositivi connessi</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/ai-ml-data-engineering/" class="l-ia" data-nota="/articoli/ai-ml-data-engineering/"><i></i><b>Google annuncia Gemma 4 per l&#39;inferenza AI locale</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/2026-04-30-machine-learning/" class="l-ia" data-nota="/articoli/2026-04-30-machine-learning/" aria-current="page"><i></i><b>Cambiamenti nel campo Machine Learning</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/il-lancio-non-%C3%A3-stato-privo-di-intoppi-ma-%C3%A3-uno/" class="l-ia" data-nota="/articoli/il-lancio-non-%C3%A3-stato-privo-di-intoppi-ma-%C3%A3-uno/"><i></i><b>Google presenta Gemini: generazione e download diretti di file nella chat</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/machine-learning/" class="l-ia" data-nota="/articoli/machine-learning/"><i></i><b>Come il Machine Learning cambia le nostre vite e quali sono i suoi limiti</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/nvidia-e-ndi-portano-il-doppiaggio-ai-in-tempo-rea/" class="l-ia" data-nota="/articoli/nvidia-e-ndi-portano-il-doppiaggio-ai-in-tempo-rea/"><i></i><b>Multilingual Real-time AI Workflows: Il doppiaggio AI in 10 lingue da un singolo stream</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/nvidia-lancia-open-agent-safety-platform-agenti-a/" class="l-ia" data-nota="/articoli/nvidia-lancia-open-agent-safety-platform-agenti-a/"><i></i><b>Open Agent Safety Platform: Controllo di Agenti AI in Millisecondi</b></a></li>
+</ol></nav><article class="testo" data-leggo="/articoli/2026-04-30-machine-learning/">
+
+<h1>Cambiamenti nel campo Machine Learning</h1>
+<p class="sotto">30 aprile 2026, nota 6 di 10</p>
+<div class="corpo">
+<h2 id="evoluzione-dei-linguaggi-ml">Evoluzione dei linguaggi ML</h2>
+
+<p>Iniziando da quando ho cominciato a lavorare nel settore, ho visto l’evoluzione di diversi linguaggi di Machine Learning, tra cui Python, R, e Java. Le scelte tecnologiche in questo campo sono state influenzate dallo sviluppo della ricerca accademica, dalla crescente richiesta di dati e dalle necessità pratiche dei professionisti del settore.</p>
+
+<p>Python è diventato il linguaggio dominante nel campo degli ML per la sua semplicità e flessibilità. L’aumento della popolarità di Python è stato favorito anche dal fatto che molti framework di Machine Learning, come TensorFlow e PyTorch, sono disponibili per questo linguaggio.</p>
+
+<p>Rimane comunque un ruolo importante per R, soprattutto nell’ambito della statistica e della data science. Questi due linguaggi hanno entrambi una grande comunità attiva di sviluppatori che continuano a contribuire al loro sviluppo.</p>
+
+<h2 id="cambiamenti-nel-campo-ml">Cambiamenti nel campo ML</h2>
+
+<p>Tra i cambiamenti più importanti nell’ultimo decennio, ho avuto modo di osservare la crescente importanza dei Large Language Models (LLM). Questi modelli di intelligenza artificiale sono particolarmente efficaci nel comprendere ed elaborare linguaggio naturale, rendendoli molto utili per una varietà di applicazioni, come l’analisi di testo e la generazione di contenuti.</p>
+
+<p>Gli autori stanno continuamente a lavorare per migliorare i LLM, rendendoli più complessi e flessibili. Un esempio di questa evoluzione è il lavoro svolto dalla Google Research sulla proposta di un metodo Bayesian di insegnamento per i grandi modelli linguistici.</p>
+
+<h2 id="altri-cambiamenti">Altri cambiamenti</h2>
+
+<p>Altri cambiamenti importanti nel campo dei Machine Learning includono l’avanzata della ricerca sui Deep Neural Networks (DNN), la crescente importanza del Data Engineering, e la crescente richiesta di modelli che possono essere utilizzati in ambienti reali.</p>
+
+<p>Molti team di sviluppo stanno lavorando per migliorare i DNN, rendendoli più efficaci nella riconoscimento delle immagini e della voce. Questi modelli sono particolarmente utili nel campo dell’Intelligenza Artificiale (AI), dove è necessario elaborare grandi quantità di dati multimediali.</p>
+
+<p>La crescente importanza del Data Engineering ha portato alla nascita di nuovi strumenti per la gestione dei dati, come Apache Spark. Questi strumenti permettono agli sviluppatori di gestire grandi quantità di dati in modo efficiente e flessibile.</p>
+
+<p>La crescente richiesta di modelli che possono essere utilizzati in ambienti reali ha portato alla nascita di nuove tecniche per la validazione e l’otimizzazione dei modelli, come il Cross-Validation e l’Hyperparameter Tuning.</p>
+
+<h2 id="conclusioni">Conclusioni</h2>
+
+<p>Il campo dei Machine Learning continua a evolversi rapidamente e il lavoro svolto da questi team di sviluppo è cruciale per le nuove scoperte e innovazioni in questo settore. In questo post ho cercato di fornire un’immagine delle principali tendenze tecniche che hanno caratterizzato gli ultimi anni.</p>
+
+<hr />
+<p>Fonte originale: https://www.infoq.com/machinelearning/</p>
+
+<p class="allegati">
+<a href="https://www.infoq.com/machinelearning/" target="_blank" rel="noopener noreferrer">Leggi la fonte originale</a></p></div></article></div>
+<a class="prossima l-ia" href="/appuntidiprogrammazione/articoli/il-lancio-non-%C3%A3-stato-privo-di-intoppi-ma-%C3%A3-uno/"><span class="largo">Prossima nota<b>Google presenta Gemini: generazione e download diretti di file nella chat</b></span></a>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

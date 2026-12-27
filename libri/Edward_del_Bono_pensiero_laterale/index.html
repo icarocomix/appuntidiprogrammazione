@@ -1,75 +1,44 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Creatività e pensiero laterale — DevLog</title>
-    <meta name="description" content="Un manuale operativo che demistifica il genio creativo, trasformandolo in una competenza tecnica apprendibile e allenabile.  Edward de Bono insegna a rompere la rigidità dei modelli mentali per scavare "nuovi buchi" logici invece di limitarsi ad approfondire quelli già esistenti.
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creatività e pensiero laterale | Appunti di programmazione</title>
+<meta name="description" content="Un manuale operativo che demistifica il genio creativo, trasformandolo in una competenza tecnica apprendibile e allenabile. Edward de Bono insegna a rompere la rigidità dei modelli mentali per scav...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
-
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
-
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
-
-    <div class="post-container">
-    <main class="post-content">
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>Creatività e pensiero laterale</span>
-        </nav>
-
-        
-        <div class="post-tags-header">
-            
-                <span class="post-tag-chip">Edward de Bono</span>
-            
-                <span class="post-tag-chip">Creatività</span>
-            
-                <span class="post-tag-chip">Pensiero Laterale</span>
-            
-                <span class="post-tag-chip">Problem Solving</span>
-            
-                <span class="post-tag-chip">Psicologia Cognitiva</span>
-            
-                <span class="post-tag-chip">Innovazione</span>
-            
-                <span class="post-tag-chip">Formazione</span>
-            
-                <span class="post-tag-chip">Design</span>
-            
-        </div>
-        
-
-        <article class="post-article-body">
-            <h1>Creatività e pensiero laterale di Edward de Bono</h1>
-            <p><strong>Sintesi:</strong> Un manuale operativo che demistifica il genio creativo, trasformandolo in una competenza tecnica apprendibile e allenabile.  Edward de Bono insegna a rompere la rigidità dei modelli mentali per scavare "nuovi buchi" logici invece di limitarsi ad approfondire quelli già esistenti.
-</p>
-            <hr>
-            <h2 id="creatività-e-pensiero-laterale">Creatività e pensiero laterale</h2>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Creatività"><p><a class="testuale" href="/appuntidiprogrammazione/serie/creativita/">Creatività</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/libri/Edward_del_Bono_pensiero_laterale/" class="l-libri" data-nota="/libri/Edward_del_Bono_pensiero_laterale/" aria-current="page"><i></i><b>Creatività e pensiero laterale</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/Edward_del_Bono_Sei_cappelli_per_pensare/" class="l-libri" data-nota="/libri/Edward_del_Bono_Sei_cappelli_per_pensare/"><i></i><b>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/agguato_creativo/" class="l-libri" data-nota="/libri/agguato_creativo/"><i></i><b>Agguato Creativo</b></a></li>
+</ol></nav><article class="testo" data-leggo="/libri/Edward_del_Bono_pensiero_laterale/">
+<img class="copertina" src="https://m.media-amazon.com/images/I/81QmFSb6bHL._SY466_.jpg" alt="Copertina di Creatività e pensiero laterale" width="150">
+<h1>Creatività e pensiero laterale</h1>
+<p class="sotto">di Edward de Bono, 15 aprile 2026, nota 1 di 3</p><p class="problema">Un manuale operativo che demistifica il genio creativo, trasformandolo in una competenza tecnica apprendibile e allenabile.  Edward de Bono insegna a rompere la rigidità dei modelli mentali per scavare "nuovi buchi" logici invece di limitarsi ad approfondire quelli già esistenti.</p>
+<div class="corpo">
+<h2 id="creatività-e-pensiero-laterale">Creatività e pensiero laterale</h2>
 
 <p><em>Creatività e pensiero laterale</em> di <strong>Edward de Bono</strong> non è un semplice saggio teorico, ma un vero e proprio “manuale di pratica della fantasia” destinato a chiunque voglia potenziare la propria capacità di generare idee. L’autore, universalmente riconosciuto come il padre del <strong>pensiero laterale</strong>, parte da un presupposto rivoluzionario: la creatività non è un dono mistico riservato a pochi artisti, bensì un modo di utilizzare la mente per trattare le informazioni. In questo volume, de Bono traduce l’aspetto teorico della sua disciplina in esercizi pratici e strumenti operativi, rendendolo un testo fondamentale per insegnanti, professionisti e per chiunque si senta prigioniero dei propri schemi logici. Leggere quest’opera significa imparare a “nuotare controcorrente” rispetto alle abitudini linguistiche e mentali, costruendo una zattera di consapevolezza mentre si naviga nell’oceano delle possibilità.</p>
 
@@ -128,63 +97,19 @@
 
 <p><em>Creatività e pensiero laterale</em> è un classico intramontabile che ha il raro merito di rendere scientifico l’imprevedibile. Edward de Bono ci regala una “palestra per il cervello”, insegnandoci che la creatività non è un’illuminazione divina, ma un’<strong>abilità operativa</strong> che può essere perfezionata con la pratica costante. In un mondo che corre sempre più veloce, questa guida ci offre la bussola necessaria per non limitarci a subire la realtà, ma per diventarne i progettisti consapevoli. È un libro che non si legge soltanto, ma si “usa” per trasformare radicalmente il proprio modo di stare al mondo.</p>
 
-        </article>
-    </main>
+<h2>Il libro in 10 slide</h2>
+<div class="slide" tabindex="0" role="group" aria-label="Slide del libro"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/01.jpg" alt="Slide 1 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/02.jpg" alt="Slide 2 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/03.jpg" alt="Slide 3 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/04.jpg" alt="Slide 4 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/05.jpg" alt="Slide 5 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/06.jpg" alt="Slide 6 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/07.jpg" alt="Slide 7 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/08.jpg" alt="Slide 8 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/09.jpg" alt="Slide 9 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-04-15-Edward_del_Bono_pensiero_laterale/10.jpg" alt="Slide 10 di 10" width="300" height="300" loading="lazy"></div><p class="allegati">
+<a href="https://amzn.eu/d/0aPCJfTK" target="_blank" rel="noopener noreferrer">Vedi il libro su Amazon</a></p></div></article></div>
+<a class="prossima l-libri" href="/appuntidiprogrammazione/libri/Edward_del_Bono_Sei_cappelli_per_pensare/"><span class="largo">Prossima nota<b>Sei cappelli per pensare. Manuale pratico per ragionare con creatività ed efficaci</b></span></a>
 
-    <aside class="post-sidebar">
-        
-        <div class="sidebar-box book-cover-box">
-            <span class="box-label">Acquista su Amazon</span>
-            <a href="https://amzn.eu/d/0aPCJfTK" target="_blank" rel="noopener noreferrer" class="book-cover-link">
-                <img src="https://m.media-amazon.com/images/I/81QmFSb6bHL._SY466_.jpg" alt="Copertina di Creatività e pensiero laterale" style="width: 100%; height: auto; border-radius: 4px;">
-            </a>
-        </div>
-        
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">Edward de Bono</span>
-                
-                    <span class="sidebar-tag">Creatività</span>
-                
-                    <span class="sidebar-tag">Pensiero Laterale</span>
-                
-                    <span class="sidebar-tag">Problem Solving</span>
-                
-                    <span class="sidebar-tag">Psicologia Cognitiva</span>
-                
-                    <span class="sidebar-tag">Innovazione</span>
-                
-                    <span class="sidebar-tag">Formazione</span>
-                
-                    <span class="sidebar-tag">Design</span>
-                
-            </div>
-        </div>
-    </aside>
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

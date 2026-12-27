@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piani di esecuzione | Appunti di programmazione</title>
+<meta name="description" content="Come il Planner sceglie indici, join e parallelismo, e come guidarlo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="cartello l-sql"><div class="largo"><a href="/appuntidiprogrammazione/">Mappa</a><h1>Piani di esecuzione</h1>
+<p>Come il Planner sceglie indici, join e parallelismo, e come guidarlo.</p></div></div>
+<div class="largo"><div class="stazione"><a class="azione" id="riprendi" href="/appuntidiprogrammazione/articoli/join-order-control-joincollapselimit/">Comincia dalla prima nota</a>
+  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/join-order-control-joincollapselimit/" class="l-sql" data-nota="/articoli/join-order-control-joincollapselimit/"><i></i><b>Join Order Control (join_collapse_limit)</b><time datetime="2026-10-26">26 ott</time><span>Tempi di pianificazione (Planning Time) superiori ai tempi di esecuzione a causa della complessità combinatoria dei join.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/jit-compilation-tuning/" class="l-sql" data-nota="/articoli/jit-compilation-tuning/"><i></i><b>JIT Compilation Tuning</b><time datetime="2026-10-28">28 ott</time><span>L’overhead di compilazione JIT aggiunge 50-100ms a query che dovrebbero girare in 1ms.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/materialized-cte-vs-inline/" class="l-sql" data-nota="/articoli/materialized-cte-vs-inline/"><i></i><b>Materialized CTE vs Inline</b><time datetime="2026-11-02">2 nov</time><span>Il Planner “sposta” i predicati dentro la CTE in modo inefficiente, causando ricalcoli continui di funzioni volatili.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/interpretazione-di-explain-buffers/" class="l-sql" data-nota="/articoli/interpretazione-di-explain-buffers/"><i></i><b>Interpretazione di EXPLAIN BUFFERS</b><time datetime="2026-11-04">4 nov</time><span>La latenza variabile delle query rende difficile capire se l’ottimizzazione sta funzionando davvero.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/index-scan-vs-bitmap-scan/" class="l-sql" data-nota="/articoli/index-scan-vs-bitmap-scan/"><i></i><b>Index Scan vs Bitmap Scan</b><time datetime="2026-11-09">9 nov</time><span>L’accesso casuale alla tabella tramite Index Scan diventa inefficiente se le righe da recuperare sono migliaia.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/statistics-target-e-selettivit/" class="l-sql" data-nota="/articoli/statistics-target-e-selettivit/"><i></i><b>Statistics Target e Selettività</b><time datetime="2026-11-11">11 nov</time><span>Il Planner sbaglia completamente la stima delle righe perché l’istogramma delle statistiche è troppo approssimativo.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/funzioni-volatili-e-optimization-fence/" class="l-sql" data-nota="/articoli/funzioni-volatili-e-optimization-fence/"><i></i><b>Funzioni Volatili e Optimization Fence</b><time datetime="2026-11-16">16 nov</time><span>Degrado prestazionale dovuto all’impossibilità del Planner di ottimizzare o “cacheare” i risultati delle funzioni.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/tuning-del-random-page-cost/" class="l-sql" data-nota="/articoli/tuning-del-random-page-cost/"><i></i><b>Tuning del Random Page Cost</b><time datetime="2026-11-18">18 nov</time><span>Il Planner evita l’uso degli indici perché sovrastima il costo di lettura delle pagine sparse sul disco.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/parallel-query-tuning/" class="l-sql" data-nota="/articoli/parallel-query-tuning/"><i></i><b>Parallel Query Tuning</b><time datetime="2026-11-23">23 nov</time><span>Query pesanti che utilizzano un solo core mentre gli altri 31 rimangono inattivi.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/extended-statistics-create-statistics/" class="l-sql" data-nota="/articoli/extended-statistics-create-statistics/"><i></i><b>Extended Statistics (CREATE STATISTICS)</b><time datetime="2026-11-25">25 nov</time><span>Stime di cardinalità errate portano alla scelta di join inefficienti (Nested Loop invece di Hash Join).</span></a></li>
+</ol></div></div>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Form e flusso web | Appunti di programmazione</title>
+<meta name="description" content="Conversioni, validazione, redirect e aggiornamenti in tempo reale.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="cartello l-java"><div class="largo"><a href="/appuntidiprogrammazione/">Mappa</a><h1>Form e flusso web</h1>
+<p>Conversioni, validazione, redirect e aggiornamenti in tempo reale.</p></div></div>
+<div class="largo"><div class="stazione"><a class="azione" id="riprendi" href="/appuntidiprogrammazione/articoli/type-conversion-formatter-system/">Comincia dalla prima nota</a>
+  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/type-conversion-formatter-system/" class="l-java" data-nota="/articoli/type-conversion-formatter-system/"><i></i><b>Type Conversion &amp; Formatter System</b><time datetime="2026-06-10">10 giu</time><span>Errori di binding (400 Bad Request) dovuti a formati stringa non corrispondenti ai tipi Java del modello.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/error-global-loop-validation-binding/" class="l-java" data-nota="/articoli/error-global-loop-validation-binding/"><i></i><b>Error Global Loop &amp; Validation Binding</b><time datetime="2026-06-15">15 giu</time><span>Codice di template sporco e ripetitivo per gestire la visualizzazione degli errori di validazione del backend.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/reactive-sse-server-sent-events-streaming/" class="l-java" data-nota="/articoli/reactive-sse-server-sent-events-streaming/"><i></i><b>Reactive SSE (Server-Sent Events) Streaming</b><time datetime="2026-06-17">17 giu</time><span>Necessità di aggiornamenti real-time che solitamente richiederebbero polling pesante o l’overhead di un server WebSocket.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/post-redirect-get-prg-flash-attributes/" class="l-java" data-nota="/articoli/post-redirect-get-prg-flash-attributes/"><i></i><b>Post-Redirect-Get (PRG) &amp; Flash Attributes</b><time datetime="2026-06-22">22 giu</time><span>Perdita dei messaggi di feedback utente dopo un redirect o esecuzione multipla accidentale di azioni lato server.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/multi-layout-viewresolver-order/" class="l-java" data-nota="/articoli/multi-layout-viewresolver-order/"><i></i><b>Multi-Layout ViewResolver Order</b><time datetime="2026-06-24">24 giu</time><span>Conflitti tra motori di template diversi che tentano di risolvere la stessa vista, causando errori di “Template Not Found”.</span></a></li>
+</ol></div></div>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

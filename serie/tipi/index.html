@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tipi e linguaggio | Appunti di programmazione</title>
+<meta name="description" content="Union, template literal e tipi condizionali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="cartello l-javascript"><div class="largo"><a href="/appuntidiprogrammazione/">Mappa</a><h1>Tipi e linguaggio</h1>
+<p>Union, template literal e tipi condizionali.</p></div></div>
+<div class="largo"><div class="stazione"><a class="azione" id="riprendi" href="/appuntidiprogrammazione/articoli/discriminated-unions-ed-exhaustiveness-checking/">Comincia dalla prima nota</a>
+  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/discriminated-unions-ed-exhaustiveness-checking/" class="l-javascript" data-nota="/articoli/discriminated-unions-ed-exhaustiveness-checking/"><i></i><b>Discriminated Unions ed Exhaustiveness Checking</b><time datetime="2026-09-09">9 set</time><span>Accesso a proprietà inesistenti in determinati stati (es. leggere data quando loading è true) e bug logici dovuti a casi non gestiti.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/template-literal-types-ts-40/" class="l-javascript" data-nota="/articoli/template-literal-types-ts-40/"><i></i><b>Template Literal Types (TS 4.0+)</b><time datetime="2026-09-14">14 set</time><span>Perdita di type-safety quando si usano stringhe dinamiche come chiavi o identificatori.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/conditional-types-e-inferenza-infer/" class="l-javascript" data-nota="/articoli/conditional-types-e-inferenza-infer/"><i></i><b>Conditional Types e Inferenza (infer)</b><time datetime="2026-09-16">16 set</time><span>Duplicazione di codice e disallineamento tra le definizioni delle funzioni e i tipi dei loro risultati.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/locale-sensitive-text-segmentation-in-javascript-w/" class="l-javascript" data-nota="/articoli/locale-sensitive-text-segmentation-in-javascript-w/"><i></i><b>Introduzione alla segmentazione del testo internazionale con Intl.Segmenter in JavaScript</b><time datetime="2026-09-29">29 set</time><span>Il post introduce la libreria JavaScript Intl.Segmenter per la segmentazione di testi a livello di parole, caratteri o frasi basata sulla lingua locale. Esegue l'elaborazione di testi internazionalizzati complessi e s...</span></a></li>
+</ol></div></div>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

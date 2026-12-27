@@ -1,63 +1,48 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> — DevLog</title>
-    <meta name="description" content="Hub tecnico per appunti di programmazione, analisi di problemi reali  e soluzioni implementative in ambito Spring Boot, Java e Web Dev.">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catene di Markov | Appunti di programmazione</title>
+<meta name="description" content="Le Catene di Markov sono modelli matematici utilizzati per descrivere una sequenza di eventi in cui la probabilità di passare a uno stato futuro dipende esclusivamente dallo stato attuale. Questo p...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Algoritmi"><p><a class="testuale" href="/appuntidiprogrammazione/serie/algoritmi/">Algoritmi</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/articoli/Naive-Bayes/" class="l-ia" data-nota="/articoli/Naive-Bayes/"><i></i><b>Naive Bayes</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/Catene-markov/" class="l-ia" data-nota="/articoli/Catene-markov/"><i></i><b>Catene di Markov</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/2026-05-02-Filtro-Kalman/" class="l-ia" data-nota="/articoli/2026-05-02-Filtro-Kalman/"><i></i><b>Filtro di Kalman</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/2026-05-09-Catene-markov/" class="l-ia" data-nota="/articoli/2026-05-09-Catene-markov/" aria-current="page"><i></i><b>Catene di Markov</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/2026-05-09-reti-markov/" class="l-ia" data-nota="/articoli/2026-05-09-reti-markov/"><i></i><b>Reti di Markov</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/algoritmo_EM/" class="l-ia" data-nota="/articoli/algoritmo_EM/"><i></i><b>L&#39;algoritmo EM (Expectation-Maximization)</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/pca/" class="l-java" data-nota="/articoli/pca/"><i></i><b>PCA - Principal Component Analysis</b></a></li>
+</ol></nav><article class="testo" data-leggo="/articoli/2026-05-09-Catene-markov/">
 
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
-
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
-
-    <!--
-    Layout post: struttura a due colonne.
-    - Sinistra (post-content): breadcrumb → tags → link PDF → link fonte → articolo MD
-    - Destra (post-sidebar): tags argomento + libro consigliato
-    
-    Ordine DOM: post-content prima, post-sidebar dopo.
-    Grid-template-areas in CSS li posiziona visivamente:
-    "content sidebar" su desktop, stacked su mobile.
--->
-<div class="post-container">
-    <!-- COLONNA SINISTRA: contenuto principale -->
-    <main class="post-content">
-        <!-- Breadcrumb: navigazione verso la home -->
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span></span>
-        </nav>
-        <!-- Tags legati all'articolo -->
-        
-        <!-- Link al/ai PDF allegati all'articolo -->
-        
-        <!-- Corpo dell'articolo renderizzato da Kramdown -->
-        <article class="post-article-body">
-            <h2 id="catene-di-markov">Catene di Markov</h2>
+<h1>Catene di Markov</h1>
+<p class="sotto">9 maggio 2026, nota 4 di 7</p>
+<div class="corpo">
+<h2 id="catene-di-markov">Catene di Markov</h2>
 
 <p>Le Catene di Markov sono modelli matematici utilizzati per descrivere una sequenza di eventi in cui la probabilità di passare a uno stato futuro dipende esclusivamente dallo stato attuale. Questo principio è noto come <strong>Proprietà di Markov</strong> (o “assenza di memoria”).</p>
 
@@ -168,56 +153,17 @@
 <h3 id="la-matrice-di-transizione">La Matrice di Transizione</h3>
 <p>In un contesto tecnico avanzato, questi parametri non vengono gestiti con dei semplici <code class="language-plaintext highlighter-rouge">if</code>, ma inseriti in una <strong>Matrice di Transizione</strong>. Questa struttura dati permette di calcolare stati futuri molto distanti (es. tra 100 giorni) utilizzando l’algebra lineare invece di una simulazione passo-dopo-passo.</p>
 
-        </article>
-        <!-- Link alla fonte originale: lo posiziono dopo il corpo perché è un
-             approfondimento opzionale, non un'azione primaria. L'icona SVG inline
-             evita dipendenze da font icon esterni. -->
-        
-    </main>
-    <!-- COLONNA DESTRA: sidebar post -->
-    <aside class="post-sidebar">
-        <!-- Box 1: tags argomento (stessa lista dei chip sopra, ma nella sidebar) -->
-        
-        <!-- Box 2: fonte originale nella sidebar, visibile a colpo d'occhio
-             senza dover scorrere fino in fondo all'articolo. -->
-        
-        <!-- Box 3: libro consigliato -->
-        <div class="sidebar-box books-box">
-            <span class="box-label">Letture Consigliate</span>
-            <div class="book-card">
-                <a href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/"
-                   target="_blank"
-                   rel="noopener noreferrer"
-                   aria-label="Acquista Appunti di Programmazione su Amazon">
-                    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg"
-                         alt="Copertina: Appunti di Programmazione"
-                         width="80">
-                    <p>Appunti di Programmazione: Pensieri e soluzioni per Applicazioni WEB</p>
-                </a>
-            </div>
-        </div>
-    </aside>
+</div></article></div>
+<a class="prossima l-ia" href="/appuntidiprogrammazione/articoli/2026-05-09-reti-markov/"><span class="largo">Prossima nota<b>Reti di Markov</b></span></a>
+
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>

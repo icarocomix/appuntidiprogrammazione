@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sfida di un Senior Developer: La settimana tecnica in Java (aprile 2026) | Appunti di programmazione</title>
+<meta name="description" content="L&#39;articolo descrive gli aggiornamenti più significativi del mondo Java della settimana, includendo la versione 4.0 di TornadoVM e Google ADK for Java 1.0.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+</head>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Novità Java"><p><a class="testuale" href="/appuntidiprogrammazione/serie/novita-java/">Novità Java</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/articoli/helidon-440-introduces-alignment-with-openjdk-ca/" class="l-java" data-nota="/articoli/helidon-440-introduces-alignment-with-openjdk-ca/"><i></i><b>Helidon 4.4.0: Allineamento con OpenJDK Cadence e Supporto attraverso Java Verified Portfolio</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/java-news-roundup-jdk26-rc2-payara-platform-hib/" class="l-java" data-nota="/articoli/java-news-roundup-jdk26-rc2-payara-platform-hib/"><i></i><b>Java News Roundup: Febbraio 2026</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/2026-04-09-java-news-roundup-tornadovm-40-google-adk-for-j/" class="l-java" data-nota="/articoli/2026-04-09-java-news-roundup-tornadovm-40-google-adk-for-j/" aria-current="page"><i></i><b>Sfida di un Senior Developer: La settimana tecnica in Java (aprile 2026)</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/java-news-roundup-jdk-26-libericajdk-payara-pla/" class="l-java" data-nota="/articoli/java-news-roundup-jdk-26-libericajdk-payara-pla/"><i></i><b>Java News Roundup: Marzo 2026 - La mia esperienza con gli ultimi aggiornamenti della comunità Java</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/java26/" class="l-java" data-nota="/articoli/java26/"><i></i><b>Java 26</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/java-news-roundup-tornadovm-40-google-adk-for-j/" class="l-java" data-nota="/articoli/java-news-roundup-tornadovm-40-google-adk-for-j/"><i></i><b>Riassunto delle novità tecnologiche di marzo 2026</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/java-news-roundup-openjdk-jeps-jakarta-ee-12-sp/" class="l-java" data-nota="/articoli/java-news-roundup-openjdk-jeps-jakarta-ee-12-sp/"><i></i><b>Aggiornamenti tecnici Java del mese di aprile 2026</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/intelligenza-artificiale-prepararsi-al-2026-il/" class="l-java" data-nota="/articoli/intelligenza-artificiale-prepararsi-al-2026-il/"><i></i><b>Preparati per il 2026 con l&#39;Intelligenza Artificiale: una lettura dettagliata del report di AI News</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/oracle-java-26-sviluppo-e-programmazione-allo-sta/" class="l-java" data-nota="/articoli/oracle-java-26-sviluppo-e-programmazione-allo-sta/"><i></i><b>Sviluppo e Programmazione con Oracle Java 26: Un Passo Avanti nella Tecnologia</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/spring-news-roundup-first-release-candidates-of-b/" class="l-java" data-nota="/articoli/spring-news-roundup-first-release-candidates-of-b/"><i></i><b>Aggiornamenti tecnici del mio stack Spring</b></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/guida-java-spring/" class="l-java" data-nota="/articoli/guida-java-spring/"><i></i><b>Spring Framework: IoC Container e Configurazione dei Beans</b></a></li>
+</ol></nav><article class="testo" data-leggo="/articoli/2026-04-09-java-news-roundup-tornadovm-40-google-adk-for-j/">
+
+<h1>Sfida di un Senior Developer: La settimana tecnica in Java (aprile 2026)</h1>
+<p class="sotto">9 aprile 2026, nota 3 di 11</p>
+<div class="corpo">
+<p># Sfida di un Senior Developer: La settimana tecnica in Java (aprile 2026)</p>
+
+<p>Ho trascorso questa settimana seguendo le notizie più importanti del mondo Java, e sono venuto a conoscenza di alcuni aggiornamenti interessanti. Ho scoperto che la versione 4.0 del framework TornadoVM è stata rilasciata ufficialmente, insieme al Google ADK for Java 1.0.</p>
+
+<h2 id="tornadovm-40">TornadoVM 4.0</h2>
+
+<p>Il team di sviluppo di TornadoVM ha annunciato la versione 4.0 del loro framework di accelerazione GPU. Il rilascio include varie correzioni dei bug, aggiornamenti delle dipendenze e alcune modifiche significative, tra cui un nuovo hardware backend che supporta Apple Silicon e l’API Metal, la possibilità di utilizzare le intrinseche SIMD shuffle e reduction nel backend PTX, e una nuova funzione <code class="language-plaintext highlighter-rouge">withCUDAGraph()</code> aggiunta alla classe <code class="language-plaintext highlighter-rouge">TornadoExecutionPlan</code>. A mio avviso, queste modifiche aprono la strada a nuove possibilità di sviluppo per gli utenti che usano TornadoVM.</p>
+
+<h2 id="google-adk-for-java-10">Google ADK for Java 1.0</h2>
+
+<p>Google ha annunciato l’uscita della versione 1.0 del loro framework open-source Agent Development Kit (ADK) per Java. Il rilascio include varie correzioni dei bug, miglioramenti della documentazione e alcune nuove funzionalità, tra cui l’utilizzo dell’<code class="language-plaintext highlighter-rouge">InMemoryArtifactService</code> classe nella classe <code class="language-plaintext highlighter-rouge">AgentExecutorProducer</code>, per permettere la costruzione di istanze dell’<code class="language-plaintext highlighter-rouge">AgentExecutor</code>, e la capacità di utilizzare simultaneamente le feature <code class="language-plaintext highlighter-rouge">output_schema</code> e <code class="language-plaintext highlighter-rouge">tools</code> in modelli che non supportano entrambi al contempo.</p>
+
+<h2 id="altri-aggiornamenti">Altri aggiornamenti</h2>
+
+<p>Altre notizie importanti della settimana include:</p>
+<ul>
+  <li>La versione 7.1.0 di Grails è stata rilasciata come prima release candidate, con bug fixes e modifiche significative come la configurazione del <code class="language-plaintext highlighter-rouge">Groovy invokedynamic</code> spostato dalla generata <code class="language-plaintext highlighter-rouge">build.gradle</code> file al Grails Gradle Plugin per centralizzare la configurazione, e il cambiamento dell’<code class="language-plaintext highlighter-rouge">@Service</code> annotation che ora eredita un datasource automaticamente dal mapping blocco della classe di dominio.</li>
+  <li>Google ha rilasciato le versioni 11.0.21, 10.1.54 e 9.0.117 di Apache Tomcat, con modifiche significative come la risoluzione di un problema che aveva impedito il bloccaggio della scrittura delle risposte in NIO e TLS fino alla chiusura della connessione, e miglioramenti dell’errore handling per HTTP/2 e l’intercettore <code class="language-plaintext highlighter-rouge">EncryptInterceptor</code>.</li>
+  <li>Apache Log4j ha rilasciato la versione 2.25.4 di loro framework di gestione dei log, con alcune modifiche significative come la correzione dell’allineamento tra gli attributi documentati e reali nella classe <code class="language-plaintext highlighter-rouge">Rfc5424Layout</code> dopo essere stato migrato dal metodo factory al pattern builder in versione 2.21.0, la correzione dei problemi di formattazione e sanitizzazione in XML e RFC5424 layouts, e miglioramenti nell’handling degli invalidi caratteri e valori non standard nella <code class="language-plaintext highlighter-rouge">XmlLayout</code>, <code class="language-plaintext highlighter-rouge">Log4j1XmlLayout</code> e <code class="language-plaintext highlighter-rouge">MapMessage</code> classe.</li>
+  <li>Gradle ha rilasciato la prima release candidate di Gradle 9.5.0 con varie modifiche significative, tra cui miglioramenti alla diagnosi e al reporting dei problemi delle task di build, che ora includono informazioni sulla provenienza e un logging più chiaro quando il JVM client non è compatibile, e miglioramenti alla creazione della build con una nuova funzione <code class="language-plaintext highlighter-rouge">disallowChanges()</code> aggiunta all’interfaccia <code class="language-plaintext highlighter-rouge">DomainObjectCollection</code>, che permette di impedire l’aggiunta o rimozione degli elementi dalla raccolta.</li>
+</ul>
+
+<hr />
+<p>Fonte originale: https://www.infoq.com/news/2026/04/java-news-roundup-mar30-2026/</p>
+
+<p class="allegati">
+<a href="https://www.infoq.com/news/2026/04/java-news-roundup-mar30-2026" target="_blank" rel="noopener noreferrer">Leggi la fonte originale</a></p></div></article></div>
+<a class="prossima l-java" href="/appuntidiprogrammazione/articoli/java-news-roundup-jdk-26-libericajdk-payara-pla/"><span class="largo">Prossima nota<b>Java News Roundup: Marzo 2026 - La mia esperienza con gli ultimi aggiornamenti della comunità Java</b></span></a>
+
+</div>
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
+</body>
+</html>

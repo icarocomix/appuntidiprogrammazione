@@ -1,73 +1,44 @@
 <!DOCTYPE html>
-<html lang="it" data-theme="dark">
+<html lang="it">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>UX Writing. Micro testi, macro impatto — DevLog</title>
-    <meta name="description" content="Un manuale essenziale per scoprire come le parole, anche le più piccole, possano trasformare radicalmente l'esperienza digitale.  Serena Giust insegna a progettare micro-testi empatici e funzionali che guidano l'utente verso i propri obiettivi migliorando i risultati di business.
-">
-    <link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/style.css">
-
-    <script>
-        /*
-         * Applico il tema PRIMA del rendering per evitare il flash di contenuto
-         * (FOUC). Lo script è inline e bloccante di proposito: deve girare
-         * prima che il browser disegni qualsiasi elemento.
-         */
-        (function() {
-            var saved = localStorage.getItem('theme') || 'dark';
-            document.documentElement.setAttribute('data-theme', saved);
-        })();
-    </script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UX Writing. Micro testi, macro impatto | Appunti di programmazione</title>
+<meta name="description" content="Un manuale essenziale per scoprire come le parole, anche le più piccole, possano trasformare radicalmente l&#39;esperienza digitale. Serena Giust insegna a progettare micro-testi empatici e funzionali ...">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798397736">
+<script>
+/* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) { /* memoria non disponibile: vale il tema di sistema */ }
+  document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
 </head>
-<body>
-
-    <header class="main-header">
-        <div class="logo" onclick="window.location.href='/appuntidiprogrammazione/'">
-            APPUNTI DI <span>PROGRAMMAZIONE</span>
-        </div>
-
-        <!-- 
-            Il pulsante aggiorna l'attributo data-theme sull'<html> e
-            persiste la scelta nel localStorage per le sessioni future.
-        -->
-        <button onclick="toggleTheme()" class="theme-toggle" aria-label="Cambia tema">🌓</button>
-    </header>
-
-    <div class="post-container">
-    <main class="post-content">
-        <nav class="post-breadcrumb" aria-label="Breadcrumb">
-            <a href="/appuntidiprogrammazione/">Appunti di Programmazione</a>
-            <span class="separator" aria-hidden="true">/</span>
-            <span>UX Writing. Micro testi, macro impatto</span>
-        </nav>
-
-        
-        <div class="post-tags-header">
-            
-                <span class="post-tag-chip">UX Writing</span>
-            
-                <span class="post-tag-chip">Microcopy</span>
-            
-                <span class="post-tag-chip">Serena Giust</span>
-            
-                <span class="post-tag-chip">Design Thinking</span>
-            
-                <span class="post-tag-chip">User Experience</span>
-            
-                <span class="post-tag-chip">Content Strategy</span>
-            
-                <span class="post-tag-chip">Digital Communication</span>
-            
-        </div>
-        
-
-        <article class="post-article-body">
-            <h1>UX Writing. Micro testi, macro impatto di Serena Giust</h1>
-            <p><strong>Sintesi:</strong> Un manuale essenziale per scoprire come le parole, anche le più piccole, possano trasformare radicalmente l'esperienza digitale.  Serena Giust insegna a progettare micro-testi empatici e funzionali che guidano l'utente verso i propri obiettivi migliorando i risultati di business.
-</p>
-            <hr>
-            <h2 id="ux-writing-micro-testi-macro-impatto">UX Writing. Micro testi, macro impatto</h2>
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798397736">
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" id="tema">Cambia tema</button>
+</header>
+<main id="contenuto" tabindex="-1">
+<div id="risultati" class="largo" hidden></div>
+<div id="pagina">
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie Design e UX"><p><a class="testuale" href="/appuntidiprogrammazione/serie/design/">Design e UX</a></p>
+<ol class="percorso"><li><a href="/appuntidiprogrammazione/libri/manuale_di_sopravvivenza_per_UX_designer/" class="l-libri" data-nota="/libri/manuale_di_sopravvivenza_per_UX_designer/"><i></i><b>Manuale di sopravvivenza per UX designer</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/UX_Writing/" class="l-libri" data-nota="/libri/UX_Writing/" aria-current="page"><i></i><b>UX Writing. Micro testi, macro impatto</b></a></li>
+<li><a href="/appuntidiprogrammazione/libri/design-yourself/" class="l-libri" data-nota="/libri/design-yourself/"><i></i><b>Design yourself. Crea la tua identità visiva e verbale</b></a></li>
+</ol></nav><article class="testo" data-leggo="/libri/UX_Writing/">
+<img class="copertina" src="https://m.media-amazon.com/images/I/61-0koybhNL._SY466_.jpg" alt="Copertina di UX Writing. Micro testi, macro impatto" width="150">
+<h1>UX Writing. Micro testi, macro impatto</h1>
+<p class="sotto">di Serena Giust, 15 luglio 2026, nota 2 di 3</p><p class="problema">Un manuale essenziale per scoprire come le parole, anche le più piccole, possano trasformare radicalmente l'esperienza digitale.  Serena Giust insegna a progettare micro-testi empatici e funzionali che guidano l'utente verso i propri obiettivi migliorando i risultati di business.</p>
+<div class="corpo">
+<h2 id="ux-writing-micro-testi-macro-impatto">UX Writing. Micro testi, macro impatto</h2>
 
 <p><em>UX Writing. Micro testi, macro impatto</em>, opera della professionista <strong>Serena Giust</strong>, è il primo manuale italiano interamente dedicato a una disciplina che sta rivoluzionando il modo di concepire il design digitale. In un mondo saturo di immagini e interfacce sempre più minimaliste, l’autrice ci ricorda che sono le parole a fungere da collante tra l’utente e la macchina, trasformando semplici schermi in conversazioni vive ed efficaci. Serena Giust, forte della sua esperienza in realtà internazionali come <em>Booking.com</em>, demistifica l’idea che scrivere per il web sia solo questione di “riempire buchi” lasciati dai designer. Il libro invita a un cambio di paradigma: smettere di pensare come venditori (copywriting tradizionale) per iniziare a pensare come guide, capaci di anticipare i dubbi, lenire le frustrazioni e condurre l’utente per mano attraverso i flussi di navigazione. È un testo prezioso perché unisce la sensibilità umanistica della parola con il rigore analitico del design basato sui dati, dimostrando che anche un singolo pulsante può fare la differenza tra un successo commerciale e un abbandono definitivo.</p>
 
@@ -126,61 +97,19 @@
 
 <p><em>UX Writing. Micro testi, macro impatto</em> è un’opera pionieristica che colma un vuoto fondamentale nella letteratura tecnica italiana. Serena Giust riesce nell’impresa di rendere appassionante una disciplina fatta di dettagli quasi invisibili, elevando la scrittura a strumento di progettazione puro al pari del codice o della grafica. Il tono è scorrevole, pratico e ricco di esempi reali, rendendo immediatamente applicabili concetti complessi di psicologia e design. Se volete che il vostro sito smetta di essere un contenitore freddo e inizi finalmente a parlare la lingua degli utenti, questo è il libro da cui non potete prescindere.</p>
 
-        </article>
-    </main>
+<h2>Il libro in 10 slide</h2>
+<div class="slide" tabindex="0" role="group" aria-label="Slide del libro"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/01.jpg" alt="Slide 1 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/02.jpg" alt="Slide 2 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/03.jpg" alt="Slide 3 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/04.jpg" alt="Slide 4 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/05.jpg" alt="Slide 5 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/06.jpg" alt="Slide 6 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/07.jpg" alt="Slide 7 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/08.jpg" alt="Slide 8 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/09.jpg" alt="Slide 9 di 10" width="300" height="300" loading="lazy"><img src="/appuntidiprogrammazione/assets/img/libri/2026-07-15-UX_Writing/10.jpg" alt="Slide 10 di 10" width="300" height="300" loading="lazy"></div><p class="allegati">
+<a href="https://amzn.eu/d/09vREaGF" target="_blank" rel="noopener noreferrer">Vedi il libro su Amazon</a></p></div></article></div>
+<a class="prossima l-libri" href="/appuntidiprogrammazione/libri/design-yourself/"><span class="largo">Prossima nota<b>Design yourself. Crea la tua identità visiva e verbale</b></span></a>
 
-    <aside class="post-sidebar">
-        
-        <div class="sidebar-box book-cover-box">
-            <span class="box-label">Acquista su Amazon</span>
-            <a href="https://amzn.eu/d/09vREaGF" target="_blank" rel="noopener noreferrer" class="book-cover-link">
-                <img src="https://m.media-amazon.com/images/I/61-0koybhNL._SY466_.jpg" alt="Copertina di UX Writing. Micro testi, macro impatto" style="width: 100%; height: auto; border-radius: 4px;">
-            </a>
-        </div>
-        
-        
-        <div class="sidebar-box tags-box">
-            <span class="box-label">Argomenti</span>
-            <div class="tag-cloud-sidebar">
-                
-                    <span class="sidebar-tag">UX Writing</span>
-                
-                    <span class="sidebar-tag">Microcopy</span>
-                
-                    <span class="sidebar-tag">Serena Giust</span>
-                
-                    <span class="sidebar-tag">Design Thinking</span>
-                
-                    <span class="sidebar-tag">User Experience</span>
-                
-                    <span class="sidebar-tag">Content Strategy</span>
-                
-                    <span class="sidebar-tag">Digital Communication</span>
-                
-            </div>
-        </div>
-    </aside>
 </div>
-
-    <footer class="main-footer">
-        Appunti di Programmazione &nbsp;·&nbsp; cosimociraci@gmail.com
-    </footer>
-
-    <script>
-        /*
-         * toggleTheme: legge il tema corrente dall'attributo HTML,
-         * calcola l'opposto e lo salva. Il CSS reagisce via [data-theme].
-         * Non uso classi sul body per mantenere tutto centralizzato
-         * sull'elemento radice.
-         */
-        function toggleTheme() {
-            var html = document.documentElement;
-            var current = html.getAttribute('data-theme');
-            var next = current === 'dark' ? 'light' : 'dark';
-            html.setAttribute('data-theme', next);
-            localStorage.setItem('theme', next);
-        }
-    </script>
-
+</main>
+<footer class="piede"><div class="largo">
+  <a class="libro-blog" href="https://www.amazon.it/Appunti-Programmazione-Pensieri-soluzioni-Applicazioni-ebook/dp/B0FMFRHKTF/" target="_blank" rel="noopener noreferrer">
+    <img src="https://m.media-amazon.com/images/I/61Ck5eMzGYL._SY466_.jpg" alt="" width="52" height="78" loading="lazy">
+    <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
+  <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
+</div></footer>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798397736" defer></script>
 </body>
 </html>
