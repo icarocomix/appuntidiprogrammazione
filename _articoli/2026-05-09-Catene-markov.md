@@ -2,9 +2,11 @@
 layout: post
 title: "Catene di Markov"
 sintesi: >
-Le Catene di Markov sono modelli matematici utilizzati per descrivere una sequenza di eventi in cui la probabilità di passare a uno stato futuro dipende esclusivamente dallo stato attuale. Questo principio è noto come Proprietà di Markov (o "assenza di memoria").
+  Le Catene di Markov sono modelli matematici utilizzati per descrivere una sequenza di eventi in cui la probabilità di passare a uno stato futuro dipende esclusivamente dallo stato attuale. Questo principio è noto come Proprietà di Markov (o "assenza di memoria").
 date: 2026-05-09 07:25:10
 tech: "Statistica"
+serie: "algoritmi"
+permalink: /articoli/2026-05-09-Catene-markov/
 tags: [Statistica, Classificazione, Catene di Markov, Ranking, LLM]
 ---
 ## Catene di Markov

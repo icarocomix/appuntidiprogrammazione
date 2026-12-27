@@ -5,6 +5,7 @@ sintesi: >
   Il Machine Learning, una parte dell'AI, stà trasformando vari settori. Offre vantaggi come l'analisi di grandi quantità di dati ma presenta anche limiti come la qualità dei dati e i rischi per la privacy.
 date: 2026-05-03 12:00:00
 tech: "ia"
+serie: "novita-ia"
 tags: ["machine learning", "intelligenza artificiale", "big data"]
 link: "https://ainews.it/tag/machine-learning"
 ---

@@ -7,6 +7,7 @@ sintesi: >
   Matteo Di Pascale demistifica la disciplina con illustrazioni ironiche e consigli pronti all'uso per non soccombere alla complessità della teoria.
 date: 2026-06-15 16:51:55
 tech: "Informatica"
+serie: "design"
 tags: [UX Design, User Experience, Matteo Di Pascale, Web Design, Business Aware Design, User-Centered Design, Product Management, Design Thinking]
 link: "https://amzn.eu/d/05Id7U9k"
 link_img: "https://m.media-amazon.com/images/I/61yzI+B4sYL._SY466_.jpg"

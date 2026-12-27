@@ -5,6 +5,7 @@ date: 2026-07-20 12:00:00
 sintesi: >
   JS è single-threaded, ma il parsing di grandi JSON o il calcolo pesante bloccano l'Event Loop, causando "jank" (scatti) nella UI. Worker Threads (Node) e Web Workers (Browser) permettono di spostare il lavoro CPU-bound su thread isolati. L'uso di Tra
 tech: "javascript"
+serie: "v8"
 tags: ["javascript", "garbage collector", "pattern matching"]
 pdf_file: "off-main-thread-omt-e-workers.pdf"
 ---

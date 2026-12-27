@@ -5,6 +5,7 @@ sintesi: >
   Le agenzie AI offrono diverse funzionalità per migliorare l'architettura del software, come la documentazione di servizi legacy, il test delle vulnerabilità, la generazione di prototipi rapidi, la migrazione di applicazioni legacy e il supporto ai developer.
 date: 2026-09-29 12:00:00
 tech: "ia"
+serie: "ia-imprese"
 tags: ["ai", "intelligenza artificiale", "machine learning", "big data"]
 link: "https://www.infoq.com/articles/ai-agents-improve-software-architecture"
 ---

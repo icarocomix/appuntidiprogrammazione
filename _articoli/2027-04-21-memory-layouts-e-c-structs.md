@@ -5,6 +5,7 @@ date: 2027-04-21 12:00:00
 sintesi: >
   Leggere una struct C da Java con JNI richiede di mappare ogni campo manualmente. I GroupLayout di Panama permettono di definire la struttura esatta della memoria (padding compreso) per farla combaciare con quella del C. Tramite i VarHandle generati d
 tech: "java"
+serie: "nativo"
 tags: ["java"]
 pdf_file: "memory-layouts-e-c-structs.pdf"
 ---

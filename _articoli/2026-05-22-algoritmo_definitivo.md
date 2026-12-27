@@ -6,6 +6,7 @@ sintesi: >
   Pedro Domingos analizza le cinque scuole di pensiero del machine learning, guidando il lettore verso la comprensione di come l'intelligenza artificiale trasformerà radicalmente scienza, società e medicina.
 date: 2026-05-22 14:30:15
 tech: "Informatica"
+serie: "libri-ia"
 tags: [machine learning, intelligenza artificiale, big data, ai]
 link: "https://www.amazon.it/Lalgoritmo-definitivo-macchina-impara-scoperte/dp/8833927464"
 link_img: "https://m.media-amazon.com/images/I/71m7e5-K58L._AC_UF1000,1000_QL80_.jpg"

@@ -1,0 +1,8 @@
+{%- comment -%} Una nota nel percorso. Parametri: nota, dettagli (data e problema), corrente. {%- endcomment -%}
+{%- include area.html nota=include.nota -%}
+<li><a href="{{ include.nota.url | relative_url }}" class="l-{{ area }}" data-nota="{{ include.nota.url }}"{% if include.corrente %} aria-current="page"{% endif %}><i></i><b>{{ include.nota.title | escape }}</b>
+{%- if include.dettagli -%}
+  {%- include problema.html nota=include.nota -%}
+  <time datetime="{{ include.nota.date | date: '%Y-%m-%d' }}">{% include data.html data=include.nota.date breve=true %}</time><span>{{ problema | truncate: 220 }}</span>
+{%- endif -%}
+</a></li>

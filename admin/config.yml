@@ -22,6 +22,36 @@ collections:
     fields:
       - { label: "Titolo", name: "title", widget: "string" }
       - { label: "Data Pubblicazione", name: "date", widget: "datetime" }
+      - label: "Serie (stazione della mappa)"
+        name: "serie"
+        widget: "select"
+        options:
+          - { label: "Novità Java", value: "novita-java" }
+          - { label: "Algoritmi", value: "algoritmi" }
+          - { label: "Template veloci", value: "template" }
+          - { label: "Componenti Thymeleaf", value: "componenti" }
+          - { label: "Form e flusso web", value: "moduli" }
+          - { label: "Sicurezza web", value: "sicurezza" }
+          - { label: "Memoria nativa", value: "nativo" }
+          - { label: "JVM e garbage collector", value: "gc" }
+          - { label: "Reflection e bytecode", value: "bytecode" }
+          - { label: "Efficienza", value: "efficienza" }
+          - { label: "Concorrenza", value: "concorrenza" }
+          - { label: "Tipi e linguaggio", value: "tipi" }
+          - { label: "Motore V8", value: "v8" }
+          - { label: "Node.js", value: "node" }
+          - { label: "Architettura", value: "architettura" }
+          - { label: "Eventi e CQRS", value: "eventi" }
+          - { label: "Replica e failover", value: "replica" }
+          - { label: "Piani di esecuzione", value: "piani" }
+          - { label: "Spazio e vacuum", value: "spazio" }
+          - { label: "Indici", value: "indici" }
+          - { label: "Lock e isolamento", value: "lock" }
+          - { label: "Novità IA e dati", value: "novita-ia" }
+          - { label: "IA nelle imprese", value: "ia-imprese" }
+          - { label: "Libri sull'IA", value: "libri-ia" }
+          - { label: "Creatività", value: "creativita" }
+          - { label: "Design e UX", value: "design" }
       - { label: "Sintesi del problema", name: "sintesi", widget: "text" }
       - { label: "Esigenza reale", name: "esigenza", widget: "text" }
       - { label: "Analisi tecnica (Markdown)", name: "body", widget: "markdown" }

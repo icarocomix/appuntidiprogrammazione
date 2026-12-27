@@ -5,8 +5,9 @@ date: 2026-08-24 12:00:00
 sintesi: >
   Non tutto in Node è single-threaded: operazioni come FS, DNS e Crypto usano un pool di thread interno. Il default è di soli 4 thread. Saturando questo pool (es. con molti fs.readFile simultanei), le performance crollano. Ottimizzare questa variabile 
 tech: "javascript"
+serie: "node"
 tags: ["javascript"]
-pdf_file: "libuv-thread-pool-uvthreadpoolsize.pdf"
+pdf_file: "libuv-thread-pool-uv-threadpool-size.pdf"
 ---
 
 ## Esigenza Reale

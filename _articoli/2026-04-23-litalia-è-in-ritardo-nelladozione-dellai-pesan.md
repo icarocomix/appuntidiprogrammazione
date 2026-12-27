@@ -5,6 +5,7 @@ sintesi: >
   L'Italia adotta l'AI con un tasso del 8%, in contrapposizione a paesi come Germania (20%) e Francia (54%). La mancanza di formazione, competenze interne e emigrazione dei talenti sono le principali barriere.
 date: 2026-04-23 12:00:00
 tech: "ia"
+serie: "ia-imprese"
 tags: ["ai", "formazione", "emigrazione", "innovazione"]
 link: "https://ainews.it/litalia-e-in-ritardo-nelladozione-dellai-pesa-la-mancanza-di-formazione-e-la-fuga-di-cervelli/"
 ---

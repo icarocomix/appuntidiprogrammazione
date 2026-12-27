@@ -1,0 +1,31 @@
+{%- comment -%}
+  Mappa degli argomenti. Le stazioni senza note pubblicate restano nascoste e compaiono
+  da sole con la prima uscita; lo stesso vale per i tratti legati a una stazione.
+{%- endcomment -%}
+{%- assign stazioni = site.serie | sort: 'ordine' -%}
+{%- assign attive = '|' -%}
+{%- assign fondo = 0 -%}
+{%- capture punti -%}
+  {%- for s in stazioni -%}
+    {%- include serie-note.html chiave=s.chiave -%}
+    {%- assign n = note_serie.size -%}
+    {%- if n > 0 -%}
+      {%- assign attive = attive | append: s.chiave | append: '|' -%}
+      {%- assign x = s.mappa.x -%}{%- assign y = s.mappa.y -%}
+      {%- if y > fondo -%}{%- assign fondo = y -%}{%- endif -%}
+      {%- assign tx = x -%}{%- assign ty = y | minus: 24 -%}{%- assign ancora = 'middle' -%}
+      {%- case s.mappa.etichetta -%}
+        {%- when 'inizio' -%}{%- assign tx = x | minus: 12 -%}{%- assign ancora = 'start' -%}
+        {%- when 'destra' -%}{%- assign tx = x | plus: 24 -%}{%- assign ty = y | plus: 6 -%}{%- assign ancora = 'start' -%}
+        {%- when 'sotto' -%}{%- assign ty = y | plus: 40 -%}
+      {%- endcase -%}
+      <a href="{{ s.url | relative_url }}" aria-label="{{ s.title | escape }}, {% include quante.html n=n %}"><circle class="bersaglio" cx="{{ x }}" cy="{{ y }}" r="22"></circle><circle cx="{{ x }}" cy="{{ y }}" r="{% if s.linee.size > 1 %}13{% else %}9{% endif %}"></circle><text x="{{ tx }}" y="{{ ty }}" text-anchor="{{ ancora }}">{{ s.title | escape }} <tspan>{{ n }}</tspan></text></a>
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+<svg viewBox="60 20 1160 {{ fondo | plus: 12 }}" role="group" aria-label="Mappa degli argomenti">
+{%- for t in site.data.linee.tracciati -%}
+  {%- assign cerca_stazione = t.serie | prepend: '|' | append: '|' -%}
+  {%- if t.serie == nil or attive contains cerca_stazione -%}<path class="l-{{ t.linea }}" d="{{ t.d }}"></path>{%- endif -%}
+{%- endfor -%}
+{{ punti }}</svg>

@@ -5,6 +5,7 @@ date: 2027-04-07 12:00:00
 sintesi: >
   Passare da Java a Native ha un costo: la JVM deve salvare lo stato dei registri e gestire i safepoint. Chiamate native troppo frequenti a funzioni microscopiche sono controproducenti. La soluzione è "batchare" il lavoro: meglio passare un intero Memo
 tech: "java"
+serie: "nativo"
 tags: ["java"]
 pdf_file: "evitare-il-context-switch-overhead.pdf"
 ---

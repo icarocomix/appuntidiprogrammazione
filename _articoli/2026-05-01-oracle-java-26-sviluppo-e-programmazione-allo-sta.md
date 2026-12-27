@@ -5,6 +5,7 @@ sintesi: >
   Java 26 introduce miglioramenti significativi, come ottimizzazioni del Garbage Collector e rafforzamento della sicurezza. Questa versione rappresenta una progressione importante nel campo dell'ingegneria di software.
 date: 2026-05-01 12:00:00
 tech: "java"
+serie: "novita-java"
 tags: ["java", "jdk", "news", "intelligenza artificiale", "big data"]
 link: "https://techfromthenet.it/2026/03/26/oracle-java-26-sviluppo-e-programmazione-allo-stato-dellarte/"
 ---

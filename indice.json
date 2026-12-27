@@ -1,0 +1,17 @@
+---
+layout: null
+---
+{%- comment -%} Indice della ricerca: solo note già pubblicate, dalla più recente. Lo scarica il browser alla prima ricerca. {%- endcomment -%}
+{%- assign oggi = site.time | date: '%Y-%m-%d' -%}
+{%- assign tutte = site.articoli | concat: site.libri | sort: 'date' | reverse -%}
+{%- assign separatore = '' -%}
+[
+{%- for nota in tutte -%}
+  {%- assign giorno = nota.date | date: '%Y-%m-%d' -%}
+  {%- if giorno <= oggi -%}
+    {%- include area.html nota=nota -%}{%- include problema.html nota=nota -%}{%- capture data_breve -%}{%- include data.html data=nota.date breve=true -%}{%- endcapture -%}
+{{ separatore }}{"titolo":{{ nota.title | jsonify }},"testo":{{ problema | jsonify }},"tag":{{ nota.tags | join: ' ' | append: ' ' | append: nota.autore | append: ' ' | append: stazione.title | jsonify }},"url":{{ nota.url | jsonify }},"data":{{ data_breve | strip | jsonify }},"area":"{{ area }}"}
+    {%- assign separatore = ',' -%}
+  {%- endif -%}
+{%- endfor -%}
+]

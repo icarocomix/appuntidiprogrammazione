@@ -5,6 +5,7 @@ date: 2026-11-23 12:00:00
 sintesi: >
   PostgreSQL può usare più core della CPU per eseguire una singola query tramite i nodi "Gather" e "Parallel Scan". Tuttavia, il parallelismo non è sempre un vantaggio: creare e coordinare i worker ha un costo. Se la tabella è piccola o se max_parallel
 tech: "sql"
+serie: "piani"
 tags: ["sql", "db"]
 pdf_file: "parallel-query-tuning.pdf"
 ---

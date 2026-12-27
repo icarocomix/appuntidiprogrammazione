@@ -5,6 +5,7 @@ sintesi: >
   Il post descrive i primi release candidate di varie librerie Spring come Boot, Security, Integration, Modulith, AMQP, Kafka e Vault.
 date: 2026-05-03 12:00:00
 tech: "java"
+serie: "novita-java"
 tags: ["spring", "boot", "security", "integration", "modulith"]
 link: "https://www.infoq.com/news/2026/04/spring-news-roundup-apr20-2026/"
 ---

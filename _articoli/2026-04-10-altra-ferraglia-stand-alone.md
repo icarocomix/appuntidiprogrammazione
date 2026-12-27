@@ -5,6 +5,7 @@ sintesi: >
   L'articolo analizza le tendenze del mondo dei dispositivi connessi, enfatizzando la crescente preoccupazione per la sicurezza, l'innovazione nelle applicazioni mobili e l'estensiva programmazione a 360 gradi.
 date: 2026-04-10 12:00:00
 tech: "default"
+serie: "novita-ia"
 tags: ["query"]
 link: "http://forum.zeusnews.com/viewforum.php?f=56"
 ---

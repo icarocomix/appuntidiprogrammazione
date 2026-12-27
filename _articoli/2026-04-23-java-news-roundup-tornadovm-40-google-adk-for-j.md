@@ -5,6 +5,7 @@ sintesi: >
   Il post offre un'osservazione dettagliata sulle ultime versioni di TornadoVM, Google ADK for Java, Grails, Tomcat, Log4j e Gradle.
 date: 2026-04-23 12:00:00
 tech: "java"
+serie: "novita-java"
 tags: ["java", "tornadovm", "google adk", "grails", "tomcat", "log4j", "gradle"]
 link: "https://www.infoq.com/news/2026/04/java-news-roundup-mar30-2026/"
 ---

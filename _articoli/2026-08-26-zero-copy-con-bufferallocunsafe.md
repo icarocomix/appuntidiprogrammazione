@@ -5,8 +5,9 @@ date: 2026-08-26 12:00:00
 sintesi: >
   Buffer.alloc inizializza la memoria a zero, operazione costosa per buffer enormi. Buffer.allocUnsafe alloca un blocco di memoria "sporca" che potrebbe contenere dati sensibili di precedenti operazioni. È estremamente veloce perché bypassa l'inizializ
 tech: "javascript"
+serie: "node"
 tags: ["javascript"]
-pdf_file: "zero-copy-con-bufferallocunsafe.pdf"
+pdf_file: "zero-copy-con-buffer-allocunsafe.pdf"
 ---
 
 ## Esigenza Reale

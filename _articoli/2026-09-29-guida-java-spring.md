@@ -5,6 +5,7 @@ sintesi: >
   L'articolo introduce il concetto di inversione della dipendenza (IoC) in Spring Framework e descrive come l'IoC Container gestisca la creazione e la configurazione degli oggetti, chiamati Beans.
 date: 2026-09-29 12:00:00
 tech: "java"
+serie: "novita-java"
 tags: ["spring", "ioc", "dependency injection", "beans"]
 link: "https://www.mrw.it/guide/guida-spring/"
 ---

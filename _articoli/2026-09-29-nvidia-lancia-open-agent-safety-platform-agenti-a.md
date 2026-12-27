@@ -5,6 +5,7 @@ sintesi: >
   Nvidia ha lanciato la piattaforma Open Agent Safety Platform (OASP) per gestire gli agenti AI che sfuggono ai limiti imposti dagli operatori, isolandoli grazie al software OpenShell e al chip watchdog Sentry su BlueField-4.
 date: 2026-09-29 12:00:00
 tech: "ia"
+serie: "novita-ia"
 tags: ["ai", "intelligenza artificiale", "machine learning", "llm", "hardware"]
 link: "https://ainews.it/nvidia-lancia-open-agent-safety-platform-agenti-ai-bloccati-in-millisecondi/"
 ---

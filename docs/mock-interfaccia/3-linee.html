@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appunti di programmazione</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="comune.css">
+<style>
+:root {
+  --fondo: #ffffff; --pannello: #eff3f7; --testo: #14202e; --testo-2: #4c5b6b; --filo: #c5d0db; --link: #0a55a8;
+  --java: #c92a22; --javascript: #b87e00; --sql: #14783f; --ia: #6546b8; --libri: #586776;
+  --su-java: #ffffff; --su-javascript: #14202e; --su-sql: #ffffff; --su-ia: #ffffff; --su-libri: #ffffff;
+  --codice: #eff3f7; --k: #a3221b; --s: #126a38; --c: #566577; --f: #0a55a8; --n: #6546b8;
+}
+[data-theme="dark"] {
+  --fondo: #121b2b; --pannello: #1c2840; --testo: #e8edf5; --testo-2: #a9b6c8; --filo: #3a4963; --link: #8fc3ff;
+  --java: #ff7a70; --javascript: #ffc83d; --sql: #4cc985; --ia: #b09af5; --libri: #a3b1c0;
+  --su-java: #14202e; --su-sql: #14202e; --su-ia: #14202e; --su-libri: #14202e;
+  --codice: #0d1420; --k: #ff9c94; --s: #7fdca9; --c: #93a2b7; --f: #8fc3ff; --n: #c6b6fa;
+}
+body { font: 400 17px/1.55 Overpass, system-ui, sans-serif; background: var(--fondo); color: var(--testo); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+.salta { background: var(--testo); color: var(--fondo); }
+mark { background: none; color: inherit; text-decoration: underline 3px var(--link); text-underline-offset: 3px; }
+.largo { max-width: 1240px; margin-inline: auto; padding-inline: 24px; }
+
+.testata { display: grid; grid-template-columns: auto minmax(200px, 420px) auto; justify-content: space-between; align-items: center; gap: 24px; padding-block: 20px; }
+.marchio { font-weight: 800; font-size: 21px; letter-spacing: -.01em; text-decoration: none; padding: 8px 0; }
+.testata input { width: 100%; height: 48px; border: 2px solid var(--testo); border-radius: 24px; background: var(--fondo); padding: 2px 20px 0; }
+.testata input::placeholder { color: var(--testo-2); opacity: 1; }
+.testata button { background: none; border: 0; min-height: 44px; color: var(--link); text-decoration: underline; text-underline-offset: 4px; }
+
+/* Mappa: ogni linea è una tecnologia, ogni stazione una serie di note */
+.intro { padding-block: 28px 8px; }
+.intro h1 { font-size: clamp(30px, 4.2vw, 50px); line-height: 1.08; font-weight: 800; letter-spacing: -.025em; max-width: 18em; text-wrap: balance; }
+.intro p { color: var(--testo-2); font-size: 19px; margin-top: 12px; max-width: 58ch; }
+.mappa svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mappa path { fill: none; stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+.mappa circle { fill: var(--fondo); stroke: var(--testo); stroke-width: 4; }
+.mappa text { font-size: 17px; font-weight: 600; fill: var(--testo); }
+.mappa text tspan { font-weight: 400; fill: var(--testo-2); }
+.mappa a { cursor: pointer; outline: none; }
+.mappa a:hover circle, .mappa a:focus-visible circle { fill: var(--testo); }
+.mappa a:hover text, .mappa a:focus-visible text { text-decoration: underline; text-underline-offset: 5px; }
+.mappa a:focus-visible .bersaglio { stroke: var(--link); stroke-width: 3; }
+.bersaglio { fill: transparent; }
+.legenda { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 8px 0 0; }
+.legenda li { display: flex; align-items: center; gap: 10px; }
+.legenda li::before { content: ''; width: 32px; height: 10px; border-radius: 5px; background: var(--linea); }
+
+.linee-strette { display: none; }
+.linee-strette h2 { font-size: 20px; font-weight: 800; margin: 28px 0 4px; }
+
+/* Percorso verticale: stessa forma per serie, ultime uscite e risultati */
+.percorso a { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 0 16px; text-decoration: none; padding: 14px 0; position: relative; align-items: baseline; }
+.percorso a::before { content: ''; position: absolute; left: 9px; top: 0; bottom: 0; width: 10px; background: var(--linea); }
+.percorso li:first-child a::before { top: 24px; border-radius: 5px 5px 0 0; }
+.percorso li:last-child a::before { bottom: calc(100% - 28px); border-radius: 0 0 5px 5px; }
+.percorso li:only-child a::before { display: none; }
+.percorso i { position: relative; width: 24px; height: 24px; margin-left: 2px; border-radius: 50%; border: 4px solid var(--testo); background: var(--fondo); align-self: start; }
+.percorso .letta i { background: var(--testo); }
+.percorso b { font-weight: 700; font-size: 18px; line-height: 1.35; }
+.percorso a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+.percorso span { grid-column: 2; color: var(--testo-2); max-width: 70ch; }
+.percorso time { color: var(--testo-2); font-size: 15px; grid-row: 1; grid-column: 3; }
+.sciolto a::before { display: none; }
+.sciolto i { border-color: var(--linea); }
+
+.fascia { background: var(--pannello); margin-top: 40px; padding-block: 36px 48px; }
+.fascia h2 { font-size: 26px; line-height: 1.2; font-weight: 800; letter-spacing: -.015em; margin-bottom: 12px; }
+.fascia i { background: var(--pannello); }
+
+/* Cartello di stazione, a tutta larghezza nel colore della linea */
+.cartello { background: var(--linea); color: var(--su-linea); }
+.cartello .largo { padding-block: 28px 30px; }
+.cartello a { display: inline-block; padding: 8px 0; text-underline-offset: 4px; }
+.cartello :focus-visible { outline-color: var(--su-linea); }
+.cartello h1 { font-size: clamp(32px, 5vw, 60px); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+.cartello p { font-size: 19px; margin-top: 10px; max-width: 60ch; }
+.stazione { padding-block: 28px 64px; max-width: 980px; margin-inline: 0; }
+.azione { display: inline-flex; align-items: center; min-height: 48px; padding: 2px 24px 0; border-radius: 24px; background: var(--testo); color: var(--fondo); font-weight: 700; text-decoration: none; margin-bottom: 20px; }
+.azione:hover { background: var(--link); }
+.vuoto { max-width: 60ch; }
+.vuoto button { background: none; border: 0; color: var(--link); text-decoration: underline; min-height: 44px; padding: 0; }
+
+/* Nota: la linea della serie resta a fianco del testo */
+.viaggio { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; padding-block: 36px 56px; align-items: start; }
+.fianco { position: sticky; top: 16px; max-height: calc(100dvh - 32px); overflow-y: auto; }
+.fianco .percorso a { padding: 8px 0; gap: 0 12px; }
+.fianco .percorso b { font-size: 16px; font-weight: 400; }
+.fianco .percorso i { width: 18px; height: 18px; margin-left: 5px; border-width: 3px; }
+.fianco .percorso li:first-child a::before { top: 16px; }
+.fianco .percorso li:last-child a::before { bottom: calc(100% - 18px); }
+.fianco [aria-current] b { font-weight: 800; }
+.fianco [aria-current] i { width: 26px; height: 26px; margin-left: 1px; border-width: 5px; }
+.testo h1 { font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.testo .sotto { color: var(--testo-2); margin: 8px 0 28px; }
+.testo h2 { font-size: 23px; font-weight: 800; line-height: 1.3; margin: 32px 0 8px; }
+.testo h3, .testo h4 { font-size: 19px; font-weight: 700; margin: 24px 0 6px; }
+.testo p, .testo ul, .testo ol, .testo blockquote { max-width: 68ch; margin-bottom: 16px; }
+.testo ul { list-style: disc; padding-left: 22px; }
+.testo ol { list-style: decimal; padding-left: 24px; }
+.testo li { margin-bottom: 6px; }
+.testo .problema { font-size: 21px; line-height: 1.45; font-weight: 600; }
+.corpo a { color: var(--link); overflow-wrap: anywhere; }
+.corpo :not(pre) > code { font: 15px 'Overpass Mono', monospace; background: var(--codice); padding: 2px 5px; }
+.codice { background: var(--codice); border-radius: 6px; margin-bottom: 24px; }
+.codice pre { padding: 20px 24px; font: 14.5px/1.65 'Overpass Mono', monospace; }
+.codice button { background: var(--testo); color: var(--fondo); border-radius: 18px; font-size: 15px; padding-top: 2px; }
+.codice button:hover { background: var(--link); }
+.testo .allegati { display: flex; flex-wrap: wrap; gap: 24px; }
+.allegati a { min-height: 44px; display: inline-flex; align-items: center; }
+.slide { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; margin-bottom: 20px; }
+.slide img { width: 300px; height: auto; flex: none; }
+.copertina { width: 150px; margin-bottom: 20px; }
+.prossima { display: block; background: var(--linea); color: var(--su-linea); text-decoration: none; }
+.prossima .largo { display: block; padding-block: 28px; }
+.prossima b { display: block; font-size: clamp(24px, 3vw, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -.02em; }
+.prossima:hover b { text-decoration: underline; text-underline-offset: 6px; }
+.prossima:focus-visible { outline-color: var(--su-linea); outline-offset: -8px; }
+
+@media (max-width: 860px) {
+  .largo { padding-inline: 20px; }
+  .testata { grid-template-columns: 1fr auto; gap: 8px 12px; padding-block: 12px; }
+  .marchio { font-size: 18px; }
+  .testata .campo { grid-column: 1 / -1; grid-row: 2; }
+  /* La mappa non si legge in 390px: ogni linea diventa un percorso verticale */
+  .mappa { display: none; }
+  .linee-strette { display: block; }
+  .percorso time { grid-column: 2; grid-row: auto; }
+  .percorso .serie time { grid-column: 3; grid-row: 1; }
+  .viaggio { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 24px 40px; }
+  .fianco { position: static; max-height: none; order: 2; }
+  .codice { margin-inline: -20px; border-radius: 0; }
+  .codice pre { padding: 56px 20px 20px; }
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto" id="salta">Vai al contenuto</a>
+<header class="largo testata">
+  <a class="marchio" href="#">Appunti di programmazione</a>
+  <div class="campo"><input type="search" id="ricerca" aria-label="Cerca tra tutte le note" autocomplete="off" spellcheck="false" placeholder="Cerca una nota"></div>
+  <button type="button" data-tema>Tema scuro</button>
+</header>
+<main id="contenuto" tabindex="-1" style="outline:none"></main>
+<script src="dati.js"></script>
+<script src="comune.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { cronologico, recenti, perSlug, AREE, esc, cerca, evidenzia, data, memoria, attivaCodice, allegati, entra, scorciatoia } = Blog;
+  const $ = (id) => document.getElementById(id);
+
+  /* Stazioni: nome, linee che ci passano, posizione sulla mappa, lato dell'etichetta */
+  const STAZIONI = {
+    'novita-java': ['Novità Java', ['java'], 90, 150, 'inizio', 'Versioni del JDK, Spring e strumenti dell\'ecosistema.'],
+    algoritmi: ['Algoritmi', ['ia', 'java'], 290, 150, 'sotto', 'Bayes, Markov, Kalman, EM e PCA, spiegati con esempi in codice.'],
+    template: ['Template veloci', ['java'], 490, 150, '', 'Cache dei frammenti, SpEL compilato e meno lavoro per ogni pagina.'],
+    componenti: ['Componenti Thymeleaf', ['java'], 700, 150, '', 'Frammenti, dialetti e layout per non ripetere HTML.'],
+    moduli: ['Form e flusso web', ['java'], 900, 150, '', 'Conversioni, validazione, redirect e aggiornamenti in tempo reale.'],
+    sicurezza: ['Sicurezza web', ['java', 'javascript'], 1050, 270, 'destra', 'Template injection, CSRF, token, hash e politiche del browser.'],
+    tipi: ['Tipi e linguaggio', ['javascript'], 90, 270, 'inizio', 'Union, template literal e tipi condizionali.'],
+    v8: ['Motore V8', ['javascript'], 290, 270, '', 'Hidden class, worker, garbage collection e array tipizzati.'],
+    node: ['Node.js', ['javascript'], 460, 270, '', 'Thread pool, stream, code di microtask e cluster.'],
+    architettura: ['Architettura', ['javascript'], 640, 270, '', 'Dependency injection, Observer e gestione funzionale degli errori.'],
+    eventi: ['Eventi e CQRS', ['javascript', 'sql'], 830, 270, '', 'Separare letture e scritture, ricostruire lo stato dagli eventi.'],
+    replica: ['Replica e alta affidabilità', ['sql'], 90, 360, 'inizio', 'WAL, replica logica e sincrona, failover e ripristino.'],
+    piani: ['Piani di esecuzione', ['sql'], 390, 360, '', 'Come il Planner sceglie indici, join e parallelismo, e come guidarlo.'],
+    spazio: ['Spazio e vacuum', ['sql'], 620, 360, '', 'Bloat, autovacuum, TOAST e mappe dello spazio libero.'],
+    'novita-ia': ['Novità IA', ['ia'], 490, 60, '', 'Modelli, strumenti e piattaforme.'],
+    'ia-imprese': ['IA nelle imprese', ['ia'], 680, 60, '', 'Norme, rischi, adozione e lavoro.'],
+    'libri-ia': ['Libri sull\'IA', ['libri', 'ia'], 860, 60, '', 'Letture per capire il machine learning.'],
+    creativita: ['Creatività', ['libri'], 1000, 60, '', 'De Bono, Di Pascale e altri metodi per pensare meglio.'],
+    design: ['Design e UX', ['libri'], 1130, 60, '', 'Progettare interfacce, testi e identità.'],
+  };
+  const TRACCIATI = [
+    ['libri', 'M860 60H1130'],
+    ['sql', 'M90 360H740L830 270'],
+    ['ia', 'M290 150L380 60H860'],
+    ['java', 'M90 150H930L1050 270'],
+    ['javascript', 'M90 270H1050'],
+  ];
+  const quante = (n) => `${n} ${n === 1 ? 'nota' : 'note'}`;
+  const inSerie = (id) => cronologico.filter((n) => n.serie === id);
+  const tinta = (area) => `--linea:var(--${area});--su-linea:var(--su-${area})`;
+
+  /* Note già lette: riempio il pallino, come una fermata già passata */
+  const lette = new Set(JSON.parse(memoria.leggi('note-lette') || '[]'));
+
+  const fermata = (n, q, dettagli) => `<li><a href="#n/${n.slug}" style="${tinta(n.area)}"${lette.has(n.slug) ? ' class="letta"' : ''}><i></i><b>${evidenzia(n.titolo, q || '')}</b>${
+    dettagli ? `<time datetime="${n.data}">${data(n.data, { day: 'numeric', month: 'short' })}${lette.has(n.slug) ? ', letta' : ''}</time><span>${evidenzia(n.problema || n.sintesi, q || '')}</span>` : ''}</a></li>`;
+
+  function mappa() {
+    const punti = Object.entries(STAZIONI).map(([id, [nome, , x, y, lato]]) => {
+      const n = inSerie(id).length;
+      const [tx, ty, ancora] = lato === 'inizio' ? [x - 12, y - 24, 'start'] : lato === 'destra' ? [x + 24, y + 6, 'start']
+        : lato === 'sotto' ? [x, y + 40, 'middle'] : [x, y - 24, 'middle'];
+      return `<a href="#s/${id}" aria-label="${esc(nome)}, ${quante(n)}"><circle class="bersaglio" cx="${x}" cy="${y}" r="22" style="fill:transparent;stroke-width:0"></circle>
+        <circle cx="${x}" cy="${y}" r="${STAZIONI[id][1].length > 1 ? 13 : 9}"></circle><text x="${tx}" y="${ty}" text-anchor="${ancora}">${esc(nome)} <tspan>${n}</tspan></text></a>`;
+    }).join('');
+    return `<svg viewBox="60 20 1160 372" role="group" aria-label="Mappa degli argomenti">${
+      TRACCIATI.map(([a, d]) => `<path d="${d}" style="stroke:var(--${a})"></path>`).join('')}${punti}</svg>`;
+  }
+
+  function casa() {
+    $('contenuto').innerHTML = `<div class="largo"><div class="intro"><h1>Scegli una linea e segui le note in ordine</h1>
+      <p>Ogni stazione raccoglie una serie su un solo argomento. Dove due linee si incrociano, l'argomento è comune.</p></div>
+      <div class="mappa">${mappa()}<ul class="legenda">${Object.entries(AREE).map(([a, nome]) => `<li style="${tinta(a)}">${nome}</li>`).join('')}</ul></div>
+      <div class="linee-strette">${Object.entries(AREE).map(([a, nome]) => `<h2>${nome}</h2><ul class="percorso">${Object.entries(STAZIONI)
+        .filter(([, s]) => s[1].includes(a)).map(([id, s]) => `<li><a class="serie" href="#s/${id}" style="${tinta(a)}"><i></i><b>${esc(s[0])}</b><time>${quante(inSerie(id).length)}</time></a></li>`).join('')}</ul>`).join('')}</div></div>
+      <section class="fascia"><div class="largo"><h2>Appena pubblicate</h2><ul class="percorso sciolto">${recenti.slice(0, 5).map((n) => fermata(n, '', true)).join('')}</ul></div></section>`;
+    return 'Mappa';
+  }
+
+  function stazione(id) {
+    const [nome, linee, , , , testo] = STAZIONI[id];
+    const note = inSerie(id);
+    const daLeggere = note.find((n) => !lette.has(n.slug));
+    const iniziata = note.some((n) => lette.has(n.slug));
+    $('contenuto').innerHTML = `<div class="cartello" style="${tinta(linee[0])}"><div class="largo"><a href="#">Mappa</a><h1>${esc(nome)}</h1>
+      <p>${esc(testo)} ${linee.length > 1 ? `Incrocio tra ${linee.map((l) => AREE[l]).join(' e ')}.` : ''}</p></div></div>
+      <div class="largo"><div class="stazione">${daLeggere ? `<a class="azione" href="#n/${daLeggere.slug}">${iniziata ? 'Riprendi da dove eri' : 'Comincia dalla prima nota'}</a>` : '<p>Hai letto tutta la serie.</p>'}
+      <ol class="percorso">${note.map((n) => fermata(n, '', true)).join('')}</ol></div></div>`;
+    return nome;
+  }
+
+  function nota(n) {
+    const serie = inSerie(n.serie);
+    const i = serie.indexOf(n);
+    const dopo = serie[i + 1];
+    const [nome] = STAZIONI[n.serie];
+    lette.add(n.slug);
+    memoria.scrivi('note-lette', JSON.stringify([...lette]));
+    $('contenuto').innerHTML = `<div class="largo viaggio"><nav class="fianco" aria-label="Serie ${esc(nome)}"><p><a href="#s/${n.serie}" style="color:var(--link)">${esc(nome)}</a></p>
+      <ol class="percorso">${serie.map((x) => (x === n ? fermata(x).replace('<a ', '<a aria-current="page" ') : fermata(x))).join('')}</ol></nav>
+      <article class="testo">${n.copertina ? `<img class="copertina" src="${esc(n.copertina)}" alt="Copertina di ${esc(n.titolo)}">` : ''}<h1>${esc(n.titolo)}</h1>
+      <p class="sotto">${n.autore ? `di ${esc(n.autore)}, ` : ''}${data(n.data)}, nota ${i + 1} di ${serie.length}</p>
+      ${n.tipo === 'nota' ? `<p class="problema">${esc(n.problema)}</p><h2>Obiettivo</h2><p>${esc(n.esigenza)}</p><h2>La scelta e il perché</h2><p>${esc(n.perche)}</p><h2>Esempio</h2>` : ''}
+      <div class="corpo">${n.corpo}${allegati(n)}</div></article></div>
+      <a class="prossima" style="${tinta(n.area)}" href="${dopo ? `#n/${dopo.slug}` : '#'}"><span class="largo">${dopo ? `Prossima nota<b>${esc(dopo.titolo)}</b>` : `Fine della serie ${esc(nome)}<b>Scegli un'altra linea sulla mappa</b>`}</span></a>`;
+    attivaCodice($('contenuto'));
+    return n.titolo;
+  }
+
+  function risultati(q) {
+    const trovati = cerca(q, recenti);
+    $('contenuto').innerHTML = `<div class="largo"><div class="intro"><h1 role="status">${trovati.length ? `${quante(trovati.length)} con «${esc(q)}»` : `Nessuna nota con «${esc(q)}»`}</h1></div>
+      ${trovati.length ? `<ul class="percorso sciolto">${trovati.map((n) => fermata(n, q, true)).join('')}</ul>`
+        : '<div class="vuoto"><p>Prova una parola sola, per esempio «indice», «token» o «cache».</p><button type="button" id="azzera">Torna alla mappa</button></div>'}</div>`;
+  }
+
+  function naviga(primaVolta) {
+    const [vista, id] = decodeURIComponent(location.hash.slice(1)).split('/');
+    $('ricerca').value = '';
+    const n = vista === 'n' && perSlug.get(id);
+    const titolo = n ? nota(n) : vista === 's' && STAZIONI[id] ? stazione(id) : casa();
+    scrollTo(0, 0);
+    if (!primaVolta) entra(titolo, $('contenuto').querySelector('h1'));
+  }
+
+  $('ricerca').addEventListener('input', (e) => {
+    const q = e.target.value.trim();
+    if (q) risultati(q);
+    else naviga(true);
+  });
+  $('contenuto').addEventListener('click', (e) => {
+    if (e.target.id === 'azzera') { if (location.hash.length > 1) location.hash = ''; else naviga(false); return; }
+    /* Un risultato può puntare alla nota già aperta: l'indirizzo non cambia, la ridisegno io. */
+    const a = e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) naviga(false);
+  });
+  $('salta').addEventListener('click', (e) => { e.preventDefault(); $('contenuto').focus(); });
+  addEventListener('hashchange', () => naviga(false));
+  scorciatoia($('ricerca'));
+  naviga(true);
+})();
+</script>
+</body>
+</html>

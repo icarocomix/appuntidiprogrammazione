@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appunti di programmazione</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400&family=Literata:opsz,wght@7..72,400..700&family=Source+Code+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="comune.css">
+<style>
+/* Tutto poggia sul quadretto da 24px: interlinee e margini ne sono multipli. */
+:root {
+  --q: 24px;
+  --carta: #fbfdfe; --quadretto: #dbe8f0; --inchiostro: #1f2f7a; --testo: #232a3d; --testo-2: #515c76; --rosso: #b8232f;
+  --java: #b8323a; --javascript: #8a5a00; --sql: #1d6b45; --ia: #5a3fa0; --libri: #34566f; --su-tacca: #ffffff;
+  --codice: #eef4f8; --k: #1f2f7a; --s: #1d6b45; --c: #59657e; --f: #8a3b12; --n: #8a2a6b;
+}
+[data-theme="dark"] {
+  --carta: #171d2c; --quadretto: #212a3e; --inchiostro: #b9c8ff; --testo: #dde3f0; --testo-2: #a3aec8; --rosso: #ff9298;
+  --java: #ff9a94; --javascript: #f2c063; --sql: #84d3a6; --ia: #c3b0f7; --libri: #a4c6dd; --su-tacca: #171d2c;
+  --codice: #101522; --k: #b9c8ff; --s: #84d3a6; --c: #94a1bd; --f: #ffb68a; --n: #f0a8d4;
+}
+body {
+  font: 400 17px/var(--q) Literata, Georgia, serif; color: var(--testo); background-color: var(--carta);
+  background-image: linear-gradient(var(--quadretto) 1px, transparent 1px), linear-gradient(90deg, var(--quadretto) 1px, transparent 1px);
+  background-size: var(--q) var(--q); min-height: 100dvh;
+}
+:focus-visible { outline: 3px solid var(--rosso); outline-offset: 2px; }
+.salta { background: var(--inchiostro); color: var(--carta); }
+mark { background: none; color: inherit; box-shadow: inset 0 -3px 0 var(--rosso); }
+
+/* La riga rossa del margine attraversa la pagina, date e note stanno alla sua sinistra */
+.pagina { --margine: calc(var(--q) * 8); position: relative; max-width: calc(var(--q) * 50); padding: 0 calc(var(--q) * 4) calc(var(--q) * 4) 0; min-height: 100dvh; }
+.pagina::before { content: ''; position: absolute; top: 0; bottom: 0; left: calc(var(--margine) - 1px); width: 2px; background: var(--rosso); opacity: .55; }
+.riga { padding-left: calc(var(--margine) + var(--q)); position: relative; }
+.margine { position: absolute; left: var(--q); width: calc(var(--margine) - var(--q) * 1.5); text-align: right; color: var(--testo-2); }
+
+.testata { display: flex; align-items: center; gap: var(--q); height: calc(var(--q) * 4); }
+.testata a, .testata button { background: none; border: 0; padding: 0; min-height: 44px; display: inline-flex; align-items: center; color: var(--inchiostro); text-decoration: underline; text-underline-offset: 4px; }
+.testata button { margin-left: auto; }
+
+/* Tacche della rubrica sul bordo destro della pagina */
+.tacche { position: fixed; z-index: 5; right: 0; top: calc(var(--q) * 5); display: grid; gap: 4px; }
+.tacche button { writing-mode: vertical-rl; border: 0; background: var(--tinta); color: var(--su-tacca); padding: 16px 10px; min-width: 44px; font-weight: 600; font-size: 15px; line-height: var(--q); transition: padding .18s ease-out; border-radius: 8px 0 0 8px; }
+.tacche button:hover { padding-right: 16px; }
+.tacche [aria-pressed="true"] { padding-right: 28px; text-decoration: underline; text-underline-offset: 4px; }
+
+.nome { font-size: clamp(36px, 5.4vw, 64px); line-height: calc(var(--q) * 3); font-weight: 600; letter-spacing: -.025em; color: var(--inchiostro); padding-top: var(--q); }
+.sommario { max-width: 34em; margin: var(--q) 0; font-size: 19px; }
+.cerca { display: block; max-width: calc(var(--q) * 24); margin-bottom: var(--q); }
+.cerca span { font-weight: 600; }
+.cerca input { width: 100%; height: calc(var(--q) * 2); border: 2px solid var(--inchiostro); background: var(--carta); padding: 0 14px; }
+.cerca input::placeholder { color: var(--testo-2); opacity: 1; }
+
+/* Pagina aperta: l'ultima nota con le annotazioni a mano */
+.mano { font: 400 18px/var(--q) Kalam, cursive; color: var(--rosso); }
+.aperta { padding-block: var(--q) 0; }
+.aperta h2 { font-size: 30px; line-height: calc(var(--q) * 1.5); color: var(--inchiostro); font-weight: 600; padding-bottom: calc(var(--q) / 2); letter-spacing: -.01em; }
+.aperta p { max-width: 36em; margin-bottom: var(--q); }
+.aperta a.leggi { color: var(--inchiostro); font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: 4px; }
+
+.mese { padding-top: calc(var(--q) * 2); }
+.mese h2 { font-size: 26px; line-height: calc(var(--q) * 2); font-weight: 600; color: var(--inchiostro); }
+.voce { display: block; text-decoration: none; padding-block: calc(var(--q) / 2); }
+.voce h3 { font-size: 19px; line-height: var(--q); font-weight: 600; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.voce:hover h3 { text-decoration-color: var(--tinta); }
+.voce p { color: var(--testo-2); max-width: 40em; font-size: 16px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.voce .area { color: var(--tinta); font-size: 15px; font-weight: 600; }
+.voce:focus-visible { outline-offset: -2px; }
+.esito:empty { display: none; }
+.esito button { background: none; border: 0; color: var(--inchiostro); text-decoration: underline; min-height: 44px; }
+
+/* Nota aperta */
+.nota h1 { font-size: clamp(30px, 4vw, 44px); line-height: calc(var(--q) * 2); font-weight: 600; letter-spacing: -.02em; color: var(--inchiostro); text-wrap: balance; }
+.nota .sotto { color: var(--testo-2); margin-bottom: var(--q); }
+.nota .attacco { font-size: 21px; line-height: calc(var(--q) * 1.25); max-width: 32em; margin-bottom: calc(var(--q) * 1.5); }
+.postilla { position: relative; }
+.postilla .mano { position: absolute; right: calc(100% + var(--q) * 1.5); top: 0; width: calc(var(--margine) - var(--q) * 1.5); text-align: right; line-height: var(--q); }
+.postilla p { max-width: 36em; margin-bottom: var(--q); }
+.postilla.perche p { color: var(--rosso); font: 400 20px/calc(var(--q) * 1.25) Kalam, cursive; max-width: 32em; }
+.corpo p, .corpo ul, .corpo ol, .corpo blockquote { max-width: 38em; margin-bottom: var(--q); }
+.corpo ul { list-style: disc; padding-left: var(--q); }
+.corpo ol { list-style: decimal; padding-left: calc(var(--q) * 1.25); }
+.corpo h2, .corpo h3, .corpo h4 { color: var(--inchiostro); font-size: 22px; line-height: var(--q); margin: var(--q) 0 calc(var(--q) / 2); font-weight: 600; }
+.corpo h3, .corpo h4 { font-size: 19px; }
+.corpo a { color: var(--inchiostro); overflow-wrap: anywhere; }
+.corpo :not(pre) > code { font: 15px 'Source Code Pro', monospace; background: var(--codice); padding: 0 4px; }
+.codice { background: var(--codice); border: 1px solid var(--inchiostro); margin-bottom: var(--q); }
+.codice pre { padding: var(--q); font: 15px/var(--q) 'Source Code Pro', monospace; }
+.codice button { background: var(--inchiostro); color: var(--carta); font-size: 15px; }
+.codice button:hover { background: var(--testo); }
+.corpo .allegati { display: flex; flex-wrap: wrap; gap: var(--q); }
+.allegati a { min-height: 44px; display: inline-flex; align-items: center; }
+.slide { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 12px; margin-bottom: var(--q); }
+.slide img { width: 288px; height: auto; flex: none; }
+.copertina { width: 144px; margin-bottom: var(--q); }
+.volta { display: grid; grid-template-columns: 1fr 1fr; gap: var(--q); margin-top: calc(var(--q) * 2); }
+.volta a { display: block; padding: var(--q) 0; border-top: 2px solid var(--inchiostro); text-decoration: none; }
+.volta a:last-child:not(:first-child) { text-align: right; }
+.volta span { display: block; color: var(--testo-2); }
+.volta b { font-weight: 600; color: var(--inchiostro); }
+.volta a:hover b { text-decoration: underline; text-underline-offset: 4px; }
+
+@media (max-width: 860px) {
+  .pagina { --margine: 14px; padding-right: 20px; }
+  .riga { padding-left: calc(var(--margine) + 18px); }
+  .margine, .postilla .mano { position: static; width: auto; text-align: left; display: block; }
+  /* Le tacche diventano una fila scorrevole attaccata in fondo, a portata di pollice */
+  .tacche { top: auto; bottom: 0; left: 0; display: flex; gap: 2px; overflow-x: auto; background: var(--carta); padding-top: 6px; border-top: 1px solid var(--inchiostro); }
+  .tacche button { writing-mode: horizontal-tb; flex: 1 0 auto; min-height: 48px; padding: 0 12px; border-radius: 8px 8px 0 0; }
+  .tacche button:hover, .tacche [aria-pressed="true"] { padding-right: 12px; }
+  .pagina { padding-bottom: 96px; }
+  .nota h1 { line-height: calc(var(--q) * 1.5); }
+  .nome { line-height: calc(var(--q) * 2); padding-top: 0; }
+  .codice { margin-right: -20px; border-right: 0; }
+  .codice pre { padding: 56px 16px 20px; }
+}
+</style>
+</head>
+<body>
+<a class="salta" href="#contenuto" id="salta">Vai al contenuto</a>
+<main class="pagina" id="contenuto" tabindex="-1">
+  <div class="riga testata"><a href="#" id="torna" hidden>Torna all'indice</a><button type="button" data-tema>Tema scuro</button></div>
+  <div id="indice">
+    <header class="riga">
+      <h1 class="nome">Appunti di programmazione</h1>
+      <p class="sommario">Problemi incontrati, soluzioni scelte e il perché. Java, JavaScript, PostgreSQL, intelligenza artificiale e qualche libro.</p>
+      <label class="cerca"><span>Cerca negli appunti</span><input type="search" id="ricerca" autocomplete="off" spellcheck="false" placeholder="vacuum, promise, Thymeleaf…"></label>
+    </header>
+    <div id="aperta"></div>
+    <div class="riga esito" id="esito" role="status"></div>
+    <div id="mesi"></div>
+  </div>
+  <article class="riga nota" id="nota" hidden></article>
+</main>
+<nav class="tacche" id="tacche" aria-label="Sezioni della rubrica"></nav>
+<script src="dati.js"></script>
+<script src="comune.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { cronologico, recenti, perSlug, AREE, esc, cerca, evidenzia, data, attivaCodice, allegati, entra, scorciatoia } = Blog;
+  const $ = (id) => document.getElementById(id);
+  const TACCHE = { '': 'Tutto', java: 'Java', javascript: 'JavaScript', sql: 'PostgreSQL', ia: 'IA e dati', libri: 'Libri' };
+  const stato = { area: '', q: '', scorrimento: 0 };
+  const breve = (iso) => data(iso, { weekday: 'short', day: 'numeric' });
+  const maiuscola = (t) => t[0].toUpperCase() + t.slice(1);
+
+  function tacche() {
+    $('tacche').innerHTML = Object.entries(TACCHE).map(([id, nome]) =>
+      `<button type="button" data-area="${id}" style="--tinta:var(--${id || 'inchiostro'})" aria-pressed="${id === stato.area}">${nome}</button>`).join('');
+  }
+
+  function indice() {
+    const trovati = cerca(stato.q, recenti.filter((n) => !stato.area || n.area === stato.area))
+      .slice().sort((a, b) => (a.data < b.data ? 1 : a.data > b.data ? -1 : 0));
+    const filtrato = stato.q || stato.area;
+
+    /* La pagina aperta compare solo sull'indice completo: con un filtro sarebbe un disturbo. */
+    const u = recenti.find((n) => n.tipo === 'nota');
+    $('aperta').innerHTML = filtrato ? '' : `<section class="riga aperta"><span class="margine mano">l'ultima, ${data(u.data, { day: 'numeric', month: 'long' })}</span>
+      <h2>${esc(u.titolo)}</h2><p>${esc(u.problema)}</p><p class="mano">${esc(u.perche)}</p><a class="leggi" href="#${u.slug}">Leggi la nota con il codice</a></section>`;
+
+    $('esito').innerHTML = !filtrato ? '' : trovati.length
+      ? `${trovati.length} ${trovati.length === 1 ? 'pagina' : 'pagine'}${stato.area ? ` in ${AREE[stato.area]}` : ''}${stato.q ? ` con «${esc(stato.q)}»` : ''}. <button type="button" id="azzera">Mostra tutto</button>`
+      : `Nessuna pagina${stato.area ? ` in ${AREE[stato.area]}` : ''} con «${esc(stato.q)}». Prova una parola sola, oppure <button type="button" id="azzera">mostra tutto</button>`;
+
+    const mesi = new Map();
+    trovati.forEach((n) => {
+      if (!filtrato && n === u) return;
+      const m = n.data.slice(0, 7);
+      if (!mesi.has(m)) mesi.set(m, []);
+      mesi.get(m).push(n);
+    });
+    $('mesi').innerHTML = [...mesi].map(([m, voci]) => {
+      let giorno = '';
+      return `<section class="mese"><h2 class="riga">${maiuscola(data(`${m}-01`, { month: 'long', year: 'numeric' }))}</h2>${voci.map((n) => {
+        /* Il giorno va a margine una volta sola, come si fa a mano */
+        const nuovo = n.data !== giorno;
+        giorno = n.data;
+        return `<a class="riga voce" href="#${n.slug}" style="--tinta:var(--${n.area})">${nuovo ? `<span class="margine">${breve(n.data)}</span>` : ''}
+          <h3>${evidenzia(n.titolo, stato.q)}</h3><p>${evidenzia(n.problema || n.sintesi, stato.q)}</p>${stato.area ? '' : `<span class="area">${AREE[n.area]}</span>`}</a>`;
+      }).join('')}</section>`;
+    }).join('');
+  }
+
+  function nota(n) {
+    const i = cronologico.indexOf(n);
+    const prima = cronologico[i - 1];
+    const dopo = cronologico[i + 1];
+    const nota = n.tipo === 'nota';
+    $('nota').innerHTML = `${n.copertina ? `<img class="copertina" src="${esc(n.copertina)}" alt="Copertina di ${esc(n.titolo)}">` : ''}
+      <span class="margine">${data(n.data)}</span><h1>${esc(n.titolo)}</h1>
+      <p class="sotto">${n.autore ? `di ${esc(n.autore)}` : AREE[n.area]}</p>
+      ${nota ? `<p class="attacco">${esc(n.esigenza)}</p>
+        <div class="postilla"><span class="mano">il problema</span><p>${esc(n.problema)}</p></div>
+        <div class="postilla perche"><span class="mano">perché così</span><p>${esc(n.perche)}</p></div>` : ''}
+      <div class="corpo">${n.corpo}${allegati(n)}</div>
+      <nav class="volta" aria-label="Pagine vicine">${prima ? `<a href="#${prima.slug}"><span>Pagina precedente</span><b>${esc(prima.titolo)}</b></a>` : ''}${
+        dopo ? `<a href="#${dopo.slug}"><span>Pagina successiva</span><b>${esc(dopo.titolo)}</b></a>` : ''}</nav>`;
+    attivaCodice($('nota'));
+  }
+
+  function naviga(primaVolta) {
+    const n = perSlug.get(decodeURIComponent(location.hash.slice(1)));
+    $('indice').hidden = !!n;
+    $('nota').hidden = !n;
+    $('torna').hidden = !n;
+    if (n) nota(n);
+    /* Tornando all'indice ritrovo il punto in cui ero */
+    scrollTo(0, n ? 0 : stato.scorrimento);
+    if (!primaVolta) entra(n ? n.titolo : 'Indice', n ? $('nota').querySelector('h1') : document.querySelector('.nome'));
+  }
+
+  $('tacche').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    stato.area = b.dataset.area;
+    stato.scorrimento = 0;
+    tacche();
+    indice();
+    $('tacche').querySelector('[aria-pressed="true"]').focus();
+    if (location.hash) location.hash = '';
+    const arrivo = stato.area ? $('esito').getBoundingClientRect().top + scrollY - 24 : 0;
+    if (!$('indice').hidden) scrollTo(0, arrivo);
+    else stato.scorrimento = 0;
+  });
+  $('ricerca').addEventListener('input', (e) => { stato.q = e.target.value.trim(); indice(); });
+  $('esito').addEventListener('click', (e) => {
+    if (e.target.id !== 'azzera') return;
+    Object.assign(stato, { area: '', q: '' });
+    $('ricerca').value = '';
+    tacche();
+    indice();
+    $('ricerca').focus();
+  });
+  $('mesi').addEventListener('click', () => { stato.scorrimento = scrollY; });
+  $('aperta').addEventListener('click', () => { stato.scorrimento = scrollY; });
+  $('salta').addEventListener('click', (e) => { e.preventDefault(); $('contenuto').focus(); });
+  addEventListener('hashchange', () => naviga(false));
+  scorciatoia($('ricerca'));
+  tacche();
+  indice();
+  naviga(true);
+})();
+</script>
+</body>
+</html>

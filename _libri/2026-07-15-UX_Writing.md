@@ -7,6 +7,7 @@ sintesi: >
   Serena Giust insegna a progettare micro-testi empatici e funzionali che guidano l'utente verso i propri obiettivi migliorando i risultati di business.
 date: 2026-07-15 17:10:00
 tech: "Informatica"
+serie: "design"
 tags: [UX Writing, Microcopy, Serena Giust, Design Thinking, User Experience, Content Strategy, Digital Communication]
 link: "https://amzn.eu/d/09vREaGF"
 link_img: "https://m.media-amazon.com/images/I/61-0koybhNL._SY466_.jpg"

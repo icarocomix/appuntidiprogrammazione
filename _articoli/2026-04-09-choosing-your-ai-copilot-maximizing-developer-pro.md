@@ -5,6 +5,7 @@ sintesi: >
   Esplora le ultime tendenze nell'aiuto all'AI al codice, aprendo il cammino a strumenti di lavoro intelligenti e autonomi.
 date: 2026-04-09 12:00:00
 tech: "ia"
+serie: "ia-imprese"
 tags: ["ia"]
 link: ""
 ---

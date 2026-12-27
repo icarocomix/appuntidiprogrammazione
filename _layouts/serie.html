@@ -1,0 +1,14 @@
+---
+layout: default
+---
+{%- include serie-note.html chiave=page.chiave -%}
+<div class="cartello l-{{ page.linee | first }}"><div class="largo"><a href="{{ '/' | relative_url }}">Mappa</a><h1>{{ page.title | escape }}</h1>
+<p>{{ page.sintesi }}{% if page.linee.size > 1 %} Incrocio tra {% for l in page.linee %}{% assign a = site.data.linee.aree | where: 'id', l | first %}{% unless forloop.first %} e {% endunless %}{{ a.nome }}{% endfor %}.{% endif %}</p></div></div>
+<div class="largo"><div class="stazione">
+{%- if note_serie.size > 0 -%}
+  <a class="azione" id="riprendi" href="{{ note_serie.first.url | relative_url }}">Comincia dalla prima nota</a>
+  <ol class="percorso" id="serie">{%- for nota in note_serie -%}{%- include fermata.html nota=nota dettagli=true -%}{%- endfor -%}</ol>
+{%- else -%}
+  <p>Le note di questa serie non sono ancora uscite. Nel frattempo <a class="testuale" href="{{ '/' | relative_url }}">scegli un'altra stazione sulla mappa</a>.</p>
+{%- endif -%}
+</div></div>

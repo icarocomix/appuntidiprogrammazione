@@ -1,0 +1,7 @@
+{%- comment -%} Data in italiano: "breve" (23 dic, con l'anno se non è quello corrente) o estesa. {%- endcomment -%}
+{%- assign mesi = 'gennaio,febbraio,marzo,aprile,maggio,giugno,luglio,agosto,settembre,ottobre,novembre,dicembre' | split: ',' -%}
+{%- assign indice_mese = include.data | date: '%-m' | minus: 1 -%}
+{%- assign mese = mesi[indice_mese] -%}
+{%- assign anno = include.data | date: '%Y' -%}
+{%- assign anno_corrente = site.time | date: '%Y' -%}
+{{ include.data | date: '%-d' }} {% if include.breve %}{{ mese | slice: 0, 3 }}{% unless anno == anno_corrente %} {{ anno }}{% endunless %}{% else %}{{ mese }} {{ anno }}{% endif -%}

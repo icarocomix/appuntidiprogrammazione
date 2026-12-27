@@ -7,6 +7,7 @@ sintesi: >
   Matteo Di Pascale invita a un "agguato" verso se stessi, bilanciando intuizione femminile e disciplina maschile per vivere una vita creativa autentica.
 date: 2026-08-15 15:11:17
 tech: "Saggistica"
+serie: "creativita"
 tags: [Creatività, Matteo Di Pascale, Problem Solving, Crescita Personale, Ispirazione, Design Thinking, Sefirot, Innovazione]
 link: "https://www.sefirot.it/it/agguato-creativo"
 link_img: "https://www.sefirot.it/media/images/agguato-creativo-copertina.jpg"

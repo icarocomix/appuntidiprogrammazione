@@ -5,6 +5,7 @@ date: 2027-06-30 12:00:00
 sintesi: >
   I Java Agent, tramite l'API Instrumentation, possono intercettare il caricamento di ogni classe e modificarne il bytecode prima che venga eseguito. Questa è la tecnica usata dai tool di monitoraggio APM (NewRelic, Dynatrace) per iniettare sonde di te
 tech: "java"
+serie: "bytecode"
 tags: ["java"]
 pdf_file: "instrumenting-java-agents.pdf"
 ---

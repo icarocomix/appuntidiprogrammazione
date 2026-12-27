@@ -7,6 +7,7 @@ sintesi: >
   Giust e Correale fondono design visivo e strategie verbali per insegnare come comunicare il proprio valore unico nel caos del mondo digitale.
 date: 2026-09-15 15:15:22
 tech: "Informatica"
+serie: "design"
 tags: [Personal Branding, Serena Giust, Giada Correale, Visual Design, UX Writing, Comunicazione Digitale, Identità Professionale, Design Thinking]
 link: "https://www.hoeplieditore.it/libro/design-yourself/9788820399122.html"
 link_img: "https://m.media-amazon.com/images/I/71Y7p9+2G3L._AC_UF1000,1000_QL80_.jpg"

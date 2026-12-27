@@ -5,6 +5,7 @@ date: 2027-09-15 12:00:00
 sintesi: >
   Per calcoli computazionali pesanti (CPU bound), un pool a dimensione fissa può essere inefficiente se alcuni task sono più lunghi di altri. ForkJoinPool implementa l'algoritmo di work-stealing: i thread inattivi "rubano" lavoro dalle code degli altri
 tech: "java"
+serie: "concorrenza"
 tags: ["java", "spring boot"]
 pdf_file: "work-stealing-con-forkjoinpool.pdf"
 ---

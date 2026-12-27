@@ -5,8 +5,9 @@ date: 2027-09-13 12:00:00
 sintesi: >
   Con Java 21, i Virtual Threads cambiano il paradigma: non dobbiamo più preoccuparci di saturare il pool di thread dell'OS. Per task bloccanti (chiamate HTTP, JDBC), non serve più usare complessi approcci reattivi. I Virtual Threads sono leggeri e ges
 tech: "java"
+serie: "concorrenza"
 tags: ["java"]
-pdf_file: "virtual-threads-io-bound-tasks.pdf"
+pdf_file: "virtual-threads-i-o-bound-tasks.pdf"
 ---
 
 ## Esigenza Reale

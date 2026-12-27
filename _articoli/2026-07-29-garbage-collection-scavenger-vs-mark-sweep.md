@@ -5,6 +5,7 @@ date: 2026-07-29 12:00:00
 sintesi: >
   V8 divide l'heap in "New Space" (piccolo e veloce) e "Old Space". La maggior parte degli oggetti muore giovane nello Scavenger GC (copia veloce). Se un oggetto sopravvive troppo, finisce nell'Old Space dove il Mark-Sweep è molto più costoso. Per ridu
 tech: "javascript"
+serie: "v8"
 tags: ["javascript"]
 pdf_file: "garbage-collection-scavenger-vs-mark-sweep.pdf"
 ---

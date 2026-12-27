@@ -5,6 +5,7 @@ sintesi: >
   Il post discute degli aggiornamenti tecnici della JDK 27, inclusi JEPs e miglioramenti strumentali. Viene anche menzionato l'avanzamento della Jakarta EE 12.
 date: 2026-04-30 12:00:00
 tech: "java"
+serie: "novita-java"
 tags: ["jdk", "java", "structured concurrency", "jakarta ee", "performance"]
 link: "https://www.infoq.com/news/2026/04/java-news-roundup-apr13-2026/"
 ---

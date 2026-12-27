@@ -7,6 +7,7 @@ sintesi: >
   Abbandonando la dialettica dello scontro, Edward de Bono insegna come esplorare ogni problema da sei prospettive diverse per prendere decisioni migliori in meno tempo.
 date: 2026-05-15 17:16:42
 tech: "Saggistica"
+serie: "creativita"
 tags: [Creatività, Edward de Bono, Problem Solving, Management, Psicologia, Pensiero Laterale, Efficienza, Strategia]
 link: "https://amzn.eu/d/05ta92U7"
 link_img: "https://m.media-amazon.com/images/I/610f05Cm1+L._SY466_.jpg"

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Preparo in "problema" la frase dopo "Problema:", o la sintesi se la nota non ce l'ha.
+  Il contenuto può essere Markdown o HTML già pronto, secondo l'ordine del build: gestisco entrambi.
+{%- endcomment -%}
+{%- assign parti = include.nota.content | split: 'Problema:' -%}
+{%- if parti.size > 1 and include.nota.content contains 'Perché:' -%}
+  {%- assign problema = parti[1] | split: 'Perché:' | first -%}
+{%- else -%}
+  {%- assign problema = include.nota.sintesi -%}
+{%- endif -%}
+{%- assign problema = problema | strip_html | replace: '**', '' | replace: '`', '' | normalize_whitespace | strip -%}

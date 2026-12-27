@@ -5,6 +5,8 @@ sintesi: >
   Il post descrive come i linguaggi di machine learning, in particolare Python e R, si siano evoluti nel tempo. Viene evidenziata l'importanza crescente dei Large Language Models (LLM) e degli Deep Neural Networks (DNN). Altri cambiamenti menzionati includono l'importanza del data engineering e le tecniche di validazione di modelli come il Cross-Validation e l'Hyperparameter Tuning.
 date: 2026-04-30 12:00:00
 tech: "ia"
+serie: "novita-ia"
+permalink: /articoli/2026-04-30-machine-learning/
 tags: ["machine learning", "python", "big data", "llm", "intelligenza artificiale"]
 link: "https://www.infoq.com/machinelearning/"
 ---

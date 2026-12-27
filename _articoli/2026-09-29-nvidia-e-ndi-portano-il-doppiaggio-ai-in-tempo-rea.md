@@ -5,6 +5,7 @@ sintesi: >
   NVIDIA e NDI hanno presentato flussi di lavoro basati sull'intelligenza artificiale che permettono di produrre e distribuire contenuti multilingue in tempo reale da un unico stream video, riducendo la banda necessaria e aumentando l'efficienza.
 date: 2026-09-29 12:00:00
 tech: "ia"
+serie: "novita-ia"
 tags: ["intelligenza artificiale", "machine learning", "big data", "news"]
 link: "https://ainews.it/nvidia-e-ndi-portano-il-doppiaggio-ai-in-tempo-reale-su-10-lingue-da-un-singolo-stream/"
 ---

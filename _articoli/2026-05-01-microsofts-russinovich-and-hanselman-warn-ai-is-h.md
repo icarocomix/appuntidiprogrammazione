@@ -5,6 +5,7 @@ sintesi: >
   Il seniore developer esplora come l'utilizzo di AI negli strumenti di programmazione stia creando un'imponente productivity per i senior, ma impone un 'drag AI' sui principianti. Russinovich e Hanselman propongono un programma di preceptorship per affrontare questo problema.
 date: 2026-05-01 12:00:00
 tech: "ia"
+serie: "ia-imprese"
 tags: ["ai", "intelligenza artificiale", "machine learning", "llm", "big data"]
 link: "https://www.infoq.com/news/2026/04/junior-developer-pipeline-crisis/"
 ---

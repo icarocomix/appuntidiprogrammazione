@@ -7,6 +7,7 @@ sintesi: >
   Edward de Bono insegna a rompere la rigidità dei modelli mentali per scavare "nuovi buchi" logici invece di limitarsi ad approfondire quelli già esistenti.
 date: 2026-04-15 17:25:10
 tech: "Saggistica"
+serie: "creativita"
 tags: [Edward de Bono, Creatività, Pensiero Laterale, Problem Solving, Psicologia Cognitiva, Innovazione, Formazione, Design]
 link: "https://amzn.eu/d/0aPCJfTK"
 link_img: "https://m.media-amazon.com/images/I/81QmFSb6bHL._SY466_.jpg"

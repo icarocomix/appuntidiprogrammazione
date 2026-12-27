@@ -56,14 +56,19 @@ La strategia d'uso, lo stato di ogni flusso e i limiti noti sono in `docs/strate
 
 ## Architettura del sito
 
-- **Collection** (`_config.yml`): `articoli` (`_articoli/`, permalink `/articoli/:title/`, layout di default `post`) e `libri` (`_libri/`, layout `libro`). Nomi file `YYYY-MM-DD-slug.md`.
-- **Front matter articoli**: `layout` (`code` o `post`), `title`, `date`, `sintesi` (mostrata come anteprima in homepage), `tech`, `tags`, `pdf_file` opzionale (risolto in `assets/pdf/<pdf_file>` dai layout). Il corpo segue di norma le sezioni `## Esigenza Reale`, `## Analisi Tecnica` (con **Problema:** / **Perché:**), `## Esempio Implementativo`: diversi script (`formatta_articoli.py`, `formatta_codice_articoli.py`) fanno parsing di queste intestazioni, quindi vanno mantenute.
+- **Interfaccia «Linee»** (decisioni in `docs/interfaccia-sito.md`): mappa di linee (tecnologie, `_data/linee.yml`) e stazioni (serie, un file per ciascuna in `_serie/`, pubblicate in `/serie/<chiave>/`). La homepage è `index.html` + `_includes/mappa.html`; `post`, `code` e `libro` rimandano tutti a `_layouts/nota.html`; stile e script in `assets/css/linee.css` e `assets/js/linee.js`; la ricerca usa `indice.json`. Solo Liquid: il gem `github-pages` ignora i plugin personalizzati.
+- **Campo `serie`**: ogni articolo o libro deve avere `serie: "<chiave>"` con la `chiave` di un file di `_serie/`. Una stazione appare sulla mappa solo se ha note pubblicate; per una nuova servono il file in `_serie/` con le coordinate e la voce in `admin/config.yml`.
+- **Slide dei libri**: dopo averne aggiunte in `_libri/<libro>/` eseguire `python3 script/libri/slide_sito.py`, che crea i JPEG in `assets/img/libri/`.
+- Il layout precedente è in `docs/interfaccia-precedente/`.
+
+- **Collection** (`_config.yml`), oltre a `serie`: `articoli` (`_articoli/`, permalink `/articoli/:title/`, layout di default `post`) e `libri` (`_libri/`, layout `libro`). Nomi file `YYYY-MM-DD-slug.md`.
+- **Front matter articoli**: `layout` (`code` o `post`), `title`, `date`, `sintesi` (anteprima quando manca la frase «Problema:»), `tech`, `serie`, `tags`, `pdf_file` opzionale (risolto in `assets/pdf/<pdf_file>` dai layout). Il corpo segue di norma le sezioni `## Esigenza Reale`, `## Analisi Tecnica` (con **Problema:** / **Perché:**), `## Esempio Implementativo`: `_layouts/nota.html`, `_includes/problema.html` e diversi script (`formatta_articoli.py`, `formatta_codice_articoli.py`) fanno parsing di queste intestazioni, quindi vanno mantenute.
 - **Il codice va nel corpo Markdown**, mai in una variabile YAML del front matter (altrimenti viene reso su una riga). Highlighting con kramdown GFM + Rouge.
 - **Libri**: ogni `_libri/<data>-<nome>.md` (campi extra `autore`, `link`, `link_img`) può avere accanto una cartella omonima con le slide PNG generate.
 
 ### Pubblicazione programmata (importante)
 
-`future: true` in `_config.yml` è **voluto**: Jekyll builda tutti i post, e il filtro sulla data avviene in `index.html` confrontando solo la stringa `YYYY-MM-DD` di `item.date` con `site.time` (più un safety net JS lato client). Questo evita che un post datato con un'ora successiva a quella del build notturno venga escluso. Un articolo con data futura è quindi generato ma non elencato in homepage finché non arriva il giorno. Non cambiare `future` né sostituire il confronto con `post.date <= site.time`.
+`future: true` in `_config.yml` è **voluto**: Jekyll builda tutti i post, e il filtro sulla data avviene in `index.html`, `indice.json` e `_includes/serie-note.html` confrontando solo la stringa `YYYY-MM-DD` di `date` con `site.time`. Questo evita che un post datato con un'ora successiva a quella del build notturno venga escluso. Un articolo con data futura è quindi generato ma non elencato in homepage finché non arriva il giorno. Non cambiare `future` né sostituire il confronto con `post.date <= site.time`.
 
 ### CI (`.github/workflows/`)
 

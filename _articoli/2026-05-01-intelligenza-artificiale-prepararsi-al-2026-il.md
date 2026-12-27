@@ -5,6 +5,7 @@ sintesi: >
   Il report di AI News esplora le novità nel GC, le modifiche al JIT e la scelta tra JIT e AOT per migliorare le prestazioni delle applicazioni Java.
 date: 2026-05-01 12:00:00
 tech: "java"
+serie: "novita-java"
 tags: ["java", "gc", "jit", "aot", "intelligenza artificiale"]
 link: "https://ainews.it/intelligenza-artificiale-prepararsi-al-2026/"
 ---

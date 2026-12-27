@@ -5,6 +5,7 @@ sintesi: >
   Il post introduce la libreria JavaScript Intl.Segmenter per la segmentazione di testi a livello di parole, caratteri o frasi basata sulla lingua locale. Esegue l'elaborazione di testi internazionalizzati complessi e semplifica le comparazioni tra testi in lingue diverse.
 date: 2026-09-29 12:00:00
 tech: "js"
+serie: "tipi"
 tags: ["javascript", "segmentazione", "lingue non-latin", "intelligenza artificiale"]
 link: "https://developer.mozilla.org/en-US/blog/javascript-intl-segmenter-i18n/"
 ---

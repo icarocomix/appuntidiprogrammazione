@@ -5,6 +5,7 @@ date: 2027-08-30 12:00:00
 sintesi: >
   Gestire callback annidate (callback hell) rende il codice multithread illeggibile. CompletableFuture permette di costruire pipeline funzionali: "fai questo, poi quello, se fallisce gestisci così". Il vantaggio tecnico è la possibilità di comporre ris
 tech: "java"
+serie: "concorrenza"
 tags: ["java", "spring boot"]
 pdf_file: "completablefuture-per-pipeline-reattive.pdf"
 ---

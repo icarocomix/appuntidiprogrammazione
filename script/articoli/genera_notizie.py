@@ -92,6 +92,14 @@ BASE_URLS = [
 # una notizia, quindi sta in lavoro/stato/ e non tra gli output rigenerabili.
 CACHE_FILE = str(percorsi.NOTIZIE_ELABORATE_JSON)
 
+# Stazione della mappa del sito (file in _serie/) in cui finisce una notizia.
+# Per le tecnologie non elencate uso la serie generica su IA e dati.
+SERIE_PER_TECH = {
+    "java": "novita-java",
+    "js": "tipi",
+}
+SERIE_PREDEFINITA = "novita-ia"
+
 TECH_PALETTE = {
     "java": {
         "accent": "#f89820",
@@ -1352,6 +1360,7 @@ sintesi: >
   {sintesi}
 date: {date_str} 12:00:00
 tech: "{tech}"
+serie: "{SERIE_PER_TECH.get(tech, SERIE_PREDEFINITA)}"
 tags: {tags_yaml}
 link: "{source_url}"
 ---
@@ -1367,6 +1376,7 @@ sintesi: >
   Articolo generato automaticamente.
 date: {date_str} 12:00:00
 tech: "default"
+serie: "{SERIE_PREDEFINITA}"
 tags: ["tech"]
 link: "{source_url}"
 ---

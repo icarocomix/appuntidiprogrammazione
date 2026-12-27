@@ -1,0 +1,11 @@
+{%- comment -%}
+  Preparo in "note_serie" le note già pubblicate della serie include.chiave, dalla più vecchia.
+  Confronto solo AAAA-MM-GG: con l'ora, una nota di oggi salterebbe il build notturno.
+{%- endcomment -%}
+{%- assign oggi = site.time | date: '%Y-%m-%d' -%}
+{%- assign della_serie = site.articoli | concat: site.libri | where: 'serie', include.chiave | sort: 'date' -%}
+{%- assign note_serie = '' | split: '' -%}
+{%- for voce in della_serie -%}
+  {%- assign giorno = voce.date | date: '%Y-%m-%d' -%}
+  {%- if giorno <= oggi -%}{%- assign note_serie = note_serie | push: voce -%}{%- endif -%}
+{%- endfor -%}

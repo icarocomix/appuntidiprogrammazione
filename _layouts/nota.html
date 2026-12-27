@@ -1,0 +1,51 @@
+---
+layout: default
+---
+{%- include area.html nota=page -%}
+{%- include serie-note.html chiave=page.serie -%}
+{%- assign posizione = 0 -%}
+{%- for n in note_serie -%}{%- if n.url == page.url -%}{%- assign posizione = forloop.index -%}{%- assign dopo = note_serie[forloop.index] -%}{%- endif -%}{%- endfor -%}
+<div class="largo viaggio">
+<nav class="fianco" aria-label="Serie {{ stazione.title | escape }}"><p><a class="testuale" href="{{ stazione.url | default: '/' | relative_url }}">{{ stazione.title | default: 'Mappa' | escape }}</a></p>
+<ol class="percorso">{%- for n in note_serie -%}{%- if n.url == page.url -%}{%- include fermata.html nota=n corrente=true -%}{%- else -%}{%- include fermata.html nota=n -%}{%- endif -%}{%- endfor -%}</ol></nav>
+{%- comment -%} Ricalcolo l'area della pagina: gli include del percorso hanno riusato la stessa variabile. {%- endcomment -%}
+{%- include area.html nota=page -%}
+<article class="testo" data-leggo="{{ page.url }}">
+{% if page.link_img %}<img class="copertina" src="{{ page.link_img }}" alt="Copertina di {{ page.title | escape }}" width="150">{% endif %}
+<h1>{{ page.title | escape }}</h1>
+<p class="sotto">{% if page.autore %}di {{ page.autore | escape }}, {% endif %}{% include data.html data=page.date %}{% if posizione > 0 %}, nota {{ posizione }} di {{ note_serie.size }}{% endif %}</p>
+{%- comment -%}
+  Le note tecniche hanno sezioni fisse: metto il problema in apertura e poi obiettivo,
+  scelta ed esempio. Se una sezione manca mostro il contenuto così com'è.
+{%- endcomment -%}
+{%- assign con_esempio = content | split: '<h2 id="esempio-implementativo">Esempio Implementativo</h2>' -%}
+{%- assign con_perche = con_esempio[0] | split: '<p><strong>Perché:</strong>' -%}
+{%- assign con_problema = con_perche[0] | split: '<p><strong>Problema:</strong>' -%}
+{%- assign con_analisi = con_problema[0] | split: '<h2 id="analisi-tecnica">Analisi Tecnica</h2>' -%}
+{%- assign con_esigenza = con_analisi[0] | split: '<h2 id="esigenza-reale">Esigenza Reale</h2>' -%}
+{% if page.layout == 'libro' and page.sintesi %}<p class="problema">{{ page.sintesi | strip }}</p>{% endif %}
+<div class="corpo">
+{% if con_esempio.size == 2 and con_perche.size == 2 and con_problema.size == 2 and con_esigenza.size == 2 %}
+{{ con_problema[1] | prepend: '<p class="problema">' }}
+<h2>Obiettivo</h2>{{ con_esigenza[1] }}{{ con_analisi[1] }}
+<h2>La scelta e il perché</h2>{{ con_perche[1] | prepend: '<p>' }}
+<h2>Esempio</h2>{{ con_esempio[1] }}
+{% else %}{{ content }}{% endif %}
+{%- if page.layout == 'libro' -%}
+  {%- assign cartella = page.path | split: '/' | last | remove: '.md' | replace: ' ', '-' | prepend: '/assets/img/libri/' | append: '/' -%}
+  {%- assign slide = '' | split: '' -%}
+  {%- for f in site.static_files -%}{%- if f.path contains cartella -%}{%- assign slide = slide | push: f.path -%}{%- endif -%}{%- endfor -%}
+  {%- assign slide = slide | sort -%}
+  {%- if slide.size > 0 -%}
+<h2>Il libro in {{ slide.size }} slide</h2>
+<div class="slide" tabindex="0" role="group" aria-label="Slide del libro">{% for f in slide %}<img src="{{ f | relative_url }}" alt="Slide {{ forloop.index }} di {{ slide.size }}" width="300" height="300" loading="lazy">{% endfor %}</div>
+  {%- endif -%}
+{%- endif -%}
+{%- comment -%} Mostro il PDF solo se il file esiste davvero, per non offrire link rotti. {%- endcomment -%}
+{%- if page.pdf_file -%}{%- assign percorso_pdf = page.pdf_file | prepend: '/assets/pdf/' -%}{%- assign pdf = site.static_files | where: 'path', percorso_pdf | first -%}{%- endif -%}
+{%- if pdf or page.link -%}
+<p class="allegati">{% if pdf %}<a href="{{ percorso_pdf | relative_url }}" target="_blank" rel="noopener">Apri il PDF</a>{% endif %}
+{% if page.link %}<a href="{{ page.link }}" target="_blank" rel="noopener noreferrer">{% if page.layout == 'libro' %}Vedi il libro su Amazon{% else %}Leggi la fonte originale{% endif %}</a>{% endif %}</p>
+{%- endif -%}
+</div></article></div>
+<a class="prossima l-{{ area }}" href="{% if dopo %}{{ dopo.url | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}"><span class="largo">{% if dopo %}Prossima nota<b>{{ dopo.title | escape }}</b>{% else %}Fine della serie {{ stazione.title | escape }}<b>Scegli un'altra linea sulla mappa</b>{% endif %}</span></a>

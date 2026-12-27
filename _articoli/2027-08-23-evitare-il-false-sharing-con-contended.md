@@ -5,6 +5,7 @@ date: 2027-08-23 12:00:00
 sintesi: >
   A livello hardware, la CPU carica i dati in cache lines (solitamente 64 byte). Se due variabili diverse usate da thread diversi finiscono nella stessa linea, la modifica di una invalida la cache dell'altro core, facendo crollare le performance. L'ann
 tech: "java"
+serie: "concorrenza"
 tags: ["java"]
 pdf_file: "evitare-il-false-sharing-con-contended.pdf"
 ---

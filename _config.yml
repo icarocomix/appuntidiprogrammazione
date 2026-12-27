@@ -50,6 +50,10 @@ collections:
   libri:
       output: true
       permalink: /libri/:title/
+  # Le stazioni della mappa: ogni nota indica la sua con il campo "serie"
+  serie:
+      output: true
+      permalink: /serie/:title/
 
 defaults:
   - scope:
@@ -57,6 +61,19 @@ defaults:
       type: "articoli"
     values:
       layout: "post"
+      # Usata solo se la nota non indica la sua serie
+      serie: "novita-ia"
+  - scope:
+      path: ""
+      type: "libri"
+    values:
+      layout: "libro"
+      serie: "creativita"
+  - scope:
+      path: ""
+      type: "serie"
+    values:
+      layout: "serie"
 
 # ==========================================
 # 5. MOTORE DI RENDERING & HIGHLIGHTING
@@ -88,6 +105,7 @@ exclude:
   - .jekyll-cache/
   - docs/
   - CLAUDE.md
+  - TODO.md
   # Codice e dati di lavoro degli script: non fanno parte del sito
   - script/
   - lavoro/

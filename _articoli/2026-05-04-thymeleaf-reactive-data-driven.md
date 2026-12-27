@@ -5,8 +5,9 @@ date: 2026-05-04 12:00:00
 sintesi: >
   Caricare una lista enorme blocca il thread finché tutto il template non è pronto. IReactiveDataDriverContextVariable, in stack WebFlux, permette a Thymeleaf di renderizzare il template in modo "chunked". Non appena un elemento della lista è disponibi
 tech: "java"
+serie: "componenti"
 tags: ["java", "thymeleaf"]
-pdf_file: "thymeleaf-reactive-data-driven.pdf"
+pdf_file: "thymeleaf-reactive-data-driven-.pdf"
 ---
 
 ## Esigenza Reale

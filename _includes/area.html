@@ -1,0 +1,14 @@
+{%- comment -%}
+  Preparo in "area" la linea (colore) della nota: quella della sua tecnologia se passa
+  dalla stazione, altrimenti la linea principale della stazione.
+{%- endcomment -%}
+{%- assign stazione = site.serie | where: 'chiave', include.nota.serie | first -%}
+{%- assign tech = include.nota.tech | downcase -%}
+{%- case tech -%}
+  {%- when 'java' -%}{%- assign area = 'java' -%}
+  {%- when 'javascript', 'js' -%}{%- assign area = 'javascript' -%}
+  {%- when 'sql', 'postgresql' -%}{%- assign area = 'sql' -%}
+  {%- else -%}{%- assign area = 'ia' -%}
+{%- endcase -%}
+{%- if include.nota.layout == 'libro' -%}{%- assign area = 'libri' -%}{%- endif -%}
+{%- if stazione -%}{%- unless stazione.linee contains area -%}{%- assign area = stazione.linee | first -%}{%- endunless -%}{%- endif -%}

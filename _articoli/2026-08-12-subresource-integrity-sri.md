@@ -5,8 +5,9 @@ date: 2026-08-12 12:00:00
 sintesi: >
   Caricare librerie da CDN esterne è un rischio: se la CDN viene compromessa, lo script può essere sostituito con malware. Lo standard SRI richiede l'aggiunta dell'attributo integrity con l'hash crittografico del file. Il browser scaricherà il file, ne
 tech: "javascript"
+serie: "sicurezza"
 tags: ["javascript", "spring boot", "thymeleaf"]
-pdf_file: "subresource-integrity-sri.pdf"
+pdf_file: "subresource-integrity-sri-.pdf"
 ---
 
 ## Esigenza Reale

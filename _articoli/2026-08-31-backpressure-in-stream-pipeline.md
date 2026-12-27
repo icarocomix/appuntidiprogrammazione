@@ -5,6 +5,7 @@ date: 2026-08-31 12:00:00
 sintesi: >
   Leggere dati più velocemente di quanto si riesca a scriverli causa il riempimento del buffer (RAM). Il segnale di "backpressure" indica al readable di fermarsi finché il writable non ha svuotato il suo buffer. L'uso di stream.pipeline() invece di .pi
 tech: "javascript"
+serie: "node"
 tags: ["javascript"]
 pdf_file: "backpressure-in-stream-pipeline.pdf"
 ---

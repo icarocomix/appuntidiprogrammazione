@@ -5,8 +5,9 @@ date: 2026-06-01 12:00:00
 sintesi: >
   Passare dati semplici ai frammenti non permette di creare componenti veramente isolati. Passando interi oggetti, classi CSS e fallback ai frammenti, e usando il no-op token _, è possibile definire un valore predefinito nel mockup HTML che viene mante
 tech: "java"
+serie: "componenti"
 tags: ["java", "thymeleaf", "garbage collector", "pattern matching"]
-pdf_file: "component-based-architecture-fragment-parameters.pdf"
+pdf_file: "component-based-architecture-fragment-parameters-.pdf"
 ---
 
 ## Esigenza Reale

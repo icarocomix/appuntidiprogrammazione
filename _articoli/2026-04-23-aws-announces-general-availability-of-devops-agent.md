@@ -5,6 +5,7 @@ sintesi: >
   Il DevOps Agent di AWS, un assistente AI generativo, è stato introdotto per automizzare la triage e la risoluzione degli incidenti nei servizi cloud. Offre vantaggi come l'analisi immediata dei dati, l'analisi integrata di log e monitoraggio applicazioni, l'estensibilità con agent skills personalizzate, e l'identificazione di modelli per prevenire futuri incidenti.
 date: 2026-04-23 12:00:00
 tech: "ia"
+serie: "ia-imprese"
 tags: ["aws", "devops", "ai-generativo", "incident-response", "observability"]
 link: "https://www.infoq.com/news/2026/04/aws-devops-agent-ga/"
 ---

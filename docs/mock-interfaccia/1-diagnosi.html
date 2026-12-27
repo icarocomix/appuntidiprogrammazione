@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appunti di programmazione</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Fira+Code:wght@400;500&display=swap">
+<link rel="stylesheet" href="comune.css">
+<style>
+:root {
+  --quadro: #0e3b47; --quadro-alto: #174c5a; --su-quadro: #f2f7f8; --su-quadro-2: #b0cbd2; --filo-quadro: #2b6070;
+  --scheda: #ffffff; --testo: #10262c; --testo-2: #4a6169;
+  --segnale: #ffcf33; --su-segnale: #10262c; --link: #0b6477;
+  --codice: #f0f5f6; --k: #9a3412; --s: #1c6b3a; --c: #566b72; --f: #0b5c8a; --n: #7a3e9d;
+}
+[data-theme="dark"] {
+  --quadro: #0b2831; --quadro-alto: #143843; --filo-quadro: #24505d;
+  --scheda: #18282e; --testo: #e4edef; --testo-2: #a5bac0;
+  --link: #84d0e2; --codice: #101e23; --k: #ffab78; --s: #93d6a4; --c: #93aab1; --f: #8ccbf2; --n: #d3aef0;
+}
+body { font: 400 17px/1.55 Archivo, system-ui, sans-serif; background: var(--scheda); color: var(--testo); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+.quadro :focus-visible { outline-color: var(--segnale); }
+.salta { background: var(--segnale); color: var(--su-segnale); }
+mark { background: var(--segnale); color: var(--su-segnale); }
+
+/* Due pannelli: a sinistra scelgo il problema, a destra leggo la soluzione */
+.banco { display: grid; grid-template-columns: minmax(340px, 440px) minmax(0, 1fr); height: 100dvh; }
+.quadro { background: var(--quadro); color: var(--su-quadro); display: flex; flex-direction: column; min-height: 0; }
+.testata { padding: 20px 24px 12px; display: flex; justify-content: space-between; align-items: center; }
+.marchio { font-weight: 700; font-size: 21px; font-stretch: 85%; text-decoration: none; padding: 6px 0; }
+.schede { display: flex; gap: 8px; padding: 0 16px; }
+.schede button { background: none; border: 0; border-bottom: 3px solid transparent; min-height: 44px; padding: 0 8px; color: var(--su-quadro-2); }
+.schede button:hover { color: var(--su-quadro); }
+.schede [aria-pressed="true"] { color: var(--su-quadro); border-color: var(--segnale); font-weight: 600; }
+.filtri { padding: 16px 24px; background: var(--quadro-alto); display: grid; gap: 12px; }
+.filtri label { font-weight: 600; }
+.filtri input { width: 100%; height: 48px; margin-top: 6px; padding: 0 14px; border: 2px solid var(--su-quadro-2); border-radius: 4px; background: var(--quadro); font-weight: 400; }
+.filtri input::placeholder { color: var(--su-quadro-2); opacity: 1; }
+.aree { display: flex; flex-wrap: wrap; gap: 8px; }
+.aree button { min-height: 36px; padding: 0 12px; border: 1px solid var(--su-quadro-2); border-radius: 18px; background: none; font-size: 15px; }
+.aree button:hover { background: var(--quadro); }
+.aree [aria-pressed="true"], .aree [aria-pressed="true"]:hover { background: var(--su-quadro); color: #0e3b47; border-color: var(--su-quadro); }
+.conto { padding: 8px 24px; min-height: 48px; color: var(--su-quadro-2); font-size: 15px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.conto button { background: none; border: 0; text-decoration: underline; color: var(--su-quadro); min-height: 32px; flex: none; }
+.righe { overflow-y: auto; flex: 1; scrollbar-color: var(--su-quadro-2) transparent; }
+.righe a { display: block; padding: 14px 24px; border-top: 1px solid var(--filo-quadro); text-decoration: none; }
+.righe a:hover { background: var(--quadro-alto); }
+.righe a:focus-visible { outline-offset: -4px; }
+.righe strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 600; line-height: 1.35; font-stretch: 92%; }
+.righe span { display: block; margin-top: 4px; font-size: 15px; color: var(--su-quadro-2); }
+.righe [aria-current], .righe [aria-current]:hover { background: var(--segnale); color: var(--su-segnale); }
+.righe [aria-current] span { color: #3d3a1c; }
+.righe [aria-current]:focus-visible { outline-color: var(--su-segnale); }
+.vuoto { padding: 24px; border-top: 1px solid var(--filo-quadro); }
+.vuoto p { color: var(--su-quadro-2); margin-top: 6px; }
+
+.lettura { overflow-y: auto; padding: 0 clamp(20px, 5vw, 72px) 72px; }
+.lettura:focus { outline: none; }
+.comandi { display: flex; gap: 16px; min-height: 72px; align-items: center; }
+.collegamento { background: none; border: 0; min-height: 44px; display: inline-flex; align-items: center; color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+.comandi [data-tema] { margin-left: auto; }
+.testata .collegamento { color: var(--su-quadro); }
+.foglio { max-width: 860px; }
+
+/* Vista iniziale: le famiglie di sintomi */
+.domanda { font-size: clamp(38px, 5.2vw, 68px); line-height: 1.02; font-weight: 700; font-stretch: 80%; letter-spacing: -.015em; margin: 1vh 0 12px; }
+.invito { font-size: 19px; color: var(--testo-2); max-width: 56ch; }
+.sintomi { margin: 32px 0 40px; border-bottom: 2px solid var(--testo); }
+.sintomi button { width: 100%; display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) auto; gap: 24px; align-items: baseline; text-align: left; padding: 16px 12px; border: 0; border-top: 2px solid var(--testo); background: none; }
+.sintomi button:hover { background: var(--segnale); color: var(--su-segnale); }
+.sintomi b { font-size: 26px; line-height: 1.15; font-stretch: 85%; }
+.sintomi span { color: var(--testo-2); }
+.sintomi button:hover span { color: inherit; }
+.sintomi i { font-style: normal; font-variant-numeric: tabular-nums; }
+.foglio h2 { font-size: 22px; line-height: 1.3; margin: 40px 0 12px; }
+.ultime a { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 10px 12px; text-decoration: none; }
+.ultime a:hover b { text-decoration: underline; }
+.ultime b { font-weight: 600; }
+.ultime span { color: var(--testo-2); }
+
+/* Scheda: il problema è la cosa più grande della pagina */
+.scheda h1 { font-size: 20px; line-height: 1.35; font-weight: 600; color: var(--testo-2); }
+.scheda h1.grande { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; font-weight: 700; font-stretch: 85%; color: var(--testo); }
+.problema { font-size: clamp(26px, 3vw, 38px); line-height: 1.16; font-weight: 700; font-stretch: 85%; letter-spacing: -.01em; margin: 10px 0 32px; text-wrap: pretty; }
+.risposta { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 24px 0 8px; border-top: 2px solid var(--testo); }
+.foglio .risposta h2, .foglio .corpo > h2:first-child { margin: 0 0 6px; font-size: 18px; }
+.sotto { color: var(--testo-2); margin-top: 8px; }
+.corpo { margin-top: 24px; }
+.corpo p, .corpo ul, .corpo ol, .corpo blockquote { max-width: 68ch; margin: 0 0 16px; }
+.corpo ul { list-style: disc; padding-left: 22px; }
+.corpo ol { list-style: decimal; padding-left: 24px; }
+.corpo li { margin-bottom: 6px; }
+.corpo h3, .corpo h4 { margin: 28px 0 8px; font-size: 19px; }
+.corpo a { color: var(--link); overflow-wrap: anywhere; }
+.corpo :not(pre) > code { font: 15px 'Fira Code', monospace; background: var(--codice); padding: 1px 5px; }
+.codice { background: var(--codice); border-left: 6px solid var(--segnale); margin: 0 0 24px; }
+.codice pre { padding: 20px 24px; font: 14.5px/1.65 'Fira Code', monospace; }
+.codice button { background: var(--testo); color: var(--scheda); border-radius: 4px; font-size: 15px; }
+.codice button:hover { background: var(--link); }
+.corpo .allegati { display: flex; flex-wrap: wrap; gap: 24px; margin: 24px 0; }
+.allegati a { min-height: 44px; display: inline-flex; align-items: center; }
+.slide { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; }
+.slide img { width: 300px; height: auto; flex: none; scroll-snap-align: start; }
+.libro { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: end; margin-bottom: 28px; }
+.vicine { border-top: 2px solid var(--testo); margin-top: 48px; }
+.vicine h2 { margin-top: 20px; }
+.vicine a { display: block; padding: 10px 0; color: var(--link); }
+
+.solo-stretto { display: none; }
+@media (max-width: 860px) {
+  .banco { display: block; height: auto; }
+  .quadro { min-height: 100dvh; }
+  .righe, .lettura { overflow: visible; }
+  .lettura { min-height: 100dvh; }
+  /* Sul telefono mostro un pannello alla volta: prima la scelta, poi la scheda */
+  [data-vista="lista"] .lettura, [data-vista="scheda"] .quadro { display: none; }
+  .risposta { grid-template-columns: 1fr; gap: 20px; }
+  .libro { grid-template-columns: 100px 1fr; gap: 18px; }
+  .solo-largo { display: none; }
+  .solo-stretto { display: inline-flex; }
+  .codice { margin-inline: -20px; }
+  .codice pre { padding: 56px 20px 20px; }
+}
+</style>
+</head>
+<body data-vista="lista">
+<a class="salta" href="#lettura" id="salta">Vai al contenuto</a>
+<div class="banco">
+  <section class="quadro" aria-label="Trova un appunto">
+    <div class="testata"><a class="marchio" href="#">Appunti di programmazione</a>
+      <button type="button" class="collegamento solo-stretto" data-tema>Tema scuro</button></div>
+    <div class="schede" id="tipi" role="group" aria-label="Tipo di contenuto"></div>
+    <div class="filtri">
+      <label><span id="etichetta-ricerca"></span>
+        <input type="search" id="ricerca" autocomplete="off" spellcheck="false" placeholder="indice, replica, XSS…"></label>
+      <div class="aree solo-stretto" id="sintomi-stretti" role="group" aria-label="Sintomo"></div>
+      <div class="aree" id="aree" role="group" aria-label="Tecnologia"></div>
+    </div>
+    <div class="conto"><span id="conto" role="status"></span><button type="button" id="azzera" hidden>Togli i filtri</button></div>
+    <nav class="righe" id="righe" aria-label="Risultati"></nav>
+  </section>
+  <main class="lettura" id="lettura" tabindex="-1">
+    <div class="comandi">
+      <a href="#" class="collegamento solo-stretto">Torna all'elenco</a>
+      <a href="#" class="collegamento solo-largo" id="inizio">Tutti i sintomi</a>
+      <button type="button" class="collegamento" data-tema>Tema scuro</button>
+    </div>
+    <article class="foglio" id="foglio"></article>
+  </main>
+</div>
+<script src="dati.js"></script>
+<script src="comune.js"></script>
+<script>
+(function () {
+  'use strict';
+  const { recenti, perSlug, AREE, esc, cerca, evidenzia, data, attivaCodice, allegati, entra, scorciatoia } = Blog;
+  const $ = (id) => document.getElementById(id);
+
+  const SINTOMI = {
+    lento: ['È lento', 'Query, rendering e codice che impiegano più del dovuto'],
+    risorse: ['Consuma troppo', 'Memoria, disco, rete e CPU fuori controllo'],
+    guasti: ['Si rompe', 'Errori, conflitti e dati persi'],
+    esposto: ['È esposto', 'Attacchi, token, chiavi e contenuti non fidati'],
+    manutenzione: ['È difficile da cambiare', 'Duplicazioni, dipendenze rigide, template illeggibili'],
+  };
+  const TIPI = { nota: ['Problemi', 'Che problema hai?'], articolo: ['Articoli', 'Cerca negli articoli'], libro: ['Libri', 'Cerca nei libri'] };
+  const stato = { tipo: 'nota', area: '', sintomo: '', q: '', slug: '' };
+
+  const quanti = (f) => recenti.filter(f).length;
+
+  function pulsanti(contenitore, voci, attivo, scegli) {
+    contenitore.replaceChildren(...voci.map(([id, testo]) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = testo;
+      b.setAttribute('aria-pressed', String(id === attivo));
+      b.addEventListener('click', () => {
+        scegli(id);
+        /* I pulsanti vengono ricreati: restituisco il focus a quello premuto. */
+        contenitore.children[voci.findIndex((v) => v[0] === id)]?.focus();
+      });
+      return b;
+    }));
+  }
+
+  function elenco() {
+    pulsanti($('tipi'), Object.keys(TIPI).map((t) => [t, `${TIPI[t][0]} ${quanti((n) => n.tipo === t)}`]), stato.tipo,
+      (t) => { Object.assign(stato, { tipo: t, area: '', sintomo: '' }); elenco(); });
+    $('etichetta-ricerca').textContent = TIPI[stato.tipo][1];
+
+    const delTipo = recenti.filter((n) => n.tipo === stato.tipo);
+    const aree = Object.keys(AREE).filter((a) => delTipo.some((n) => n.area === a));
+    $('aree').hidden = aree.length < 2;
+    pulsanti($('aree'), [['', 'Tutte'], ...aree.map((a) => [a, AREE[a]])], stato.area, (a) => { stato.area = a; elenco(); });
+    $('sintomi-stretti').hidden = stato.tipo !== 'nota';
+    pulsanti($('sintomi-stretti'), Object.keys(SINTOMI).map((s) => [s, SINTOMI[s][0]]), stato.sintomo,
+      (s) => { stato.sintomo = stato.sintomo === s ? '' : s; elenco(); });
+
+    const trovati = cerca(stato.q, delTipo.filter((n) =>
+      (!stato.area || n.area === stato.area) && (!stato.sintomo || n.sintomo === stato.sintomo)));
+    $('conto').textContent = `${trovati.length} ${trovati.length === 1 ? 'risultato' : 'risultati'}${stato.sintomo ? ` in «${SINTOMI[stato.sintomo][0]}»` : ''}`;
+    $('azzera').hidden = !(stato.area || stato.sintomo || stato.q);
+
+    if (!trovati.length) {
+      const altrove = Object.keys(TIPI).filter((t) => t !== stato.tipo)
+        .map((t) => [t, cerca(stato.q, recenti.filter((n) => n.tipo === t)).length]).find((x) => x[1]);
+      $('righe').innerHTML = `<div class="vuoto"><strong>Nessun appunto corrisponde.</strong><p>${altrove
+        ? `Ma nella scheda ${TIPI[altrove[0]][0]} ne trovi ${altrove[1]}.`
+        : 'Prova una sola parola, per esempio il nome della tecnologia, oppure togli i filtri.'}</p></div>`;
+      return;
+    }
+    $('righe').innerHTML = trovati.map((n) => `<a href="#${n.slug}"${n.slug === stato.slug ? ' aria-current="page"' : ''}>${
+      n.tipo === 'nota' ? `<strong>${evidenzia(n.problema, stato.q)}</strong><span>${evidenzia(n.titolo, stato.q)}</span>`
+        : `<strong>${evidenzia(n.titolo, stato.q)}</strong><span>${n.autore ? evidenzia(n.autore, stato.q) : data(n.data)}</span>`}</a>`).join('');
+  }
+
+  function inizio() {
+    $('foglio').className = 'foglio';
+    $('foglio').innerHTML = `<h1 class="domanda">Cosa non funziona?</h1>
+      <p class="invito">Ogni nota parte da un problema e arriva alla soluzione scelta, con il motivo e il codice. Comincia dal sintomo.</p>
+      <div class="sintomi">${Object.entries(SINTOMI).map(([id, [nome, desc]]) =>
+        `<button type="button" data-sintomo="${id}"><b>${nome}</b><span>${desc}</span><i>${quanti((n) => n.sintomo === id)} note</i></button>`).join('')}</div>
+      <h2>Ultime note</h2><div class="ultime">${recenti.filter((n) => n.tipo === 'nota').slice(0, 4).map((n) =>
+        `<a href="#${n.slug}"><span>${data(n.data, { day: 'numeric', month: 'long' })}</span><b>${esc(n.titolo)}</b></a>`).join('')}</div>`;
+  }
+
+  function scheda(n) {
+    const simili = n.sintomo
+      ? recenti.filter((x) => x !== n && x.sintomo === n.sintomo).sort((a, b) => (b.serie === n.serie) - (a.serie === n.serie)).slice(0, 4)
+      : recenti.filter((x) => x !== n && x.serie === n.serie).slice(0, 4);
+    const testa = n.tipo === 'nota'
+      ? `<h1>${esc(n.titolo)}</h1><p class="problema">${esc(n.problema)}</p>
+         <div class="risposta"><div><h2>Obiettivo</h2><p>${esc(n.esigenza)}</p></div><div><h2>Soluzione scelta</h2><p>${esc(n.perche)}</p></div></div>`
+      : `<div class="${n.copertina ? 'libro' : ''}">${n.copertina ? `<img src="${esc(n.copertina)}" alt="Copertina di ${esc(n.titolo)}" width="150">` : ''}
+         <div><h1 class="grande">${esc(n.titolo)}</h1><p class="sotto">${n.autore ? `di ${esc(n.autore)}, ` : ''}${data(n.data)}</p></div></div>`;
+    $('foglio').className = 'foglio scheda';
+    $('foglio').innerHTML = `${testa}<div class="corpo">${n.tipo === 'nota' ? '<h2>Esempio</h2>' : ''}${n.corpo}${allegati(n)}</div>
+      ${simili.length ? `<nav class="vicine" aria-label="Appunti vicini"><h2>${n.sintomo ? `Altre note in «${SINTOMI[n.sintomo][0]}»` : 'Sullo stesso tema'}</h2>${
+        simili.map((x) => `<a href="#${x.slug}">${esc(x.titolo)}</a>`).join('')}</nav>` : ''}`;
+    attivaCodice($('foglio'));
+  }
+
+  function naviga(primaVolta) {
+    const n = perSlug.get(decodeURIComponent(location.hash.slice(1)));
+    stato.slug = n ? n.slug : '';
+    document.body.dataset.vista = n ? 'scheda' : 'lista';
+    $('inizio').hidden = !n;
+    const cambiaTipo = n && n.tipo !== stato.tipo;
+    if (cambiaTipo) {
+      Object.assign(stato, { tipo: n.tipo, area: '', sintomo: '', q: '' });
+      $('ricerca').value = '';
+    }
+    if (primaVolta || cambiaTipo) elenco();
+    /* Aggiorno solo la selezione, per non perdere la posizione nell'elenco. */
+    $('righe').querySelectorAll('a').forEach((a) => {
+      if (n && a.getAttribute('href') === `#${n.slug}`) {
+        a.setAttribute('aria-current', 'page');
+        a.scrollIntoView({ block: 'nearest' });
+      } else a.removeAttribute('aria-current');
+    });
+    if (n) scheda(n); else inizio();
+    $('lettura').scrollTop = 0;
+    if (matchMedia('(max-width: 860px)').matches) scrollTo(0, 0);
+    if (!primaVolta) entra(n ? n.titolo : 'Inizio', $('foglio').querySelector('h1'));
+  }
+
+  $('ricerca').addEventListener('input', (e) => { stato.q = e.target.value.trim(); elenco(); });
+  $('azzera').addEventListener('click', () => {
+    Object.assign(stato, { area: '', sintomo: '', q: '' });
+    $('ricerca').value = '';
+    elenco();
+    $('ricerca').focus();
+  });
+  $('foglio').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-sintomo]');
+    if (!b) return;
+    Object.assign(stato, { tipo: 'nota', sintomo: b.dataset.sintomo, area: '', q: '' });
+    $('ricerca').value = '';
+    elenco();
+    $('righe').scrollTop = 0;
+    $('righe').querySelector('a').focus();
+  });
+  $('salta').addEventListener('click', (e) => { e.preventDefault(); $('lettura').focus(); });
+  /* Frecce su e giù per scorrere i risultati */
+  $('righe').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const vicino = document.activeElement[e.key === 'ArrowDown' ? 'nextElementSibling' : 'previousElementSibling'];
+    if (vicino) { e.preventDefault(); vicino.focus(); }
+  });
+  addEventListener('hashchange', () => naviga(false));
+  scorciatoia($('ricerca'));
+  naviga(true);
+})();
+</script>
+</body>
+</html>

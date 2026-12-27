@@ -1,0 +1,31 @@
+/* Base condivisa dai tre mock: reset, codice, elementi accessibili.
+   Ogni mock definisce i propri token (--k, --s, --c, --f, --n per il codice). */
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ul, ol, figure, blockquote, pre { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { overflow-wrap: break-word; }
+h1:focus { outline: none; }
+
+.salta { position: absolute; left: 8px; top: -60px; z-index: 20; padding: 10px 16px; }
+.salta:focus { top: 8px; }
+
+.codice { position: relative; }
+.codice pre { overflow-x: auto; tab-size: 4; white-space: pre; }
+.codice button { position: absolute; top: 8px; right: 8px; min-height: 36px; padding: 0 12px; border: 0; }
+
+/* Classi di Pygments, le stesse generate da Rouge in Jekyll */
+.k, .kd, .kn, .kr, .kt, .kc, .kp, .nt, .ow { color: var(--k); }
+.s, .s1, .s2, .sb, .sd, .se, .sa, .sr, .sx, .si, .dl, .sc { color: var(--s); }
+.c, .c1, .cm, .cp, .cs, .ch { color: var(--c); }
+.nf, .nc, .na, .nd, .nb, .fm { color: var(--f); }
+.m, .mi, .mf, .mh, .il, .l { color: var(--n); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

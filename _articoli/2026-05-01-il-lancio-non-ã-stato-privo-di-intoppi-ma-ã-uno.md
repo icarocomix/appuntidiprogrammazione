@@ -5,6 +5,7 @@ sintesi: >
   Gemini, lanciato da Google il 29 aprile 2026, consente la generazione di file come PDF o Excel direttamente dalla chat. La funzione include supporto per LaTeX e offre l'opzione di esportare su Google Drive. Tuttavia, risulta attualmente limitata a un documento alla volta ed è stata criticata per alcune intoppi.
 date: 2026-05-01 12:00:00
 tech: "ia"
+serie: "novita-ia"
 tags: ["ai", "intelligenza artificiale", "llm", "news"]
 link: "https://ainews.it/gemini-genera-pdf-excel-e-word-direttamente-in-chat-niente-piu-copia-incolla/"
 ---

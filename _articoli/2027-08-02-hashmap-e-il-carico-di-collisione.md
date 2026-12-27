@@ -5,6 +5,7 @@ date: 2027-08-02 12:00:00
 sintesi: >
   Quando molti oggetti hanno lo stesso hashCode, le performance della HashMap degradano da O(1) a O(n) (o O(log n) in Java 8+ grazie ai TreeNode). Monitorare la distribuzione dei bucket nelle mappe critiche è essenziale. Per chiavi custom, l'hashCode d
 tech: "java"
+serie: "efficienza"
 tags: ["java", "concurrency"]
 pdf_file: "hashmap-e-il-carico-di-collisione.pdf"
 ---

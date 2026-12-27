@@ -1,0 +1,17 @@
+# Linee della mappa in homepage: una per tecnologia. Le stazioni sono i file di _serie/.
+aree:
+  - { id: java, nome: "Java e Thymeleaf" }
+  - { id: javascript, nome: "JavaScript" }
+  - { id: sql, nome: "PostgreSQL" }
+  - { id: ia, nome: "IA e dati" }
+  - { id: libri, nome: "Libri" }
+
+# Tracciati SVG, dal più in basso al più in alto. "serie" fa comparire il tratto
+# solo quando quella stazione ha almeno una nota pubblicata.
+tracciati:
+  - { linea: libri, d: "M860 60H1130" }
+  - { linea: sql, d: "M90 360H830L920 270" }
+  - { linea: ia, d: "M290 150L380 60H860" }
+  - { linea: java, d: "M90 150H930L1050 270" }
+  - { linea: java, d: "M1050 270L870 450H90", serie: nativo }
+  - { linea: javascript, d: "M90 270H1050" }
