@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400..800&family=Overpass+Mono:wght@400;600&display=swap">
-<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798684151">
+<link rel="stylesheet" href="/appuntidiprogrammazione/assets/css/linee.css?v=1798771109">
 <script>
 /* Applico il tema prima del disegno della pagina, per evitare il lampo di colore. */
 (function () {
@@ -18,7 +18,7 @@
 })();
 </script>
 </head>
-<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798684151">
+<body data-base="/appuntidiprogrammazione/" data-indice="/appuntidiprogrammazione/indice.json?v=1798771109">
 <a class="salta" href="#contenuto">Vai al contenuto</a>
 <header class="largo testata">
   <a class="marchio" href="/appuntidiprogrammazione/">Appunti di programmazione</a>
@@ -31,15 +31,15 @@
 <div class="cartello l-sql"><div class="largo"><a href="/appuntidiprogrammazione/">Mappa</a><h1>Replica e failover</h1>
 <p>WAL, replica logica e sincrona, alta affidabilità e ripristino.</p></div></div>
 <div class="largo"><div class="stazione"><a class="azione" id="riprendi" href="/appuntidiprogrammazione/articoli/monitoring-replication-lag-lsn-algebra/">Comincia dalla prima nota</a>
-  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/monitoring-replication-lag-lsn-algebra/" class="l-sql" data-nota="/articoli/monitoring-replication-lag-lsn-algebra/"><i></i><b>Monitoring Replication Lag (LSN Algebra)</b><time datetime="2026-09-21">21 set</time><span>I secondi di lag sono una metrica ingannevole: una replica può essere “a 0 secondi” ma avere megabyte di dati non ancora processati in coda.</span></a></li>
-<li><a href="/appuntidiprogrammazione/articoli/fencing-e-stonith-in-high-availability/" class="l-sql" data-nota="/articoli/fencing-e-stonith-in-high-availability/"><i></i><b>Fencing e STONITH in High Availability</b><time datetime="2026-09-23">23 set</time><span>Due istanze Master attive contemporaneamente scrivono dati diversi, rendendo impossibile la riconciliazione futura.</span></a></li>
-<li><a href="/appuntidiprogrammazione/articoli/logical-replication-slots-e-upgrade-near-zero-downtime/" class="l-sql" data-nota="/articoli/logical-replication-slots-e-upgrade-near-zero-downtime/"><i></i><b>Logical Replication Slots e Upgrade Near-Zero Downtime</b><time datetime="2026-09-28">28 set</time><span>I metodi di upgrade tradizionali (pg_upgrade) richiedono che il database sia spento durante l’intera procedura di migrazione dei file.</span></a></li>
-<li><a href="/appuntidiprogrammazione/articoli/logical-decoding-replication-slots/" class="l-sql" data-nota="/articoli/logical-decoding-replication-slots/"><i></i><b>Logical Decoding &amp; Replication Slots</b><time datetime="2026-10-05">5 ott</time><span>Rischio di saturazione del disco sul nodo primario se i subscriber non confermano la ricezione dei dati.</span></a></li>
-<li><a href="/appuntidiprogrammazione/articoli/synchronous-commit-performance-trade-off/" class="l-sql" data-nota="/articoli/synchronous-commit-performance-trade-off/"><i></i><b>Synchronous Commit &amp; Performance Trade-off</b><time datetime="2026-10-07">7 ott</time><span>L’overhead della rete rallenta ogni singola scrittura se configurato globalmente in modalità sincrona.</span></a></li>
-<li><a href="/appuntidiprogrammazione/articoli/conflict-detection-in-logical-replication/" class="l-sql" data-nota="/articoli/conflict-detection-in-logical-replication/"><i></i><b>Conflict Detection in Logical Replication</b><time datetime="2026-10-12">12 ott</time><span>Interruzione del flusso di replica dovuto a violazioni di vincoli di integrità sul nodo di destinazione.</span></a></li>
-<li><a href="/appuntidiprogrammazione/articoli/wal-archiving-point-in-time-recovery-pitr/" class="l-sql" data-nota="/articoli/wal-archiving-point-in-time-recovery-pitr/"><i></i><b>WAL Archiving &amp; Point-In-Time Recovery (PITR)</b><time datetime="2026-10-14">14 ott</time><span>Impossibilità di recuperare dati cancellati per errore se non si dispone della sequenza esatta dei cambiamenti dal momento del backup.</span></a></li>
-<li><a href="/appuntidiprogrammazione/articoli/cascading-replication-per-scalabilit-geografica/" class="l-sql" data-nota="/articoli/cascading-replication-per-scalabilit-geografica/"><i></i><b>Cascading Replication per Scalabilit Geografica</b><time datetime="2026-10-19">19 ott</time><span>Saturazione delle risorse di rete e CPU del nodo Master a causa del numero eccessivo di repliche dirette.</span></a></li>
-<li><a href="/appuntidiprogrammazione/articoli/quorum-based-synchronous-replication/" class="l-sql" data-nota="/articoli/quorum-based-synchronous-replication/"><i></i><b>Quorum-based Synchronous Replication</b><time datetime="2026-10-21">21 ott</time><span>In una replica sincrona 1-a-1, se la replica cade, il Master smette di accettare scritture, causando un downtime totale.</span></a></li>
+  <ol class="percorso" id="serie"><li><a href="/appuntidiprogrammazione/articoli/monitoring-replication-lag-lsn-algebra/" class="l-sql" data-nota="/articoli/monitoring-replication-lag-lsn-algebra/"><i></i><b>Monitoring Replication Lag (LSN Algebra)</b><time datetime="2026-09-21">21 set 2026</time><span>I secondi di lag sono una metrica ingannevole: una replica può essere “a 0 secondi” ma avere megabyte di dati non ancora processati in coda.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/fencing-e-stonith-in-high-availability/" class="l-sql" data-nota="/articoli/fencing-e-stonith-in-high-availability/"><i></i><b>Fencing e STONITH in High Availability</b><time datetime="2026-09-23">23 set 2026</time><span>Due istanze Master attive contemporaneamente scrivono dati diversi, rendendo impossibile la riconciliazione futura.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/logical-replication-slots-e-upgrade-near-zero-downtime/" class="l-sql" data-nota="/articoli/logical-replication-slots-e-upgrade-near-zero-downtime/"><i></i><b>Logical Replication Slots e Upgrade Near-Zero Downtime</b><time datetime="2026-09-28">28 set 2026</time><span>I metodi di upgrade tradizionali (pg_upgrade) richiedono che il database sia spento durante l’intera procedura di migrazione dei file.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/logical-decoding-replication-slots/" class="l-sql" data-nota="/articoli/logical-decoding-replication-slots/"><i></i><b>Logical Decoding &amp; Replication Slots</b><time datetime="2026-10-05">5 ott 2026</time><span>Rischio di saturazione del disco sul nodo primario se i subscriber non confermano la ricezione dei dati.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/synchronous-commit-performance-trade-off/" class="l-sql" data-nota="/articoli/synchronous-commit-performance-trade-off/"><i></i><b>Synchronous Commit &amp; Performance Trade-off</b><time datetime="2026-10-07">7 ott 2026</time><span>L’overhead della rete rallenta ogni singola scrittura se configurato globalmente in modalità sincrona.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/conflict-detection-in-logical-replication/" class="l-sql" data-nota="/articoli/conflict-detection-in-logical-replication/"><i></i><b>Conflict Detection in Logical Replication</b><time datetime="2026-10-12">12 ott 2026</time><span>Interruzione del flusso di replica dovuto a violazioni di vincoli di integrità sul nodo di destinazione.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/wal-archiving-point-in-time-recovery-pitr/" class="l-sql" data-nota="/articoli/wal-archiving-point-in-time-recovery-pitr/"><i></i><b>WAL Archiving &amp; Point-In-Time Recovery (PITR)</b><time datetime="2026-10-14">14 ott 2026</time><span>Impossibilità di recuperare dati cancellati per errore se non si dispone della sequenza esatta dei cambiamenti dal momento del backup.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/cascading-replication-per-scalabilit-geografica/" class="l-sql" data-nota="/articoli/cascading-replication-per-scalabilit-geografica/"><i></i><b>Cascading Replication per Scalabilit Geografica</b><time datetime="2026-10-19">19 ott 2026</time><span>Saturazione delle risorse di rete e CPU del nodo Master a causa del numero eccessivo di repliche dirette.</span></a></li>
+<li><a href="/appuntidiprogrammazione/articoli/quorum-based-synchronous-replication/" class="l-sql" data-nota="/articoli/quorum-based-synchronous-replication/"><i></i><b>Quorum-based Synchronous Replication</b><time datetime="2026-10-21">21 ott 2026</time><span>In una replica sincrona 1-a-1, se la replica cade, il Master smette di accettare scritture, causando un downtime totale.</span></a></li>
 </ol></div></div>
 
 </div>
@@ -50,6 +50,6 @@
     <span><b>Appunti di Programmazione, il libro</b>Pensieri e soluzioni per applicazioni web. Vedi su Amazon</span></a>
   <a href="mailto:cosimociraci@gmail.com">cosimociraci@gmail.com</a>
 </div></footer>
-<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798684151" defer></script>
+<script src="/appuntidiprogrammazione/assets/js/linee.js?v=1798771109" defer></script>
 </body>
 </html>
